@@ -19,14 +19,15 @@ test('sign-up, sign-out and sign-in', async ({ page }) => {
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page).toHaveURL(/\/en\/app/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ana Seller')
-
+  // The account menu carries the name given at sign-up.
   await page.getByTestId('account-menu').click()
+  await expect(page.getByRole('menu')).toContainText('Ana Seller')
   await page.getByTestId('sign-out').click()
   await expect(page).toHaveURL(/\/en$/)
 
   await signIn(page, email)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ana Seller')
+  await page.getByTestId('account-menu').click()
+  await expect(page.getByRole('menu')).toContainText('Ana Seller')
 })
 
 test('a wrong password and an unknown email give the same message', async ({ page }) => {

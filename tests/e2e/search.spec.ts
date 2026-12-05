@@ -40,8 +40,9 @@ test('filters narrow the list, are kept in the URL and survive a reload', async 
   // Every plot left has a road or a track.
   await expect(cards(page).filter({ hasText: /Paved road|Unpaved track/ })).toHaveCount(some)
 
+  // Other tests publish plots while this one runs: a count may grow between two readings, never shrink.
   await page.reload()
-  expect(await total(page)).toBe(some)
+  expect(await total(page)).toBeGreaterThanOrEqual(some)
   await page.getByTestId('open-filters').click()
   await expect(page.getByTestId('price-max')).toHaveValue('40000')
   await expect(page.getByTestId('flag-road')).toBeChecked()
@@ -49,7 +50,7 @@ test('filters narrow the list, are kept in the URL and survive a reload', async 
 
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page).not.toHaveURL(/price=|road=/)
-  expect(await total(page)).toBe(all)
+  await expect.poll(() => total(page)).toBeGreaterThanOrEqual(all)
 })
 
 test('a visitor who rejected optional cookies gets a still map, and the interactive one only after asking for it', async ({ page }) => {
