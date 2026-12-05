@@ -14,6 +14,7 @@ const ForgotPassword = lazy(() => recover().then((m) => ({ default: m.ForgotPass
 const ResetPassword = lazy(() => recover().then((m) => ({ default: m.ResetPassword })))
 const VerifyEmail = lazy(() => recover().then((m) => ({ default: m.VerifyEmail })))
 const AppHome = lazy(() => import('@/pages/app/Home'))
+const Legal = lazy(() => import('@/pages/Legal'))
 
 export const router = createBrowserRouter(
   [
@@ -32,6 +33,7 @@ export const router = createBrowserRouter(
           element: <Layout />,
           children: [
             { index: true, element: <Landing /> },
+            ...(['privacy', 'cookies', 'terms', 'imprint'] as const).map((doc) => ({ path: doc, element: <Legal doc={doc} /> })),
             {
               path: 'app',
               element: <RequireAuth />,

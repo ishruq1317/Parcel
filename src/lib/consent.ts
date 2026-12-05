@@ -119,6 +119,8 @@ function apply() {
 export async function initConsent() {
   ready = CookieConsent.run({
     revision: POLICY_VERSION,
+    // Automated browsers get the banner too, so the tests see what a visitor sees.
+    hideFromBots: false,
     // Record: categories, policy version (revision), time and language, kept 6 months in a first-party cookie.
     cookie: { name: 'cc_cookie', expiresAfterDays: 182, sameSite: 'Lax' },
     guiOptions: {

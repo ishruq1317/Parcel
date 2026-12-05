@@ -3,6 +3,24 @@ import type { z } from 'zod'
 
 type Errors<T> = Partial<Record<keyof T, string>>
 
+// A message that appears on blur moves what is below it. While a pointer is down, wait for its
+// release, or the press that caused the blur would miss the button it was aimed at.
+let pointerDown = false
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', () => (pointerDown = true), true)
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => (pointerDown = false), true)
+}
+function afterPointer(run: () => void) {
+  if (!pointerDown) return run()
+  const done = () => {
+    window.removeEventListener('pointerup', done, true)
+    window.removeEventListener('pointercancel', done, true)
+    run()
+  }
+  window.addEventListener('pointerup', done, true)
+  window.addEventListener('pointercancel', done, true)
+}
+
 /** Small Zod-backed form state: validates a field on blur and everything on submit. Error messages are i18n keys. */
 export function useForm<S extends z.ZodType<Record<string, unknown>, Record<string, unknown>>>(schema: S, initial: z.input<S>) {
   type V = z.input<S>
@@ -31,7 +49,7 @@ export function useForm<S extends z.ZodType<Record<string, unknown>, Record<stri
       name: name as string,
       value: (values[name] ?? '') as string,
       onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((v) => ({ ...v, [name]: e.target.value })),
-      onBlur: () => setErrors((prev) => ({ ...prev, [name]: check(values).found[name] })),
+      onBlur: () => afterPointer(() => setErrors((prev) => ({ ...prev, [name]: check(values).found[name] }))),
     }),
     /** Validates everything; returns the parsed data or null. */
     validate(): z.output<S> | null {

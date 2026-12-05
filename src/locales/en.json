@@ -153,6 +153,194 @@
       "admin": "Listings and reports waiting for a decision."
     }
   },
+  "legal": {
+    "nav": "Legal pages",
+    "templateNote": "This page is a template awaiting legal review. Text in [SQUARE BRACKETS] still has to be completed by the operator. Nothing here is legal advice.",
+    "version": "Policy version {{version}}",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains which personal data Parcela processes, why, and what you can do about it.",
+      "sections": [
+        {
+          "h": "Who is responsible",
+          "p": [
+            "The controller is [COMPANY NAME], [STREET AND NUMBER], [POSTCODE AND CITY], [COUNTRY]. Email: [PRIVACY CONTACT EMAIL].",
+            "Data protection officer: [NAME AND CONTACT, OR “NOT APPOINTED”]."
+          ]
+        },
+        {
+          "h": "What we process",
+          "p": [
+            "Account: your email address, display name, role (buyer or seller), language and notification settings.",
+            "Listings: the title, description, price, land details, the boundary you draw or upload, photos and documents. Location data is removed from photos in your browser before they are uploaded. Ownership documents are kept in a private store and are visible only to you and to the reviewers.",
+            "Activity: favourites, comparisons, saved searches, enquiries, messages, viewing requests and reports you send.",
+            "Technical data: your IP address and request details are processed by our hosting providers to deliver the site and keep it secure.",
+            "Your cookie choice: the categories you chose, the policy version, the time and the language."
+          ]
+        },
+        {
+          "h": "Why, and on what legal basis",
+          "p": [
+            "To provide the marketplace you signed up for: account, listings, search, enquiries and messages (Art. 6(1)(b) GDPR).",
+            "With your consent: remembering preferences on your device, loading the map and place search on public pages, and analytics if it is switched on (Art. 6(1)(a) GDPR). You can withdraw consent at any time under “Cookie settings”.",
+            "For our legitimate interests in a safe and honest marketplace: reviewing listings, handling reports and preventing abuse (Art. 6(1)(f) GDPR).",
+            "To meet legal obligations where they apply (Art. 6(1)(c) GDPR): [LIST OBLIGATIONS, OR DELETE]."
+          ]
+        },
+        {
+          "h": "Location privacy for sellers",
+          "p": [
+            "A seller can hide the exact boundary of a plot. The public then sees only an approximate circle, and the area and price. The exact boundary is shown to a buyer only when the seller chooses to share it in an enquiry."
+          ]
+        },
+        {
+          "h": "Who receives data",
+          "p": [
+            "Supabase (database, sign-in and file storage), project region: [EU REGION].",
+            "Vercel (delivery of the website). It processes IP addresses in its server logs.",
+            "OpenFreeMap (map background). When a map loads, your browser requests map tiles directly from this provider, which sees your IP address. On public pages this happens only after you allow “External media”. Inside the signed-in app the map is the service you asked for and is loaded directly.",
+            "Photon by Komoot (place search). The text you type into the place search box is sent to this provider.",
+            "Email delivery: [EMAIL PROVIDER, OR “NONE”].",
+            "Analytics: [ANALYTICS PROVIDER, OR “NONE”].",
+            "Other users: sellers see the enquiries and messages you send them; buyers see the listings sellers publish and the display name of the seller.",
+            "Transfers outside the EU/EEA: [DESCRIBE TRANSFERS AND SAFEGUARDS, FOR EXAMPLE STANDARD CONTRACTUAL CLAUSES]."
+          ]
+        },
+        {
+          "h": "How long we keep it",
+          "p": [
+            "Account data, listings and messages are kept until you delete them or your account. You can delete your account yourself in the account settings.",
+            "Demo sessions are anonymous. Everything created in a demo is deleted automatically after 24 hours.",
+            "The record of your cookie choice is kept for 6 months.",
+            "Server logs: [RETENTION PERIOD]."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You have the right to access, correct, delete and restrict the processing of your data, to object to processing, and to receive your data in a portable format. You can download a copy of your data in the account settings.",
+            "You can withdraw a consent at any time; this does not affect what happened before.",
+            "You can complain to a supervisory authority: [NAME AND ADDRESS OF THE COMPETENT AUTHORITY]."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": ["Last updated: [DATE]. We will tell you about important changes on this page."]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms",
+      "intro": "These terms apply when you use Parcela.",
+      "sections": [
+        {
+          "h": "What Parcela is",
+          "p": [
+            "Parcela is an online marketplace operated by [COMPANY NAME], where sellers present plots of land and buyers contact them.",
+            "Parcela is not a party to any sale and does not act as an estate agent, notary, surveyor or adviser. [CONFIRM THE OPERATOR’S REGULATORY STATUS.]"
+          ]
+        },
+        {
+          "h": "Your account",
+          "p": [
+            "You must be at least [MINIMUM AGE] years old, give correct details and keep your password to yourself.",
+            "You choose a role, buyer or seller, when you sign up."
+          ]
+        },
+        {
+          "h": "Listings",
+          "p": [
+            "As a seller you confirm that you are entitled to offer the plot and that what you say about it is true and up to date.",
+            "The area, perimeter and price per square metre are calculated from the boundary the seller drew or uploaded. They are indicative and do not replace a survey or the land register.",
+            "Every listing is checked before it appears. We may decline or remove a listing and say why."
+          ]
+        },
+        {
+          "h": "The “Verified” badge",
+          "p": [
+            "“Verified” means that a reviewer has looked at an ownership document the seller uploaded. It is not a guarantee of ownership, of the boundary, or of what may be built. Always check the official records before you buy."
+          ]
+        },
+        {
+          "h": "Enquiries and messages",
+          "p": ["Use enquiries and messages only for genuine interest in a plot. Advertising, harassment and unlawful content are not allowed. You can report a listing at any time."]
+        },
+        {
+          "h": "Demo",
+          "p": ["Demo listings are fictional and marked “Demo listing”. Nothing in the demo can be bought, and demo data is deleted after 24 hours."]
+        },
+        {
+          "h": "Fees",
+          "p": ["[DESCRIBE FEES, OR STATE THAT THE SERVICE IS FREE. THE PRICING PAGE SHOWS EXAMPLES ONLY.]"]
+        },
+        {
+          "h": "Your content",
+          "p": ["Your texts, photos and boundaries remain yours. You allow us to show them on Parcela for as long as your listing is online. [LICENCE WORDING TO BE CONFIRMED.]"]
+        },
+        {
+          "h": "Ending use",
+          "p": ["You can delete your account at any time. We may suspend accounts that break these terms. [NOTICE PERIODS TO BE CONFIRMED.]"]
+        },
+        {
+          "h": "Liability",
+          "p": ["[LIABILITY CLAUSE TO BE DRAFTED BY LEGAL COUNSEL.]"]
+        },
+        {
+          "h": "Law and disputes",
+          "p": ["Governing law: [GOVERNING LAW]. Place of jurisdiction: [COURT]. Information on consumer dispute resolution: [CONSUMER DISPUTE RESOLUTION INFORMATION]."]
+        },
+        {
+          "h": "Changes",
+          "p": ["Last updated: [DATE]."]
+        }
+      ]
+    },
+    "imprint": {
+      "title": "Imprint",
+      "intro": "Information about the operator of this website.",
+      "sections": [
+        {
+          "h": "Operator",
+          "p": ["[COMPANY NAME AND LEGAL FORM]", "[STREET AND NUMBER]", "[POSTCODE AND CITY]", "[COUNTRY]"]
+        },
+        {
+          "h": "Represented by",
+          "p": ["[NAMES OF THE AUTHORISED REPRESENTATIVES]"]
+        },
+        {
+          "h": "Contact",
+          "p": ["Email: [EMAIL ADDRESS]", "Phone: [PHONE NUMBER]"]
+        },
+        {
+          "h": "Register and tax",
+          "p": ["Commercial register: [REGISTER COURT AND NUMBER]", "VAT identification number: [VAT ID]"]
+        },
+        {
+          "h": "Responsible for the content",
+          "p": ["[NAME AND ADDRESS]"]
+        },
+        {
+          "h": "Dispute resolution",
+          "p": ["[STATEMENT ON CONSUMER DISPUTE RESOLUTION]"]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "intro": "This page lists everything Parcela stores on your device and every external service your browser may contact. The same list drives the cookie banner, so the two cannot drift apart.",
+      "sections": [
+        {
+          "h": "Your choice",
+          "p": [
+            "Nothing optional is stored or loaded before you agree. If you reject everything, the site still works; on public pages the interactive map is replaced by a still picture until you choose to load it.",
+            "Your choice is kept in a cookie with the categories you chose, the policy version, the time and the language. After 6 months, or whenever the list below changes, we ask again."
+          ]
+        }
+      ],
+      "change": "Change my choices",
+      "listTitle": "What is stored and loaded"
+    }
+  },
   "consent": {
     "title": "Your privacy, your choice",
     "description": "We store only what the site needs to work. With your permission we also remember your preferences and load the interactive map from an external provider. You can change your mind at any time under “Cookie settings”.",
