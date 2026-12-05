@@ -18,7 +18,14 @@
     "yes": "Yes",
     "no": "No",
     "saved": "Saved",
-    "failed": "That did not work. Please try again."
+    "failed": "That did not work. Please try again.",
+    "clear": "Clear",
+    "apply": "Apply",
+    "reset": "Reset",
+    "from": "From",
+    "to": "To",
+    "share": "Copy link",
+    "linkCopied": "Link copied"
   },
   "nav": {
     "home": "Parcela home",
@@ -129,7 +136,25 @@
     "passwordWeak": "That password is too easy to guess. Try a longer phrase.",
     "name": "Enter a name between 2 and 80 characters.",
     "terms": "Tick the box to accept the Terms and the Privacy Policy.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "number": "Enter a number, zero or more.",
+    "range": "The first value must not be larger than the second.",
+    "boundaryMissing": "Draw the boundary first: click each corner, then click the first corner again to close it.",
+    "boundaryOpen": "The boundary is not closed. Click the first corner again to close it.",
+    "boundaryCrossing": "The boundary crosses itself. Move a corner so that no two sides cross.",
+    "boundaryTooSmall": "The plot is smaller than 100 m². Check the corners.",
+    "boundaryTooLarge": "The plot is larger than 10,000 ha. Check the corners.",
+    "db": {
+      "boundary_invalid": "The boundary must be one closed shape whose sides do not cross.",
+      "boundary_area": "The plot must be between 100 m² and 10,000 ha.",
+      "area_invalid": "That search area cannot be used. Draw it again without crossing lines.",
+      "not_allowed": "Your account is not allowed to do that.",
+      "not_editable": "This listing cannot be changed right now. Withdraw it to edit it.",
+      "incomplete": "Add a boundary, a title of at least 5 characters, the land use and a price first.",
+      "reason_required": "Give the seller a reason.",
+      "not_in_review": "This listing is no longer waiting for review.",
+      "not_found": "That could not be found."
+    }
   },
   "status": {
     "notFoundTitle": "This page is off the map",
@@ -152,6 +177,124 @@
       "seller": "Your listings and how they are doing.",
       "admin": "Listings and reports waiting for a decision."
     }
+  },
+  "landUse": {
+    "label": "Land use",
+    "building": "Building plot",
+    "agricultural": "Agricultural",
+    "forest": "Forest",
+    "mixed": "Mixed"
+  },
+  "map": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "attribution": "Map credits",
+    "gestureCtrl": "Hold Ctrl and scroll to zoom the map",
+    "gestureCmd": "Hold ⌘ and scroll to zoom the map",
+    "gestureTouch": "Use two fingers to move the map",
+    "unavailable": "The map cannot be shown in this browser. The list has the same plots.",
+    "drawTools": "Drawing tools",
+    "undo": "Undo",
+    "redo": "Redo",
+    "delete": "Delete the shape",
+    "stillAlt": "Still picture of the plot outlines",
+    "stillNotice": "The interactive map comes from an external provider, which then sees your IP address.",
+    "load": "Load interactive map"
+  },
+  "search": {
+    "title": "Plots for sale",
+    "mapLabel": "Map of plots for sale",
+    "count_one": "{{count}} plot",
+    "count_other": "{{count}} plots",
+    "capped": "Showing the newest {{shown}} of {{total}}. Zoom in or add filters to see the rest.",
+    "inArea": "in the area you drew",
+    "thisArea": "Search this area",
+    "place": "Go to a place",
+    "placeHint": "Town, village or region",
+    "placeNone": "No place found with that name.",
+    "placeFailed": "Place search is not answering. Try again in a moment.",
+    "filters": "Filters",
+    "filtersActive_one": "{{count}} filter active",
+    "filtersActive_other": "{{count}} filters active",
+    "clearFilters": "Clear filters",
+    "show": "Show results",
+    "price": "Price (€)",
+    "area": "Area (m²)",
+    "areaHint": "10,000 m² are 1 hectare.",
+    "ppm": "Price per m² (€)",
+    "road": "Road or track to the plot",
+    "water": "Water on site",
+    "power": "Power on site",
+    "draw": "Draw an area",
+    "drawHint": "Click each corner of your area, then click the first corner again to close it.",
+    "drawUse": "Search in this area",
+    "drawClear": "Remove drawn area",
+    "list": "List",
+    "map": "Map",
+    "showOnMap": "Show on the map",
+    "emptyTitle": "No plots here",
+    "emptyText": "Move or zoom the map out and search again, or loosen the filters.",
+    "emptyReset": "Back to all plots",
+    "errorTitle": "The plots could not be loaded",
+    "closePreview": "Close preview"
+  },
+  "plot": {
+    "demo": "Demo listing",
+    "demoNote": "This is a demo listing. The plot, the price and the seller are invented, and nothing here can be bought.",
+    "verified": "Verified",
+    "verifiedNote": "A reviewer has looked at an ownership document for this plot. It is not a guarantee: check the official records before you buy.",
+    "approximate": "Approximate location",
+    "approximateNote": "The seller shares the exact boundary only with buyers whose enquiry they have accepted. The circle shows roughly where the plot is; the area and the price are exact.",
+    "exactNote": "The outline is the boundary the seller drew. It does not replace a survey or the land register.",
+    "sold": "Sold",
+    "away": "{{distance}} away",
+    "water": "Water on site",
+    "noWater": "No water on site",
+    "power": "Power on site",
+    "noPower": "No power on site",
+    "access": {
+      "label": "Access",
+      "paved": "Paved road",
+      "track": "Unpaved track",
+      "none": "No road or track"
+    },
+    "price": "Price",
+    "area": "Area",
+    "ppm": "Price per m²",
+    "perimeter": "Perimeter",
+    "location": "Location",
+    "locationExact": "Exact boundary",
+    "utilities": "Utilities",
+    "facts": "Key figures",
+    "details": "Details",
+    "description": "Description",
+    "noDescription": "The seller has not added a description.",
+    "seller": "Offered by {{name}}",
+    "listed": "Listed on {{date}}",
+    "units": "Area units",
+    "hectares": "Hectares",
+    "acres": "Acres",
+    "mapLabel": "Map of this plot",
+    "openMaps": "Open in my maps app",
+    "measure": "Measure a distance",
+    "measureHint": "Click along the line you want to measure. Double-click to finish.",
+    "measureDone": "Stop measuring",
+    "measured": "Measured: {{distance}}",
+    "sitePlan": "Outline of the plot",
+    "noPhotos": "No photos yet. The picture shows the outline of the plot.",
+    "photoAlt": "Photo {{n}} of {{total}} of the plot",
+    "compareTitle": "Price per m² nearby",
+    "compareBelow": "{{percent}} below the median of {{count}} similar plots within 10 km",
+    "compareAbove": "{{percent}} above the median of {{count}} similar plots within 10 km",
+    "compareSame": "In line with the median of {{count}} similar plots within 10 km",
+    "compareNone": "There are no similar plots within 10 km to compare with yet.",
+    "compareRange": "Median {{median}}, from {{min}} to {{max}}.",
+    "compareNote": "Based on Parcela listings with the same land use only. This is not a valuation.",
+    "similar": "Similar plots within 10 km",
+    "similarNone": "No other plots within 10 km yet.",
+    "notFoundTitle": "This plot is not available",
+    "notFoundText": "It may have been withdrawn, or the link may be wrong.",
+    "backToSearch": "Back to the map"
   },
   "legal": {
     "nav": "Legal pages",
@@ -225,7 +368,9 @@
         },
         {
           "h": "Changes",
-          "p": ["Last updated: [DATE]. We will tell you about important changes on this page."]
+          "p": [
+            "Last updated: [DATE]. We will tell you about important changes on this page."
+          ]
         }
       ]
     },
@@ -263,35 +408,51 @@
         },
         {
           "h": "Enquiries and messages",
-          "p": ["Use enquiries and messages only for genuine interest in a plot. Advertising, harassment and unlawful content are not allowed. You can report a listing at any time."]
+          "p": [
+            "Use enquiries and messages only for genuine interest in a plot. Advertising, harassment and unlawful content are not allowed. You can report a listing at any time."
+          ]
         },
         {
           "h": "Demo",
-          "p": ["Demo listings are fictional and marked “Demo listing”. Nothing in the demo can be bought, and demo data is deleted after 24 hours."]
+          "p": [
+            "Demo listings are fictional and marked “Demo listing”. Nothing in the demo can be bought, and demo data is deleted after 24 hours."
+          ]
         },
         {
           "h": "Fees",
-          "p": ["[DESCRIBE FEES, OR STATE THAT THE SERVICE IS FREE. THE PRICING PAGE SHOWS EXAMPLES ONLY.]"]
+          "p": [
+            "[DESCRIBE FEES, OR STATE THAT THE SERVICE IS FREE. THE PRICING PAGE SHOWS EXAMPLES ONLY.]"
+          ]
         },
         {
           "h": "Your content",
-          "p": ["Your texts, photos and boundaries remain yours. You allow us to show them on Parcela for as long as your listing is online. [LICENCE WORDING TO BE CONFIRMED.]"]
+          "p": [
+            "Your texts, photos and boundaries remain yours. You allow us to show them on Parcela for as long as your listing is online. [LICENCE WORDING TO BE CONFIRMED.]"
+          ]
         },
         {
           "h": "Ending use",
-          "p": ["You can delete your account at any time. We may suspend accounts that break these terms. [NOTICE PERIODS TO BE CONFIRMED.]"]
+          "p": [
+            "You can delete your account at any time. We may suspend accounts that break these terms. [NOTICE PERIODS TO BE CONFIRMED.]"
+          ]
         },
         {
           "h": "Liability",
-          "p": ["[LIABILITY CLAUSE TO BE DRAFTED BY LEGAL COUNSEL.]"]
+          "p": [
+            "[LIABILITY CLAUSE TO BE DRAFTED BY LEGAL COUNSEL.]"
+          ]
         },
         {
           "h": "Law and disputes",
-          "p": ["Governing law: [GOVERNING LAW]. Place of jurisdiction: [COURT]. Information on consumer dispute resolution: [CONSUMER DISPUTE RESOLUTION INFORMATION]."]
+          "p": [
+            "Governing law: [GOVERNING LAW]. Place of jurisdiction: [COURT]. Information on consumer dispute resolution: [CONSUMER DISPUTE RESOLUTION INFORMATION]."
+          ]
         },
         {
           "h": "Changes",
-          "p": ["Last updated: [DATE]."]
+          "p": [
+            "Last updated: [DATE]."
+          ]
         }
       ]
     },
@@ -301,27 +462,44 @@
       "sections": [
         {
           "h": "Operator",
-          "p": ["[COMPANY NAME AND LEGAL FORM]", "[STREET AND NUMBER]", "[POSTCODE AND CITY]", "[COUNTRY]"]
+          "p": [
+            "[COMPANY NAME AND LEGAL FORM]",
+            "[STREET AND NUMBER]",
+            "[POSTCODE AND CITY]",
+            "[COUNTRY]"
+          ]
         },
         {
           "h": "Represented by",
-          "p": ["[NAMES OF THE AUTHORISED REPRESENTATIVES]"]
+          "p": [
+            "[NAMES OF THE AUTHORISED REPRESENTATIVES]"
+          ]
         },
         {
           "h": "Contact",
-          "p": ["Email: [EMAIL ADDRESS]", "Phone: [PHONE NUMBER]"]
+          "p": [
+            "Email: [EMAIL ADDRESS]",
+            "Phone: [PHONE NUMBER]"
+          ]
         },
         {
           "h": "Register and tax",
-          "p": ["Commercial register: [REGISTER COURT AND NUMBER]", "VAT identification number: [VAT ID]"]
+          "p": [
+            "Commercial register: [REGISTER COURT AND NUMBER]",
+            "VAT identification number: [VAT ID]"
+          ]
         },
         {
           "h": "Responsible for the content",
-          "p": ["[NAME AND ADDRESS]"]
+          "p": [
+            "[NAME AND ADDRESS]"
+          ]
         },
         {
           "h": "Dispute resolution",
-          "p": ["[STATEMENT ON CONSUMER DISPUTE RESOLUTION]"]
+          "p": [
+            "[STATEMENT ON CONSUMER DISPUTE RESOLUTION]"
+          ]
         }
       ]
     },

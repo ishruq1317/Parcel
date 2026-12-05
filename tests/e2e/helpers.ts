@@ -59,3 +59,54 @@ export async function expectAccessible(page: Page) {
   }
   await page.emulateMedia({ colorScheme: 'light' })
 }
+
+// ── Maps ──────────────────────────────────────────────────────────────────────
+
+/** The parts of the map library the tests use; the page keeps the map on its container for them. */
+export interface TestMap {
+  project(at: number[]): { x: number; y: number }
+  getFeatureState(feature: { source: string; id: string }): unknown
+  queryRenderedFeatures(at: number[], options: { layers: string[] }): unknown[]
+}
+export const map = (page: Page) => page.locator('[data-map]')
+
+/**
+ * A blank basemap in place of the tile provider, so map tests do not fail when it is slow or away.
+ * The Content-Security-Policy still applies first: a host it blocks never gets this far.
+ */
+export async function stubTiles(page: Page) {
+  await page.route(/tiles\.openfreemap\.org/, (route) =>
+    route.request().url().includes('/styles/')
+      ? route.fulfill({
+          json: {
+            version: 8,
+            glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+            sources: {},
+            layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#e8e4da' } }],
+          },
+        })
+      : route.fulfill({ status: 200, contentType: 'application/x-protobuf', body: '' }),
+  )
+}
+
+/** A visitor has to ask for the interactive map. Waits until it has drawn. */
+export async function loadMap(page: Page) {
+  await page.getByTestId('load-map').click()
+  await expect(map(page)).toHaveAttribute('data-bbox', /\d/, { timeout: 20_000 })
+}
+
+/** The area the map shows: west, south, east, north. */
+export const viewOf = async (page: Page) => (await map(page).getAttribute('data-bbox'))!.split(',').map(Number)
+
+/** Where on the page a share of the map's width and height is. */
+export async function mapPoint(page: Page, fx: number, fy: number) {
+  const box = (await map(page).boundingBox())!
+  return [box.x + box.width * fx, box.y + box.height * fy] as const
+}
+
+/** Where on the page a place (longitude, latitude) is. */
+export async function pixelOf(page: Page, lngLat: number[]) {
+  const box = (await map(page).boundingBox())!
+  const p = await map(page).evaluate((el, at) => (el as unknown as { __map: TestMap }).__map.project(at), lngLat)
+  return [box.x + p.x, box.y + p.y] as const
+}

@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import * as CookieConsent from 'vanilla-cookieconsent'
 
 // Preferences (theme, units, last map position) are optional storage:
@@ -24,3 +25,10 @@ export function syncPrefs() {
     else if (value != null) localStorage.setItem(key, value)
   }
 }
+
+const subscribe = (cb: () => void) => {
+  window.addEventListener('parcela:prefs', cb)
+  return () => window.removeEventListener('parcela:prefs', cb)
+}
+/** A preference that re-renders when it changes. */
+export const usePref = (key: PrefKey) => useSyncExternalStore(subscribe, () => getPref(key))

@@ -11,8 +11,8 @@ const settings = (page: Page) => page.locator('#cc-main .pm')
 const toggle = (page: Page, category: string) => settings(page).locator('.section__toggle-wrapper').filter({ has: page.locator('input[value="' + category + '"]') })
 const optionalKeys = ['parcela.theme', 'parcela.units', 'parcela.map']
 const stored = (page: Page) => page.evaluate(() => Object.keys(localStorage))
-/** Public pages a visitor can reach without an account. Pages with a map are added as they are built. */
-const publicPages = ['/en', '/en/cookies', '/en/privacy']
+/** Public pages a visitor can reach without an account, the two with a map among them. */
+const publicPages = ['/en', '/en/cookies', '/en/privacy', '/en/search', '/en/plot/10000000-0000-4000-8000-000000000001']
 
 test('the first layer offers three choices, with accept and reject equal, and nothing pre-ticked', async ({ page }) => {
   await page.goto('/en')

@@ -15,8 +15,11 @@ export const DEFAULT_BBOX: Bbox = [-8.06, 38.63, -7.5, 38.9]
 export type BoundaryError = 'errors.boundaryMissing' | 'errors.boundaryOpen' | 'errors.boundaryCrossing' | 'errors.boundaryTooSmall' | 'errors.boundaryTooLarge'
 export type BoundaryCheck = { ok: true; area: number } | { ok: false; error: BoundaryError }
 
-/** The same rules the database enforces: one closed ring that does not cross itself, between 100 m² and 10,000 ha. */
-export function validateBoundary(polygon: Polygon | null | undefined): BoundaryCheck {
+/**
+ * The same rules the database enforces: one closed ring that does not cross itself, between 100 m² and 10,000 ha.
+ * A search area drawn on the map is not a plot: pass `sized = false` to leave the size limits out.
+ */
+export function validateBoundary(polygon: Polygon | null | undefined, sized = true): BoundaryCheck {
   const ring = polygon?.coordinates?.[0]
   if (!polygon || polygon.type !== 'Polygon' || polygon.coordinates.length !== 1 || !ring || ring.length < 4) return { ok: false, error: 'errors.boundaryMissing' }
   const [first, last] = [ring[0], ring[ring.length - 1]]
@@ -24,8 +27,8 @@ export function validateBoundary(polygon: Polygon | null | undefined): BoundaryC
   if (ring.some(([lng, lat]) => !Number.isFinite(lng) || !Number.isFinite(lat) || Math.abs(lng) > 180 || Math.abs(lat) > 90)) return { ok: false, error: 'errors.boundaryMissing' }
   if (kinks(polygon).features.length > 0) return { ok: false, error: 'errors.boundaryCrossing' }
   const m2 = area(polygon)
-  if (m2 < MIN_AREA_M2) return { ok: false, error: 'errors.boundaryTooSmall' }
-  if (m2 > MAX_AREA_M2) return { ok: false, error: 'errors.boundaryTooLarge' }
+  if (sized && m2 < MIN_AREA_M2) return { ok: false, error: 'errors.boundaryTooSmall' }
+  if (sized && m2 > MAX_AREA_M2) return { ok: false, error: 'errors.boundaryTooLarge' }
   return { ok: true, area: m2 }
 }
 
@@ -137,7 +140,7 @@ export function parseSearch(params: URLSearchParams): SearchState {
   return {
     bbox: validBox ? (box as Bbox) : DEFAULT_BBOX,
     filters,
-    shape: shape && validateBoundary(shape).ok ? shape : undefined,
+    shape: shape && validateBoundary(shape, false).ok ? shape : undefined,
     q: params.get('q') || undefined,
   }
 }
@@ -182,4 +185,15 @@ export function svgProjection([w, s, e, n]: Bbox, width: number) {
     point,
     path: (polygon: Polygon) => polygon.coordinates.map((ring) => `M${ring.map((p) => point(p).map((v) => v.toFixed(1)).join(' ')).join('L')}Z`).join(''),
   }
+}
+
+/** SVG path of one polygon scaled to fit a box, north up: the small site plan on cards. */
+export function fitPath(polygon: Polygon, width: number, height: number, pad = 12) {
+  const box = bboxOf(polygon)
+  const k = Math.cos((((box[1] + box[3]) / 2) * Math.PI) / 180)
+  const [w, h] = [(box[2] - box[0]) * k || 1e-9, box[3] - box[1] || 1e-9]
+  const scale = Math.min((width - 2 * pad) / w, (height - 2 * pad) / h)
+  const [ox, oy] = [(width - w * scale) / 2, (height - h * scale) / 2]
+  const point = ([lng, lat]: Position) => `${(ox + (lng - box[0]) * k * scale).toFixed(1)} ${(oy + (box[3] - lat) * scale).toFixed(1)}`
+  return polygon.coordinates.map((ring) => `M${ring.map(point).join('L')}Z`).join('')
 }

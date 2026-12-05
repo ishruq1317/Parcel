@@ -164,6 +164,8 @@ language sql stable security definer set search_path = public, extensions, pg_te
     'published_at', l.published_at,
     'lng', round(st_x(l.public_centroid::geometry)::numeric, 6),
     'lat', round(st_y(l.public_centroid::geometry)::numeric, 6),
+    -- A light outline of the public shape, for the small site plan on every card.
+    'shape', st_asgeojson(st_simplifypreservetopology(l.public_boundary::geometry, 0.00002), 5)::jsonb,
     'photo', (select p.path from public.listing_photos p where p.listing_id = l.id order by p.position, p.created_at limit 1)
   )
 $$;
@@ -215,7 +217,7 @@ language sql stable security definer set search_path = public, extensions, pg_te
       'id', (l).id,
       -- Simplified when zoomed out. Always the public shape.
       'geometry', st_asgeojson(st_simplifypreservetopology((l).public_boundary::geometry, tolerance), 6)::jsonb,
-      'properties', public.listing_card(l)
+      'properties', public.listing_card(l) - 'shape'
     ) order by (l).published_at desc nulls last, (l).id), '[]'::jsonb)
   )
   from hits

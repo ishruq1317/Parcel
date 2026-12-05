@@ -33,6 +33,9 @@ test('geometry rules: one closed ring, no crossing, between 100 m² and 10,000 h
   // About 200 km by 110 km.
   const huge = polygonFrom([[-8, 38], [-6, 38], [-6, 39], [-8, 39]])
   expect(validateBoundary(huge)).toEqual({ ok: false, error: 'errors.boundaryTooLarge' })
+  // A search area has no size limits, but still may not cross itself.
+  expect(validateBoundary(huge, false).ok).toBe(true)
+  expect(validateBoundary(selfIntersecting, false).ok).toBe(false)
   const open = { type: 'Polygon' as const, coordinates: [fixturePolygon.coordinates[0].slice(0, -1)] }
   expect(validateBoundary(open)).toEqual({ ok: false, error: 'errors.boundaryOpen' })
   const withHole = { type: 'Polygon' as const, coordinates: [fixturePolygon.coordinates[0], fixturePolygon.coordinates[0]] }
