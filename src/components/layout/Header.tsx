@@ -34,8 +34,9 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
     }`
 
   async function leave() {
+    // Leave the protected page first, or its guard would send the visitor to the login page.
+    await navigate(lp('/'))
     await signOut()
-    void navigate(lp('/'))
   }
 
   return (
