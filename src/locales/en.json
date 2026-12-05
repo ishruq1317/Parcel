@@ -1,0 +1,214 @@
+{
+  "common": {
+    "language": "Language",
+    "close": "Close",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "skip": "Skip to content",
+    "demo": "Demo",
+    "demoListing": "Demo listing",
+    "noBackend": "The backend is not connected yet, so sign-in and listings are unavailable.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "yes": "Yes",
+    "no": "No",
+    "saved": "Saved",
+    "failed": "That did not work. Please try again."
+  },
+  "nav": {
+    "home": "Parcela home",
+    "main": "Main",
+    "search": "Search the map",
+    "favourites": "Favourites",
+    "savedSearches": "Saved searches",
+    "enquiries": "Enquiries",
+    "listings": "My listings",
+    "pipeline": "Pipeline",
+    "review": "Review queue",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "account": "Account",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "menu": "Menu"
+  },
+  "role": {
+    "buyer": "Buyer",
+    "seller": "Seller",
+    "admin": "Admin"
+  },
+  "cmd": {
+    "open": "Search",
+    "title": "Command palette",
+    "hint": "Jump to a page or search for plots.",
+    "placeholder": "Type a place, a page or an action…",
+    "empty": "Nothing matches.",
+    "search": "Plots",
+    "searchFor": "Search plots near “{{query}}”",
+    "navigate": "Go to",
+    "actions": "Actions",
+    "toggleTheme": "Switch theme"
+  },
+  "footer": {
+    "label": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "imprint": "Imprint",
+    "cookieSettings": "Cookie settings",
+    "cookiePolicy": "Cookie Policy"
+  },
+  "auth": {
+    "promise": "See the land before you see the listing.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "capsLock": "Caps Lock is on.",
+    "loginTitle": "Sign in",
+    "loginIntro": "Welcome back. Your saved plots and enquiries are waiting.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "signIn": "Sign in",
+    "loginFailed": "That email and password do not match. Check both and try again, or reset your password.",
+    "magicLink": "Email me a sign-in link",
+    "magicSent": "If that address has an account, a sign-in link is on its way.",
+    "google": "Continue with Google",
+    "forgot": "Forgot your password?",
+    "noAccount": "Create an account",
+    "haveAccount": "Already have an account? Sign in",
+    "demoTitle": "Explore the demo",
+    "demoText": "One click, no sign-up. You get a private sandbox that is erased after 24 hours.",
+    "demoBuyer": "Enter as a buyer",
+    "demoSeller": "Enter as a seller",
+    "demoFailed": "The demo could not be opened. Please try again in a moment.",
+    "signupTitle": "Create your account",
+    "signupIntro": "Free for buyers. Sellers can list their first plot in minutes.",
+    "roleLabel": "I want to",
+    "role": {
+      "buyer": "Buy land",
+      "seller": "Sell land"
+    },
+    "name": "Name",
+    "passwordHint": "At least 10 characters. A long phrase works well.",
+    "strength": {
+      "0": "",
+      "1": "Too weak",
+      "2": "Fair",
+      "3": "Good",
+      "4": "Strong"
+    },
+    "terms": "I accept the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "createAccount": "Create account",
+    "signupFailed": "We could not create an account with these details. If you already have one, sign in or reset your password.",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter your email and we will send you a link to choose a new password.",
+    "forgotSent": "If that address has an account, a reset link is on its way. It can take a few minutes.",
+    "sendReset": "Send reset link",
+    "backToLogin": "Back to sign in",
+    "resetTitle": "Choose a new password",
+    "resetIntro": "Pick a password you do not use anywhere else.",
+    "resetExpired": "This reset link has expired or was already used. Ask for a new one.",
+    "savePassword": "Save password",
+    "verifyTitle": "Check your inbox",
+    "verifyIntro": "We sent you a confirmation link. Open it to finish creating your account.",
+    "verifyResend": "Send the link again",
+    "verifyResent": "Sent. Check your inbox."
+  },
+  "errors": {
+    "required": "Fill in this field.",
+    "email": "Enter a full email address, such as name@example.com.",
+    "passwordRequired": "Enter your password.",
+    "passwordShort": "Use at least 10 characters.",
+    "passwordLong": "Use 72 characters or fewer.",
+    "passwordWeak": "That password is too easy to guess. Try a longer phrase.",
+    "name": "Enter a name between 2 and 80 characters.",
+    "terms": "Tick the box to accept the Terms and the Privacy Policy.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "status": {
+    "notFoundTitle": "This page is off the map",
+    "notFoundText": "The address may be wrong, or the page may have moved.",
+    "home": "Go to the start page",
+    "errorTitle": "Something went wrong",
+    "errorText": "The page could not be shown. Reloading usually fixes it.",
+    "reload": "Reload the page"
+  },
+  "landing": {
+    "title": "Find, check and buy land on a map",
+    "lead": "Every plot appears as its real boundary, with area and price per m² worked out from the geometry.",
+    "cta": "Explore the map",
+    "demo": "Try the demo"
+  },
+  "app": {
+    "welcome": "Hello, {{name}}",
+    "home": {
+      "buyer": "Pick up where you left off.",
+      "seller": "Your listings and how they are doing.",
+      "admin": "Listings and reports waiting for a decision."
+    }
+  },
+  "consent": {
+    "title": "Your privacy, your choice",
+    "description": "We store only what the site needs to work. With your permission we also remember your preferences and load the interactive map from an external provider. You can change your mind at any time under “Cookie settings”.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "customise": "Customise",
+    "prefsTitle": "Cookie settings",
+    "prefsIntro": "Choose what Parcela may store on your device and which external services it may contact. The site works whatever you choose.",
+    "save": "Save my choices",
+    "cat": {
+      "necessary": {
+        "title": "Necessary",
+        "text": "Needed for the site to work: your sign-in session, security, the record of this choice and the language you picked. Always on."
+      },
+      "preferences": {
+        "title": "Preferences",
+        "text": "Remembers your theme, your units and where you last looked on the map."
+      },
+      "external_media": {
+        "title": "External media",
+        "text": "Loads the interactive map and place search on public pages. Your browser then contacts the providers listed here, which see your IP address."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "Counts visits without cookies, with a privacy-friendly tool hosted in the EU, so we can see which pages are useful."
+      }
+    },
+    "col": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "provider": "Provider",
+      "lifetime": "Lifetime",
+      "type": "Type",
+      "category": "Category"
+    },
+    "type": {
+      "cookie": "Cookie",
+      "localStorage": "Local storage",
+      "request": "External request"
+    },
+    "item": {
+      "consent": "Records your cookie choice, the policy version, the time and the language.",
+      "session": "Keeps you signed in.",
+      "language": "Remembers the language you chose.",
+      "theme": "Remembers light or dark theme.",
+      "units": "Remembers hectares or acres.",
+      "mapPosition": "Remembers where you last looked on the map.",
+      "tiles": "Delivers the map background.",
+      "geocoder": "Finds places as you type in the search box.",
+      "analytics": "Counts page views without cookies."
+    },
+    "life": {
+      "months6": "6 months",
+      "untilSignOut": "Until you sign out",
+      "persistent": "Until you delete it",
+      "none": "Nothing is stored"
+    }
+  }
+}

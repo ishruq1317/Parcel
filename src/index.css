@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Self-hosted Plus Jakarta Sans (Fontsource files), Latin and Latin Extended only. No request to Google Fonts. */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-forest: var(--forest);
+  --color-moss: var(--moss);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-clay-strong: var(--clay-strong);
+  --color-clay-text: var(--clay-text);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-soft: 0 1px 2px rgb(22 32 27 / 0.04), 0 8px 24px rgb(22 32 27 / 0.06);
+}
+
+/* Brand tokens. Text and background pairs are checked against WCAG AA in src/lib/tokens.test.ts. */
+:root {
+  --forest: #1E3A2F;
+  --moss: #4F7A5B;
+  --sand: #F5F1E8;
+  --clay: #C4613B;
+  --clay-strong: #A84C28; /* Clay darkened so white text on it passes AA */
+  --clay-text: #A84C28;
+  --ink: #16201B;
+  --mist: #E3E7E1;
+
+  --background: #F5F1E8;
+  --foreground: #16201B;
+  --card: #FDFBF6;
+  --card-foreground: #16201B;
+  --popover: #FDFBF6;
+  --popover-foreground: #16201B;
+  --primary: #1E3A2F;
+  --primary-foreground: #F5F1E8;
+  --secondary: #E4ECE3;
+  --secondary-foreground: #1E3A2F;
+  --muted: #EBE6D9;
+  --muted-foreground: #4A5850;
+  --accent: #E3E7E1;
+  --accent-foreground: #16201B;
+  --destructive: #A3271F;
+  --border: #E3E7E1;
+  --input: #7C8A82;
+  --ring: #4F7A5B;
+  --radius: 0.875rem;
+}
+
+.dark {
+  --clay-text: #EB9A78;
+  --background: #101713;
+  --foreground: #ECEFE9;
+  --card: #17211C;
+  --card-foreground: #ECEFE9;
+  --popover: #17211C;
+  --popover-foreground: #ECEFE9;
+  --primary: #A9CDB3;
+  --primary-foreground: #12251C;
+  --secondary: #22332A;
+  --secondary-foreground: #DCE7DD;
+  --muted: #1D2A23;
+  --muted-foreground: #A7B5AC;
+  --accent: #24352C;
+  --accent-foreground: #ECEFE9;
+  --destructive: #F29A90;
+  --border: #2A3A31;
+  --input: #6F8177;
+  --ring: #7FA98B;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight text-balance;
+  }
+  /* 44px touch targets on touch devices */
+  @media (pointer: coarse) {
+    button,
+    [role="button"],
+    a[data-slot="button"],
+    select,
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+      min-height: 44px;
+    }
+    button[data-size^="icon"] {
+      min-width: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin plot-line motif used behind hero sections */
+.plot-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--moss) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--moss) 14%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Cookie banner in brand colours */
+#cc-main {
+  --cc-font-family: var(--font-sans);
+  --cc-bg: var(--card);
+  --cc-primary-color: var(--foreground);
+  --cc-secondary-color: var(--muted-foreground);
+  --cc-btn-primary-bg: var(--primary);
+  --cc-btn-primary-color: var(--primary-foreground);
+  --cc-btn-primary-border-color: var(--primary);
+  --cc-btn-primary-hover-bg: var(--moss);
+  --cc-btn-primary-hover-color: #fff;
+  --cc-btn-primary-hover-border-color: var(--moss);
+  --cc-btn-secondary-bg: var(--secondary);
+  --cc-btn-secondary-color: var(--secondary-foreground);
+  --cc-btn-secondary-border-color: var(--secondary);
+  --cc-btn-secondary-hover-bg: var(--accent);
+  --cc-btn-secondary-hover-color: var(--accent-foreground);
+  --cc-btn-secondary-hover-border-color: var(--accent);
+  --cc-separator-border-color: var(--border);
+  --cc-toggle-on-bg: var(--primary);
+  --cc-toggle-off-bg: var(--input);
+  --cc-toggle-readonly-bg: var(--muted);
+  --cc-toggle-readonly-knob-bg: var(--card);
+  --cc-cookie-category-block-bg: var(--muted);
+  --cc-cookie-category-block-border: var(--border);
+  --cc-cookie-category-block-hover-bg: var(--accent);
+  --cc-cookie-category-block-hover-border: var(--border);
+  --cc-cookie-category-expanded-block-bg: var(--card);
+  --cc-cookie-category-expanded-block-hover-bg: var(--muted);
+  --cc-section-category-border: var(--border);
+  --cc-footer-bg: var(--muted);
+  --cc-footer-color: var(--muted-foreground);
+  --cc-footer-border-color: var(--border);
+  --cc-link-color: var(--clay-text);
+  --cc-modal-border-radius: var(--radius);
+  --cc-btn-border-radius: calc(var(--radius) * 0.8);
+  --cc-overlay-bg: rgb(16 23 19 / 0.6);
+}
+#cc-main .cc-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+#cc-main .cc-lang select {
+  min-height: 2.25rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--card);
+  color: var(--foreground);
+  padding: 0 0.5rem;
+  font: inherit;
+}
