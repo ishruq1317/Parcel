@@ -99,3 +99,136 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
   const loading = state.key !== key
   return { data: state.data, error: loading ? undefined : state.error, loading, reload: useCallback(() => setTick((n) => n + 1), []) }
 }
+
+// ── Selling ───────────────────────────────────────────────────────────────────
+
+/** One of the seller's own listings. A draft may still lack its boundary, land use and price. */
+export interface OwnListing extends Omit<PlotCard, 'price' | 'area_m2' | 'price_per_m2' | 'land_use' | 'lng' | 'lat'> {
+  price: number | null
+  area_m2: number | null
+  price_per_m2: number | null
+  land_use: LandUse | null
+  lng: number | null
+  lat: number | null
+  shape: Polygon | null
+  updated_at: string
+  rejection_reason: string | null
+  /** A demo visitor's listing: nobody else ever sees it. */
+  sandbox: boolean
+}
+/** What the wizard edits. Sent as a patch: only the fields that changed. */
+export interface ListingPatch {
+  title?: string
+  description?: string
+  place?: string
+  land_use?: LandUse
+  price?: number
+  location_visibility?: 'exact' | 'approximate'
+  access?: Access
+  water?: boolean
+  power?: boolean
+  /** Null removes the boundary from the draft. */
+  boundary?: Polygon | null
+}
+export interface Doc {
+  id: string
+  name: string
+  path: string
+}
+
+export const myListings = () => rpc<OwnListing[]>('my_listings', {})
+/** Creates the draft when `id` is null. Returns the listing's id. */
+export const saveListing = (id: string | null, patch: ListingPatch) => rpc<string>('save_listing', { p_id: id, p: patch })
+export const submitListing = (id: string) => rpc<void>('submit_listing', { p_id: id })
+export const setListingStatus = (id: string, status: ListingStatus) => rpc<void>('set_listing_status', { p_id: id, p_status: status })
+export const demoApprove = (id: string) => rpc<void>('demo_approve', { p_id: id })
+
+async function check<T>(call: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<T> {
+  const { data, error } = await call
+  if (error) {
+    console.error(error)
+    throw new ApiError(error.message)
+  }
+  return data
+}
+const userId = async () => (await supabase.auth.getSession()).data.session!.user.id
+const PHOTOS = 'listing-photos'
+const DOCUMENTS = 'listing-documents'
+
+/** Stores a photo that `prepareImage` has already resized and stripped of its metadata. */
+export async function addPhoto(listingId: string, image: { blob: Blob; width: number; height: number }, position: number) {
+  const path = `${await userId()}/${listingId}/${crypto.randomUUID()}.jpg`
+  await check(supabase.storage.from(PHOTOS).upload(path, image.blob, { contentType: 'image/jpeg', cacheControl: '31536000' }))
+  return (await check(supabase.from('listing_photos').insert({ listing_id: listingId, path, position, width: image.width, height: image.height }).select('id, path, width, height').single<Photo>()))!
+}
+export async function removePhoto(photo: Photo) {
+  await check(supabase.from('listing_photos').delete().eq('id', photo.id))
+  await check(supabase.storage.from(PHOTOS).remove([photo.path]))
+}
+
+export const listDocuments = async (listingId: string) => (await check(supabase.from('listing_documents').select('id, name, path').eq('listing_id', listingId).order('created_at').overrideTypes<Doc[]>())) ?? []
+export async function addDocument(listingId: string, file: File) {
+  const extension = file.name.includes('.') ? file.name.split('.').pop()!.toLowerCase().replace(/[^a-z0-9]/g, '') : 'bin'
+  const path = `${await userId()}/${listingId}/${crypto.randomUUID()}.${extension}`
+  await check(supabase.storage.from(DOCUMENTS).upload(path, file, { contentType: file.type }))
+  return (await check(supabase.from('listing_documents').insert({ listing_id: listingId, path, name: file.name.slice(0, 200) }).select('id, name, path').single<Doc>()))!
+}
+export async function removeDocument(doc: Doc) {
+  await check(supabase.from('listing_documents').delete().eq('id', doc.id))
+  await check(supabase.storage.from(DOCUMENTS).remove([doc.path]))
+}
+/** Opens a private document in a new tab, through a signed link that stops working after a minute. */
+export async function openDocument(path: string) {
+  // The tab is opened inside the click, before the link is known, so the browser does not block it.
+  const tab = window.open('', '_blank')
+  try {
+    const { signedUrl } = (await check(supabase.storage.from(DOCUMENTS).createSignedUrl(path, 60)))!
+    if (!tab) return void (location.href = signedUrl)
+    tab.opener = null
+    tab.location.href = signedUrl
+  } catch (error) {
+    tab?.close()
+    throw error
+  }
+}
+
+/** Removes the listing and its files. */
+export async function deleteListing(id: string) {
+  // shortcut: files are removed first, so a failure in between leaves a listing without files, never files without a listing.
+  const photos = (await check(supabase.from('listing_photos').select('path').eq('listing_id', id).overrideTypes<{ path: string }[]>())) ?? []
+  const documents = await listDocuments(id)
+  if (photos.length) await check(supabase.storage.from(PHOTOS).remove(photos.map((p) => p.path)))
+  if (documents.length) await check(supabase.storage.from(DOCUMENTS).remove(documents.map((d) => d.path)))
+  await check(supabase.from('listings').delete().eq('id', id))
+}
+
+// ── Trust: reports and review ─────────────────────────────────────────────────
+
+export const REPORT_REASONS = ['not_owner', 'wrong_details', 'scam', 'duplicate', 'other'] as const
+export type ReportReason = (typeof REPORT_REASONS)[number]
+export const reportListing = (id: string, reason: ReportReason, details: string) => rpc<void>('report_listing', { p_id: id, p_reason: reason, p_details: details })
+
+export interface ReviewItem extends PlotCard {
+  description: string
+  updated_at: string
+  perimeter_m: number
+  seller_name: string
+  geometry: Polygon
+  documents: Doc[]
+}
+export interface Report {
+  id: string
+  reason: ReportReason
+  details: string
+  created_at: string
+  listing_id: string
+  listing_title: string
+  listing_status: ListingStatus
+  reporter_name: string
+}
+export const adminListings = (status: 'in_review' | 'published') => rpc<ReviewItem[]>('admin_listings', { p_status: status })
+export const reviewListing = (id: string, approve: boolean, reason?: string) => rpc<void>('review_listing', { p_id: id, p_approve: approve, p_reason: reason ?? null })
+export const setVerified = (id: string, verified: boolean) => rpc<void>('set_verified', { p_id: id, p_verified: verified })
+export const takeDownListing = (id: string, reason: string) => rpc<void>('take_down_listing', { p_id: id, p_reason: reason })
+export const adminReports = () => rpc<Report[]>('admin_reports', {})
+export const resolveReport = (id: string) => rpc<void>('resolve_report', { p_id: id })

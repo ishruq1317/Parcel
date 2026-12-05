@@ -14,6 +14,7 @@ const ForgotPassword = lazy(() => recover().then((m) => ({ default: m.ForgotPass
 const ResetPassword = lazy(() => recover().then((m) => ({ default: m.ResetPassword })))
 const VerifyEmail = lazy(() => recover().then((m) => ({ default: m.VerifyEmail })))
 const AppHome = lazy(() => import('@/pages/app/Home'))
+const ListingWizard = lazy(() => import('@/pages/app/ListingWizard'))
 const Legal = lazy(() => import('@/pages/Legal'))
 const Search = lazy(() => import('@/pages/Search'))
 const Plot = lazy(() => import('@/pages/Plot'))
@@ -41,7 +42,10 @@ export const router = createBrowserRouter(
             {
               path: 'app',
               element: <RequireAuth />,
-              children: [{ index: true, element: <AppHome /> }],
+              children: [
+                { index: true, element: <AppHome /> },
+                { element: <RequireAuth roles={['seller']} />, children: [{ path: 'listings/:id', element: <ListingWizard /> }] },
+              ],
             },
             { path: '*', element: <NotFound /> },
           ],

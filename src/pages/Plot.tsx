@@ -1,10 +1,11 @@
 import length from '@turf/length'
-import { ArrowLeft, BadgeCheck, CircleDashed, ExternalLink, FlaskConical, Ruler } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, CircleDashed, ExternalLink, FlaskConical, Ruler, UserRound } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { MapGate, useMapAllowed } from '@/components/map/MapGate'
 import { PlotBadges, PlotCard, PlotShape, useUnits } from '@/components/PlotCard'
+import { ReportListing } from '@/components/TrustDialogs'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getPlot, photoUrl, similarPlots, useAsync, type Plot as PlotData, type Similar } from '@/lib/api'
@@ -118,7 +119,8 @@ export default function Plot() {
         <Button onClick={reload}>{t('common.retry')}</Button>
       </EmptyState>
     )
-  if (!plot)
+  // A draft without a boundary has no page yet; its owner edits it in the wizard.
+  if (!plot || !plot.geometry)
     return (
       <EmptyState title={t('plot.notFoundTitle')} text={t('plot.notFoundText')}>
         <Button asChild variant="cta">
@@ -216,6 +218,14 @@ export default function Plot() {
           </section>
 
           <div className="grid gap-2">
+            {plot.is_owner && (
+              <Note icon={UserRound}>
+                {t('plot.yours', { status: t(`listings.status.${plot.status}`) })}{' '}
+                <L to="/app" className="font-medium underline underline-offset-4">
+                  {t('nav.listings')}
+                </L>
+              </Note>
+            )}
             {plot.is_demo && <Note icon={FlaskConical}>{t('plot.demoNote')}</Note>}
             {plot.verified && <Note icon={BadgeCheck}>{t('plot.verifiedNote')}</Note>}
             {!plot.exact_shown && <Note icon={CircleDashed}>{t('plot.approximateNote')}</Note>}
@@ -270,6 +280,11 @@ export default function Plot() {
             )}
           </section>
           {similar && <Comparison plot={plot} context={similar.context} />}
+          {!plot.is_owner && (
+            <div>
+              <ReportListing id={plot.id} />
+            </div>
+          )}
         </aside>
       </div>
 

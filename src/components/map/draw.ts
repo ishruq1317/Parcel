@@ -65,8 +65,11 @@ export function createDraw(map: Map, kind: DrawKind, initial: Polygon | null, on
   draw.start()
 
   let finished = false
+  // While a shape is being replaced, the steps in between (cleared, added, selected) are not reported: only the result is.
+  let replacing = false
   const shape = () => draw.getSnapshot().find((f) => f.geometry.type === type && f.properties.mode === mode)
   const report = () =>
+    !replacing &&
     onChange({ geometry: (shape()?.geometry as Polygon | LineString | undefined) ?? null, finished: finished && Boolean(shape()), canUndo: draw.canUndo(), canRedo: draw.canRedo() })
   /** After the shape is closed it is edited, not redrawn: there is only ever one. */
   const edit = () => {
@@ -77,12 +80,17 @@ export function createDraw(map: Map, kind: DrawKind, initial: Polygon | null, on
     draw.selectFeature(id)
   }
   const set = (polygon: Polygon | null) => {
-    draw.clear()
-    finished = false
-    draw.setMode(mode)
-    if (polygon) {
-      draw.addFeatures([{ type: 'Feature', geometry: polygon, properties: { mode } }])
-      edit()
+    replacing = true
+    try {
+      draw.clear()
+      finished = false
+      draw.setMode(mode)
+      if (polygon) {
+        draw.addFeatures([{ type: 'Feature', geometry: polygon, properties: { mode } }])
+        edit()
+      }
+    } finally {
+      replacing = false
     }
     report()
   }
