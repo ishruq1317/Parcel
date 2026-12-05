@@ -131,7 +131,7 @@ grant update (position) on public.listing_photos to authenticated;
 -- Who may see a listing at all.
 create function public.listing_visible(l public.listings) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select l.owner = (select auth.uid())
+  select coalesce(l.owner = (select auth.uid()), false)
       or public.is_admin()
       or (l.status in ('published', 'sold') and not l.sandbox)
 $$;
@@ -139,7 +139,8 @@ $$;
 -- Who may see the true boundary of an "approximate" listing. Phase 5 adds buyers the seller has approved.
 create function public.can_see_boundary(l public.listings) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select l.location_visibility = 'exact' or l.owner = (select auth.uid()) or public.is_admin()
+  -- coalesce: a visitor without an account has no uid, and null must mean no.
+  select l.location_visibility = 'exact' or coalesce(l.owner = (select auth.uid()), false) or public.is_admin()
 $$;
 
 -- The card of a listing as the public may see it. Never contains the true boundary of an approximate listing.
@@ -256,7 +257,7 @@ language sql stable security definer set search_path = public, extensions, pg_te
     'perimeter_m', round(l.perimeter_m::numeric, 1),
     'exact_shown', public.can_see_boundary(l),
     'geometry', st_asgeojson(case when public.can_see_boundary(l) then l.boundary else l.public_boundary end, 7)::jsonb,
-    'is_owner', l.owner = (select auth.uid()),
+    'is_owner', coalesce(l.owner = (select auth.uid()), false),
     'seller_name', (select p.display_name from public.profiles p where p.id = l.owner),
     'rejection_reason', case when l.owner = (select auth.uid()) or public.is_admin() then l.rejection_reason end,
     'photos', coalesce((
