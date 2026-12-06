@@ -117,3 +117,20 @@ for (const path of ['/en', '/en/how-it-works', '/en/pricing', '/en/faq', '/de', 
     await expectAccessible(page)
   })
 }
+
+test('the command palette opens from the keyboard and from its button, and goes to a page', async ({ page }) => {
+  await page.goto('/en')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const palette = page.getByRole('dialog', { name: 'Command palette' })
+  await page.keyboard.press('ControlOrMeta+k')
+  await expect(palette).toBeVisible()
+  await page.keyboard.press('ControlOrMeta+k')
+  await expect(palette).toBeHidden()
+  await page.getByTestId('open-palette').click()
+  await expect(palette.getByRole('option', { name: 'Pricing' })).toBeVisible()
+  await expectAccessible(page)
+  await palette.getByRole('combobox').fill('pric')
+  await palette.getByRole('option', { name: 'Pricing' }).click()
+  await expect(page).toHaveURL(/\/en\/pricing$/)
+  await expect(palette).toBeHidden()
+})

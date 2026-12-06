@@ -84,12 +84,11 @@ export function onConsentLocale(fn: (locale: string) => void) {
   wanted = undefined
 }
 
-function addLanguageMenu(modal: Element) {
+function addLanguageMenu(modal: Element, current = i18n.language || initialLocale) {
   modal.querySelector('.cc-lang')?.remove()
   const label = document.createElement('label')
   label.className = 'cc-lang'
   const text = document.createElement('span')
-  const current = i18n.language || initialLocale
   text.textContent = i18n.getFixedT(current)('common.language')
   const select = document.createElement('select')
   for (const l of locales) select.add(new Option(nativeName(l), l, false, l === current))
@@ -104,9 +103,10 @@ let ready: Promise<void> | undefined
 export async function setConsentLanguage(lng: string) {
   if (!ready) return // not started yet: initConsent() picks up the current language itself
   await ready
-  await CookieConsent.setLanguage(lng, true)
+  // Nothing to do when the banner is in that language already: drawing it again would only delay it.
+  if (!(await CookieConsent.setLanguage(lng))) return
   const modal = document.querySelector('#cc-main .cm')
-  if (modal) addLanguageMenu(modal)
+  if (modal) addLanguageMenu(modal, lng)
 }
 
 function apply() {

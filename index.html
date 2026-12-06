@@ -17,7 +17,27 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown while the app loads, so the first thing on screen is not a blank page. The app replaces it. -->
+      <div class="flex min-h-dvh flex-col" aria-busy="true">
+        <div class="border-b">
+          <div class="mx-auto flex h-16 max-w-7xl items-center px-4">
+            <span class="inline-flex items-center gap-2 text-[1.35rem] leading-none font-extrabold tracking-[-0.045em]">
+              <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true" focusable="false">
+                <path d="M7 9 25 5l2 18L9 27Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                <circle cx="7" cy="9" r="3.8" fill="var(--clay)" />
+              </svg>
+              parcela
+            </span>
+          </div>
+        </div>
+        <div class="mx-auto grid w-full max-w-7xl gap-4 px-4 py-10">
+          <div class="h-9 w-64 animate-pulse rounded-md bg-muted"></div>
+          <div class="h-5 w-96 max-w-full animate-pulse rounded-md bg-muted"></div>
+          <div class="h-64 w-full animate-pulse rounded-md bg-muted"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

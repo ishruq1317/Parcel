@@ -70,5 +70,5 @@ test('with a backend connected, the demo opens and the map search lists plots', 
   test.skip(await demo.isDisabled(), 'this deployment has no backend connected yet')
   await demo.click()
   await expect(page).toHaveURL(/\/en\/search/)
-  await expect(page.getByTestId('plot-area').first()).toBeVisible()
+  await expect(page.getByTestId('results').locator('[data-plot]').first()).toBeVisible()
 })

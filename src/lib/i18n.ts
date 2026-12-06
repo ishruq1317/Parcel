@@ -1,11 +1,12 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import en from '../locales/en.json'
 
-// Adding a language means adding one file to src/locales.
-const files = import.meta.glob<{ default: Record<string, unknown> }>('../locales/*.json')
+// Adding a language means adding one file to src/locales. English is also the fallback of every other
+// language, so it ships with the app; the others are fetched when chosen.
+const files = import.meta.glob<{ default: Record<string, unknown> }>(['../locales/*.json', '!../locales/en.json'])
 const code = (path: string) => path.slice(path.lastIndexOf('/') + 1, -5)
-export const locales = Object.keys(files)
-  .map(code)
+export const locales = ['en', ...Object.keys(files).map(code).sort()]
   .sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)))
 export const LANG_KEY = 'parcela.lang'
 
@@ -50,6 +51,10 @@ void i18n
   .init({
     lng: initialLocale,
     fallbackLng: 'en',
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
+    // English is there already, so the first render can use it without waiting a turn.
+    initAsync: false,
     supportedLngs: locales,
     interpolation: { escapeValue: false },
     returnObjects: true,

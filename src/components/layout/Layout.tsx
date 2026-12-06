@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation, useParams } from 'react-router'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -7,9 +7,11 @@ import { useAuth, type Role } from '@/lib/auth'
 import { onConsentLocale, setConsentLanguage } from '@/lib/consent'
 import { detectLocale, isLocale } from '@/lib/i18n'
 import { useLocalePath, useSwitchLocale } from '@/lib/locale'
-import { CommandPalette } from './CommandPalette'
 import { Footer } from './Footer'
 import { Header } from './Header'
+
+// Fetched the first time it is asked for.
+const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })))
 
 export function PageSkeleton() {
   return (
@@ -54,8 +56,18 @@ export function LocaleGate() {
 
 export function Layout() {
   const { t } = useTranslation()
-  const [palette, setPalette] = useState(false)
+  const [palette, setPalette] = useState<boolean>() // undefined: never opened, so not loaded
   const { pathname } = useLocation()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPalette((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   useEffect(() => {
     window.scrollTo(0, 0) // returns a Promise in newer browsers, so it must not be the effect's return value
   }, [pathname])
@@ -73,7 +85,11 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
-      <CommandPalette open={palette} onOpenChange={setPalette} />
+      {palette !== undefined && (
+        <Suspense fallback={null}>
+          <CommandPalette open={palette} onOpenChange={setPalette} />
+        </Suspense>
+      )}
     </div>
   )
 }
