@@ -156,7 +156,8 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* Zero, not a tiny value: a tiny one turns every inherited colour into a transition that ripples down the page one frame per level. */
+      transition-duration: 0s !important;
       scroll-behavior: auto !important;
     }
   }

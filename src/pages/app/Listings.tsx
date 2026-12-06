@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { PlotShape, useUnits } from '@/components/PlotCard'
+import { TrendChart } from '@/components/TrendChart'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError, deleteListing, demoApprove, myListings, photoUrl, saveListing, setListingStatus, submitListing, useAsync, type ListingStatus, type OwnListing } from '@/lib/api'
+import { ApiError, deleteListing, demoApprove, listingStats, myListings, photoUrl, saveListing, setListingStatus, submitListing, useAsync, type ListingStatus, type OwnListing } from '@/lib/api'
 import { formatArea, formatPrice, formatPricePerM2 } from '@/lib/geo'
 import { L, useLocale, useLocalePath } from '@/lib/locale'
 import { EmptyState } from '../Status'
@@ -30,6 +31,8 @@ export default function Listings() {
   const navigate = useNavigate()
   const units = useUnits()
   const { data: listings, loading, error, reload } = useAsync(myListings, [])
+  // The numbers are an extra: the page works without them.
+  const { data: stats } = useAsync(listingStats, [])
   const [busy, setBusy] = useState<string | null>(null)
   const [toDelete, setToDelete] = useState<OwnListing | null>(null)
 
@@ -99,8 +102,10 @@ export default function Listings() {
         {listings?.map((l) => {
           const editable = l.status === 'draft' || l.status === 'rejected'
           const disabled = busy === l.id
+          const numbers = stats?.find((s) => s.id === l.id)
           return (
-            <li key={l.id} className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-soft sm:flex-row" data-listing={l.id} data-status={l.status}>
+            <li key={l.id} className="overflow-hidden rounded-xl border bg-card shadow-soft" data-listing={l.id} data-status={l.status}>
+             <div className="flex flex-col sm:flex-row">
               <div className="relative aspect-[16/10] shrink-0 sm:w-44">
                 {l.photo ? <img src={photoUrl(l.photo)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" /> : <PlotShape polygon={l.shape} landUse={l.land_use} approximate={l.approximate} className="absolute inset-0 size-full" />}
               </div>
@@ -170,6 +175,12 @@ export default function Listings() {
                   </Button>
                 </div>
               </div>
+             </div>
+              {numbers && (
+                <div className="border-t p-3">
+                  <TrendChart stats={numbers} />
+                </div>
+              )}
             </li>
           )
         })}

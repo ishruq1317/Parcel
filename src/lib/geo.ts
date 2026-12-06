@@ -164,6 +164,11 @@ export const countFilters = (filters: Filters) =>
   (filters.land_use?.length ? 1 : 0) +
   FLAGS.filter((key) => filters[key]).length
 
+/** Plots that can be compared side by side. */
+export const MAX_COMPARE = 3
+/** The ids in a compare page's `?ids=`: well-formed, without repeats, three at most. */
+export const compareIds = (text: string | null) => [...new Set((text ?? '').split(',').filter((id) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)))].slice(0, MAX_COMPARE)
+
 // ── Other ─────────────────────────────────────────────────────────────────────
 
 /** "Open in my maps app": the platform's own maps app where there is one, OpenStreetMap otherwise. */

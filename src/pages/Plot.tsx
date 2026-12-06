@@ -1,14 +1,16 @@
 import length from '@turf/length'
 import { ArrowLeft, BadgeCheck, CircleDashed, ExternalLink, FlaskConical, Ruler, UserRound } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
+import { EnquiryBox } from '@/components/EnquiryBox'
 import { MapGate, useMapAllowed } from '@/components/map/MapGate'
+import { CompareButton, FavouriteButton } from '@/components/PlotActions'
 import { PlotBadges, PlotCard, PlotShape, useUnits } from '@/components/PlotCard'
 import { ReportListing } from '@/components/TrustDialogs'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { getPlot, photoUrl, similarPlots, useAsync, type Plot as PlotData, type Similar } from '@/lib/api'
+import { getPlot, photoUrl, recordView, similarPlots, useAsync, type Plot as PlotData, type Similar } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { bboxOf, formatAcres, formatDistance, formatHectares, formatM2, formatPrice, formatPricePerM2, mapsAppUrl, padBbox, versusMedian } from '@/lib/geo'
 import { L, useLocale } from '@/lib/locale'
@@ -104,6 +106,10 @@ export default function Plot() {
   const { data: similar } = useAsync(() => similarPlots(id), [id, session?.user.id])
   const [measuring, setMeasuring] = useState(false)
   const [measured, setMeasured] = useState<number | null>(null)
+  const countable = plot?.id === id && plot.status === 'published' && !plot.is_owner
+  useEffect(() => {
+    if (countable) recordView(id)
+  }, [countable, id])
 
   if (loading && plot?.id !== id)
     return (
@@ -279,6 +285,11 @@ export default function Plot() {
               <p className="text-xs text-muted-foreground">{t('plot.listed', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(plot.published_at)) })}</p>
             )}
           </section>
+          <div className="flex flex-wrap gap-2">
+            <FavouriteButton id={plot.id} />
+            <CompareButton id={plot.id} />
+          </div>
+          {plot.status === 'published' && !plot.is_owner && <EnquiryBox listingId={plot.id} price={plot.price} />}
           {similar && <Comparison plot={plot} context={similar.context} />}
           {!plot.is_owner && (
             <div>
@@ -294,7 +305,7 @@ export default function Plot() {
         </h2>
         {similar && !similar.plots.length && <p className="mt-2 text-muted-foreground">{t('plot.similarNone')}</p>}
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="similar-plots">
-          {similar?.plots.map((p) => <PlotCard key={p.id} plot={p} />)}
+          {similar?.plots.map((p) => <PlotCard key={p.id} plot={p} actions={<CompareButton id={p.id} compact />} />)}
         </div>
       </section>
     </div>

@@ -232,3 +232,139 @@ export const setVerified = (id: string, verified: boolean) => rpc<void>('set_ver
 export const takeDownListing = (id: string, reason: string) => rpc<void>('take_down_listing', { p_id: id, p_reason: reason })
 export const adminReports = () => rpc<Report[]>('admin_reports', {})
 export const resolveReport = (id: string) => rpc<void>('resolve_report', { p_id: id })
+
+// ── Buying: favourites, saved searches ────────────────────────────────────────
+
+export const myFavourites = () => rpc<(PlotCard & { shape: Polygon | null })[]>('my_favourites', {})
+export const favouriteIds = async () => ((await check(supabase.from('favourites').select('listing_id').overrideTypes<{ listing_id: string }[]>())) ?? []).map((f) => f.listing_id)
+export async function setFavourite(listingId: string, on: boolean) {
+  if (on) await check(supabase.from('favourites').upsert({ user_id: await userId(), listing_id: listingId }, { ignoreDuplicates: true }))
+  else await check(supabase.from('favourites').delete().eq('listing_id', listingId))
+}
+
+export interface SavedSearch {
+  id: string
+  name: string
+  /** The search page's query string. */
+  query: string
+  created_at: string
+  last_seen_at: string
+  /** Plots published since the search was last opened. */
+  new_count: number
+}
+export const mySavedSearches = () => rpc<SavedSearch[]>('my_saved_searches', {})
+export const saveSearch = (name: string, query: string, area: Polygon, filters: Filters) => rpc<string>('save_search', { p_name: name, p_query: query, p_area: area, p_filters: filters })
+/** Marks the search as seen. Returns when it was last opened, so the page can mark what is new since then. */
+export const openSavedSearch = (id: string) => rpc<string>('open_saved_search', { p_id: id })
+export const deleteSavedSearch = (id: string) => check(supabase.from('saved_searches').delete().eq('id', id))
+
+// ── Enquiries ─────────────────────────────────────────────────────────────────
+
+export const INTENDED_USES = ['home', 'farming', 'forestry', 'leisure', 'investment', 'other'] as const
+export const FINANCING = ['cash', 'mortgage', 'undecided'] as const
+export const TIMINGS = ['now', 'three_months', 'this_year', 'exploring'] as const
+export const STAGES = ['new', 'replied', 'viewing', 'offer', 'closed'] as const
+export type Stage = (typeof STAGES)[number]
+/** The structured part of an enquiry: what lets a seller judge it at a glance. */
+export interface EnquiryAnswers {
+  intended_use: (typeof INTENDED_USES)[number]
+  budget: number | null
+  financing: (typeof FINANCING)[number]
+  timing: (typeof TIMINGS)[number]
+}
+interface EnquiryBase extends EnquiryAnswers {
+  id: string
+  role: 'buyer' | 'seller'
+  stage: Stage
+  created_at: string
+  listing_id: string
+  listing_title: string
+  listing_place: string
+  listing_price: number
+  /** The other person in the conversation. */
+  other_name: string
+}
+export interface EnquirySummary extends EnquiryBase {
+  updated_at: string
+  unread: boolean
+  last_body: string | null
+}
+export interface Message {
+  id: string
+  /** A system note's body is a translation key under `enquiry.system`. */
+  from: 'me' | 'other' | 'system'
+  body: string
+  /** Set on a viewing request: the proposed times. */
+  viewing_times: string[] | null
+  viewing_accepted: string | null
+  viewing_declined: boolean
+  created_at: string
+}
+export interface Enquiry extends EnquiryBase {
+  boundary_shared: boolean
+  sandbox: boolean
+  listing_status: ListingStatus
+  listing_approximate: boolean
+  messages: Message[]
+}
+
+export const createEnquiry = (listingId: string, answers: EnquiryAnswers & { message: string }) => rpc<string>('create_enquiry', { p_listing: listingId, p: answers })
+export const myEnquiries = () => rpc<EnquirySummary[]>('my_enquiries', {})
+/** Opening a conversation also marks it as read. */
+export const getEnquiry = (id: string) => rpc<Enquiry | null>('get_enquiry', { p_id: id })
+/** The signed-in buyer's enquiry about a listing, if there is one. */
+export const myEnquiryFor = async (listingId: string) =>
+  (await check(supabase.from('enquiries').select('id').eq('listing_id', listingId).eq('buyer', await userId()).maybeSingle<{ id: string }>()))?.id ?? null
+export const sendMessage = (id: string, body: string) => rpc<void>('send_message', { p_enquiry: id, p_body: body })
+export const proposeViewing = (id: string, times: string[], note: string) => rpc<void>('propose_viewing', { p_enquiry: id, p_times: times, p_note: note })
+/** `time` null declines all proposed times. */
+export const answerViewing = (messageId: string, time: string | null) => rpc<void>('answer_viewing', { p_message: messageId, p_time: time })
+export const setEnquiryStage = (id: string, stage: Stage) => rpc<void>('set_enquiry_stage', { p_id: id, p_stage: stage })
+export const shareBoundary = (id: string, shared: boolean) => rpc<void>('share_boundary', { p_id: id, p_shared: shared })
+
+/** Calls `onChange` when the thread changes: at once over the realtime connection, and every 20 s in case that connection is not there. */
+export function watchEnquiry(id: string, onChange: () => void) {
+  const channel = supabase
+    .channel(`enquiry-${id}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: `enquiry_id=eq.${id}` }, onChange)
+    .subscribe()
+  const timer = setInterval(() => document.visibilityState === 'visible' && onChange(), 20_000)
+  return () => {
+    clearInterval(timer)
+    void supabase.removeChannel(channel)
+  }
+}
+
+// ── Numbers for sellers ───────────────────────────────────────────────────────
+
+export interface ListingStats {
+  id: string
+  title: string
+  status: ListingStatus
+  /** Totals over the days below. */
+  views: number
+  saves: number
+  enquiries: number
+  days: { day: string; views: number; saves: number; enquiries: number }[]
+}
+export const listingStats = () => rpc<ListingStats[]>('listing_stats', {})
+
+const viewed = new Set<string>()
+/** Counts the opening of a plot page, once per plot and visit. Failing to count is never the visitor's problem. */
+export function recordView(id: string) {
+  if (viewed.has(id)) return
+  viewed.add(id)
+  void supabase.rpc('record_view', { p_id: id }).then(() => {})
+}
+
+// ── Account ───────────────────────────────────────────────────────────────────
+
+export const updateProfile = async (patch: { display_name?: string; notify_enquiries?: boolean; notify_messages?: boolean }) =>
+  void (await check(supabase.from('profiles').update(patch).eq('id', await userId())))
+export const exportMyData = () => rpc<Record<string, unknown>>('export_my_data', {})
+/** Removes the account and everything that belongs to it. */
+export async function deleteMyAccount() {
+  // Stored files first: only the Storage API can remove them.
+  for (const listing of await myListings()) await deleteListing(listing.id)
+  await rpc<void>('delete_my_account', {})
+}

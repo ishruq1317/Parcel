@@ -1,23 +1,29 @@
 import type { Polygon } from 'geojson'
-import { List, Map as MapIcon, MapPin, PenLine, SlidersHorizontal, X } from 'lucide-react'
+import { Bookmark, List, Map as MapIcon, MapPin, PenLine, SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useMemo, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import { Field } from '@/components/Field'
 import { MapGate, useMapAllowed } from '@/components/map/MapGate'
 import { PlaceSearch } from '@/components/map/PlaceSearch'
+import { CompareButton, FavouriteButton } from '@/components/PlotActions'
 import { PlotCard } from '@/components/PlotCard'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import { searchPlots, useAsync } from '@/lib/api'
+import { ApiError, saveSearch, searchPlots, useAsync } from '@/lib/api'
+import { useAuth } from '@/lib/auth'
 import { useForm } from '@/lib/form'
-import { bboxOf, countFilters, DEFAULT_BBOX, LAND_USES, padBbox, parseSearch, searchParams, validateBoundary, type Bbox, type Filters, type LandUse, type SearchState } from '@/lib/geo'
+import { bboxOf, countFilters, DEFAULT_BBOX, LAND_USES, padBbox, parseSearch, polygonFrom, searchParams, validateBoundary, type Bbox, type Filters, type LandUse, type SearchState } from '@/lib/geo'
+import { L } from '@/lib/locale'
 import { EmptyState } from './Status'
 
 const RANGES = ['price', 'area', 'ppm'] as const
@@ -119,13 +125,64 @@ function FiltersForm({ filters, onApply }: { filters: Filters; onApply: (filters
   )
 }
 
+/** Names the current search and keeps it. Mount it only while it is open. */
+function SaveSearchDialog({ state, onClose }: { state: SearchState; onClose: () => void }) {
+  const { t } = useTranslation()
+  const [name, setName] = useState(state.q ?? '')
+  const [error, setError] = useState<string>()
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    if (!name.trim()) return setError('errors.db.name_required')
+    setBusy(true)
+    try {
+      const [w, s, east, n] = state.bbox
+      await saveSearch(name.trim(), searchParams(state).toString(), state.shape ?? polygonFrom([[w, s], [east, s], [east, n], [w, n]]), state.filters)
+      toast.success(t('buyer.searchSavedToast'))
+      onClose()
+    } catch (err) {
+      setError(err instanceof ApiError ? err.key : 'errors.generic')
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t('buyer.saveSearch')}</DialogTitle>
+          <DialogDescription>{t('buyer.saveSearchText')}</DialogDescription>
+        </DialogHeader>
+        <form onSubmit={(e) => void submit(e)} noValidate className="grid gap-4">
+          <Field label={t('buyer.searchName')} error={error}>
+            {(c) => <Input {...c} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required data-testid="search-name" />}
+          </Field>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={onClose}>
+              {t('common.cancel')}
+            </Button>
+            <Button type="submit" variant="cta" disabled={busy} data-testid="confirm-save-search">
+              {t('common.save')}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 export default function Search() {
   const { t } = useTranslation()
+  const { session, profile } = useAuth()
+  const { pathname, search } = useLocation()
+  const [saving, setSaving] = useState(false)
   const [params, setParams] = useSearchParams()
   const key = params.toString()
   // The URL is the state: the area searched, every filter and a drawn area can be shared or reloaded.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const state = useMemo(() => parseSearch(params), [key])
+  // Set when a saved search is opened: plots published after that moment are marked as new.
+  const since = Date.parse(params.get('since') ?? '')
   const zoom = Math.log2(720 / (state.bbox[2] - state.bbox[0]))
   const { data, error, loading, reload } = useAsync(() => searchPlots(state.bbox, zoom, state.filters, state.shape), [key])
 
@@ -178,11 +235,26 @@ export default function Search() {
               {count}
               {state.shape && <span className="font-normal text-muted-foreground"> {t('search.inArea')}</span>}
             </h1>
-            {active > 0 && (
-              <Button variant="link" size="sm" className="h-auto p-0" onClick={() => update({ filters: {} })}>
-                {t('search.clearFilters')}
-              </Button>
-            )}
+            <div className="flex items-center gap-3">
+              {active > 0 && (
+                <Button variant="link" size="sm" className="h-auto p-0" onClick={() => update({ filters: {} })}>
+                  {t('search.clearFilters')}
+                </Button>
+              )}
+              {!session ? (
+                <Button asChild variant="link" size="sm" className="h-auto p-0">
+                  <L to={`/login?next=${encodeURIComponent(pathname + search)}`}>
+                    <Bookmark /> {t('buyer.saveSearch')}
+                  </L>
+                </Button>
+              ) : (
+                profile?.role === 'buyer' && (
+                  <Button variant="link" size="sm" className="h-auto p-0" onClick={() => setSaving(true)} data-testid="save-search">
+                    <Bookmark /> {t('buyer.saveSearch')}
+                  </Button>
+                )
+              )}
+            </div>
           </div>
           {data && data.total > plots.length && <p className="text-xs text-muted-foreground">{t('search.capped', { shown: plots.length, total: data.total })}</p>}
         </div>
@@ -218,18 +290,30 @@ export default function Search() {
                 setSelected(f.properties.id)
                 setFly({ lng: f.properties.lng, lat: f.properties.lat, key: Date.now() })
               }}
+              footer={
+                f.properties.published_at &&
+                Date.parse(f.properties.published_at) > since && (
+                  <Badge className="self-start bg-primary text-primary-foreground" data-testid="new-badge">
+                    {t('buyer.new')}
+                  </Badge>
+                )
+              }
               actions={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setSelected(f.properties.id)
-                    setFly({ lng: f.properties.lng, lat: f.properties.lat, key: Date.now() })
-                    setView('map')
-                  }}
-                >
-                  <MapPin /> {t('search.showOnMap')}
-                </Button>
+                <>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setSelected(f.properties.id)
+                      setFly({ lng: f.properties.lng, lat: f.properties.lat, key: Date.now() })
+                      setView('map')
+                    }}
+                  >
+                    <MapPin /> {t('search.showOnMap')}
+                  </Button>
+                  <FavouriteButton id={f.properties.id} compact />
+                  <CompareButton id={f.properties.id} compact />
+                </>
               }
             />
           ))}
@@ -321,6 +405,7 @@ export default function Search() {
         </Button>
       </div>
 
+      {saving && <SaveSearchDialog state={state} onClose={() => setSaving(false)} />}
       <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
         <SheetContent side="left" className="w-full gap-0 sm:max-w-md">
           <SheetHeader>

@@ -15,6 +15,13 @@ const ResetPassword = lazy(() => recover().then((m) => ({ default: m.ResetPasswo
 const VerifyEmail = lazy(() => recover().then((m) => ({ default: m.VerifyEmail })))
 const AppHome = lazy(() => import('@/pages/app/Home'))
 const ListingWizard = lazy(() => import('@/pages/app/ListingWizard'))
+const buyer = () => import('@/pages/app/Buyer')
+const Favourites = lazy(() => buyer().then((m) => ({ default: m.Favourites })))
+const SavedSearches = lazy(() => buyer().then((m) => ({ default: m.SavedSearches })))
+const Enquiries = lazy(() => import('@/pages/app/Enquiries'))
+const Enquiry = lazy(() => import('@/pages/app/Enquiry'))
+const Account = lazy(() => import('@/pages/app/Account'))
+const Compare = lazy(() => import('@/pages/Compare'))
 const Legal = lazy(() => import('@/pages/Legal'))
 const Search = lazy(() => import('@/pages/Search'))
 const Plot = lazy(() => import('@/pages/Plot'))
@@ -38,13 +45,30 @@ export const router = createBrowserRouter(
             { index: true, element: <Landing /> },
             { path: 'search', element: <Search /> },
             { path: 'plot/:id', element: <Plot /> },
+            { path: 'compare', element: <Compare /> },
             ...(['privacy', 'cookies', 'terms', 'imprint'] as const).map((doc) => ({ path: doc, element: <Legal doc={doc} /> })),
             {
               path: 'app',
               element: <RequireAuth />,
               children: [
                 { index: true, element: <AppHome /> },
-                { element: <RequireAuth roles={['seller']} />, children: [{ path: 'listings/:id', element: <ListingWizard /> }] },
+                { path: 'account', element: <Account /> },
+                { path: 'enquiries/:id', element: <Enquiry /> },
+                {
+                  element: <RequireAuth roles={['seller']} />,
+                  children: [
+                    { path: 'listings/:id', element: <ListingWizard /> },
+                    { path: 'pipeline', element: <Enquiries /> },
+                  ],
+                },
+                {
+                  element: <RequireAuth roles={['buyer']} />,
+                  children: [
+                    { path: 'favourites', element: <Favourites /> },
+                    { path: 'saved-searches', element: <SavedSearches /> },
+                    { path: 'enquiries', element: <Enquiries /> },
+                  ],
+                },
               ],
             },
             { path: '*', element: <NotFound /> },

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { fixturePolygon, FIXTURE_AREA_M2, selfIntersecting, tooSmall } from '../../tests/fixtures'
 import {
   bboxOf,
+  compareIds,
   countFilters,
   DEFAULT_BBOX,
   formatArea,
@@ -106,4 +107,10 @@ test('the still map projects plots into the picture', () => {
   const [x, y] = projection.point([box[0], box[3]])
   expect([Math.round(x), Math.round(y)]).toEqual([0, 0])
   expect(projection.path(fixturePolygon)).toMatch(/^M[\d. ]+L[\d. L]+Z$/)
+})
+
+test('a comparison takes well-formed ids from the URL, once each, three at most', () => {
+  const id = (n: number) => `10000000-0000-4000-8000-00000000000${n}`
+  expect(compareIds(null)).toEqual([])
+  expect(compareIds(`${id(1)},nonsense,${id(1)},${id(2)},<script>,${id(3)},${id(4)}`)).toEqual([id(1), id(2), id(3)])
 })

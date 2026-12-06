@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, useNavigate } from 'react-router'
 import { Logo } from '@/components/Logo'
+import { CompareLink } from '@/components/PlotActions'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -60,6 +61,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
             <Search /> {t('cmd.open')}
             <kbd className="ml-2 rounded border bg-muted px-1.5 text-[11px] font-semibold">Ctrl K</kbd>
           </Button>
+          <CompareLink />
           <ThemeToggle />
           {session ? (
             <DropdownMenu>
