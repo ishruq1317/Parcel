@@ -74,9 +74,15 @@ async function translation(lng: string): Promise<CookieConsent.Translation> {
   }
 }
 
-// The banner's own language menu. The router registers how to switch the whole site.
-let switchSite: (locale: string) => void = () => {}
-export const onConsentLocale = (fn: (locale: string) => void) => void (switchSite = fn)
+// The banner's own language menu. The router registers how to switch the whole site;
+// the banner can be up before the app is, so a choice made that early waits for it.
+let wanted: string | undefined
+let switchSite: (locale: string) => void = (locale) => void (wanted = locale)
+export function onConsentLocale(fn: (locale: string) => void) {
+  switchSite = fn
+  if (wanted) fn(wanted)
+  wanted = undefined
+}
 
 function addLanguageMenu(modal: Element) {
   modal.querySelector('.cc-lang')?.remove()

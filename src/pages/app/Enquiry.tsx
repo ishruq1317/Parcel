@@ -75,7 +75,7 @@ function ViewingDialog({ onClose, onSend }: { onClose: () => void; onSend: (time
 }
 
 /** One entry of the thread: a message, a viewing request with its answer, or a note from the system. */
-function Entry({ message, onAnswer }: { message: Message; onAnswer: (time: string | null) => void }) {
+function Entry({ message, other, onAnswer }: { message: Message; other: string; onAnswer: (time: string | null) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const when = (iso: string, style: 'short' | 'full' = 'short') => new Intl.DateTimeFormat(locale, { dateStyle: style === 'full' ? 'full' : 'medium', timeStyle: 'short' }).format(new Date(iso))
@@ -90,7 +90,7 @@ function Entry({ message, onAnswer }: { message: Message; onAnswer: (time: strin
   return (
     <li className={cn('grid max-w-[min(34rem,88%)] gap-1', mine ? 'justify-self-end' : 'justify-self-start')} data-from={message.from}>
       <div className={cn('rounded-2xl px-3.5 py-2.5', mine ? 'rounded-br-sm bg-primary text-primary-foreground' : 'rounded-bl-sm border bg-card')}>
-        <span className="sr-only">{t(mine ? 'enquiry.fromMe' : 'enquiry.fromOther')}: </span>
+        <span className="sr-only">{mine ? t('enquiry.fromMe') : other}: </span>
         {message.viewing_times && (
           <div data-testid="viewing-request">
             <p className="flex items-center gap-2 font-semibold">
@@ -242,7 +242,7 @@ export default function EnquiryThread() {
 
       <ol className="mt-6 grid gap-3" aria-label={t('enquiry.thread')} aria-live="polite" data-testid="thread">
         {enquiry.messages.map((m) => (
-          <Entry key={m.id} message={m} onAnswer={(time) => void act(() => answerViewing(m.id, time), time ? 'enquiry.viewingAgreedToast' : undefined)} />
+          <Entry key={m.id} message={m} other={enquiry.other_name} onAnswer={(time) => void act(() => answerViewing(m.id, time), time ? 'enquiry.viewingAgreedToast' : undefined)} />
         ))}
       </ol>
       <div ref={end} />

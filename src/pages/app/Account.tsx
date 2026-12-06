@@ -70,8 +70,8 @@ export default function Account() {
     setBusy(true)
     try {
       await deleteMyAccount()
-      // Leave the protected page first, or its guard would send the visitor to the login page.
-      await navigate(lp('/'))
+      // Leave the protected page first (flushSync: really gone, not on its way), or its guard would send the visitor to the login page.
+      await navigate(lp('/'), { flushSync: true })
       await signOut()
       toast.success(t('account.deleted'))
     } catch (e) {

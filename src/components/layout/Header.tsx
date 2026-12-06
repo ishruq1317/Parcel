@@ -35,8 +35,8 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
     }`
 
   async function leave() {
-    // Leave the protected page first, or its guard would send the visitor to the login page.
-    await navigate(lp('/'))
+    // Leave the protected page first (flushSync: really gone, not on its way), or its guard would send the visitor to the login page.
+    await navigate(lp('/'), { flushSync: true })
     await signOut()
   }
 
@@ -49,7 +49,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
         <L to={session ? '/app' : '/'} aria-label={t('nav.home')} className="rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           <Logo />
         </L>
-        <nav aria-label={t('nav.main')} className="ml-4 hidden gap-1 md:flex">
+        <nav aria-label={t('nav.main')} className="ml-4 hidden gap-1 lg:flex">
           {links.map((l) => (
             <NavLink key={l.to} to={lp(l.to)} end={l.to === '/app'} className={item}>
               {t(l.label)}
@@ -57,9 +57,9 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <Button variant="outline" onClick={onOpenPalette} className="hidden text-muted-foreground lg:inline-flex" data-testid="open-palette">
+          <Button variant="outline" onClick={onOpenPalette} className="hidden text-muted-foreground xl:inline-flex" data-testid="open-palette">
             <Search /> {t('cmd.open')}
-            <kbd className="ml-2 rounded border bg-muted px-1.5 text-[11px] font-semibold">Ctrl K</kbd>
+            <kbd className="ml-2 rounded border bg-muted px-1.5 text-[11px] font-semibold">{t('cmd.key')}</kbd>
           </Button>
           <CompareLink />
           <ThemeToggle />
@@ -98,7 +98,7 @@ export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
           )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label={t('nav.menu')}>
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t('nav.menu')}>
                 <Menu />
               </Button>
             </SheetTrigger>

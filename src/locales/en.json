@@ -61,7 +61,8 @@
     "searchFor": "Search plots near “{{query}}”",
     "navigate": "Go to",
     "actions": "Actions",
-    "toggleTheme": "Switch theme"
+    "toggleTheme": "Switch theme",
+    "key": "Ctrl K"
   },
   "footer": {
     "label": "Legal",
@@ -185,7 +186,84 @@
     "title": "Find, check and buy land on a map",
     "lead": "Every plot appears as its real boundary, with area and price per m² worked out from the geometry.",
     "cta": "Explore the map",
-    "demo": "Try the demo"
+    "demo": "Try the demo",
+    "search": {
+      "label": "Search for land",
+      "landUse": "Land use",
+      "anyUse": "Any land use",
+      "maxPrice": "Price up to (€)",
+      "minArea": "Area from (m²)",
+      "submit": "Search the map"
+    },
+    "preview": {
+      "alt": "Outlines of the demo plots around Estremoz and Arraiolos",
+      "note": "A still preview of the demo plots. They are fictional.",
+      "empty": "A stylised plot map. The demo plots appear here once the backend is connected."
+    },
+    "different": {
+      "title": "What you see here that you do not see elsewhere",
+      "items": [
+        {
+          "h": "The real boundary",
+          "p": "A plot is the shape its seller traced or uploaded, not a pin beside a road. You see where it starts and ends before you ask anything."
+        },
+        {
+          "h": "Figures that match the shape",
+          "p": "Area, perimeter and price per m² are worked out on the server from the boundary, so the numbers on the page and the outline on the map always agree."
+        },
+        {
+          "h": "The price in context",
+          "p": "Each plot page compares its price per m² with similar land nearby and tells you how many plots the comparison rests on."
+        },
+        {
+          "h": "Honest about location",
+          "p": "A seller may keep the exact position private. You then see a clearly marked approximate area until the seller shares the boundary with you."
+        },
+        {
+          "h": "Search inside your own shape",
+          "p": "Draw the area you care about and search inside it. Filter by land use, price, size, price per m², road access, water and power."
+        },
+        {
+          "h": "Checked before it goes live",
+          "p": "A reviewer looks at every listing before it is published. “Verified” means a reviewer has seen an ownership document. It is not a legal guarantee."
+        }
+      ]
+    },
+    "shots": {
+      "title": "The product, as it is",
+      "lead": "Screenshots of the running app with demo data.",
+      "items": {
+        "search": {
+          "h": "Map-first search",
+          "p": "The list and the map show the same plots. Move the map, draw an area, or filter; the address bar keeps the view so you can share it."
+        },
+        "plot": {
+          "h": "The plot page",
+          "p": "Boundary, area, price per m², access and utilities, photos and similar plots nearby."
+        },
+        "wizard": {
+          "h": "Listing in four steps",
+          "p": "Draw the boundary or upload a GeoJSON or KML file, add the details and photos, then send it for review."
+        },
+        "thread": {
+          "h": "One conversation per enquiry",
+          "p": "A structured first message, then a thread where either side can propose times for a viewing."
+        },
+        "pipeline": {
+          "h": "A pipeline for sellers",
+          "p": "Enquiries move from New to Closed, next to views, saves and enquiries for each listing."
+        },
+        "compare": {
+          "h": "Compare up to three plots",
+          "p": "Side by side: price, area, price per m², land use, access and utilities."
+        }
+      },
+      "alt": "Screenshot: {{name}}"
+    },
+    "final": {
+      "title": "Have a look around",
+      "text": "The map is open to everyone. The demo lets you try a buyer’s or a seller’s account without signing up."
+    }
   },
   "app": {
     "welcome": "Hello, {{name}}",
@@ -538,7 +616,6 @@
     "with": "with {{name}}",
     "fromBuyer": "from {{name}}",
     "fromMe": "You",
-    "fromOther": "They",
     "thread": "Conversation",
     "move": "Move",
     "moveTo": "Move to",
@@ -607,6 +684,133 @@
     "deleteConfirm": "Everything that belongs to your account is removed for good. This cannot be undone.",
     "deleted": "Your account has been deleted",
     "demoNote": "This is a demo sandbox account. It and everything in it is erased automatically within 24 hours."
+  },
+  "how": {
+    "title": "How it works",
+    "lead": "The same three steps whether you are looking for land or offering it.",
+    "buyers": {
+      "title": "For buyers",
+      "steps": [
+        {
+          "h": "Search the map",
+          "p": "Move the map or draw an area. Narrow it down by price, size, land use and utilities."
+        },
+        {
+          "h": "Check the plot",
+          "p": "Look at the boundary, the area and the price per m², then at access, water, power and the plots nearby. Keep favourites, compare up to three, save a search."
+        },
+        {
+          "h": "Ask and visit",
+          "p": "Send an enquiry with what you plan, your budget and your timing. Agree a viewing in the conversation."
+        }
+      ]
+    },
+    "sellers": {
+      "title": "For sellers",
+      "steps": [
+        {
+          "h": "Draw or upload the boundary",
+          "p": "Trace the plot on the map or upload a GeoJSON or KML file. The area is worked out for you."
+        },
+        {
+          "h": "Add details and documents",
+          "p": "Price, land use, access and utilities, photos. An ownership document stays private: only reviewers see it."
+        },
+        {
+          "h": "Publish and answer",
+          "p": "After a review the listing is on the map. Enquiries arrive in a pipeline, with views, saves and enquiries for each listing."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "title": "Pricing",
+    "lead": "Buyers use Parcela free. Sellers and agents would pay for listing plans.",
+    "example": "Example pricing",
+    "note": "These plans are examples. Nothing is for sale and nothing is charged: every seller account can use all features today.",
+    "perMonth": "per month",
+    "free": "Free",
+    "plans": {
+      "buyer": {
+        "name": "Buyer",
+        "text": "For anyone looking for land.",
+        "features": [
+          "Map search with every filter",
+          "Favourites and side-by-side comparison",
+          "Saved searches that show what is new",
+          "Enquiries and viewing requests"
+        ],
+        "cta": "Explore the map"
+      },
+      "owner": {
+        "name": "Owner",
+        "text": "For someone selling a plot of their own.",
+        "features": [
+          "One active listing",
+          "Boundary drawn or uploaded, area worked out",
+          "Photos and a private ownership document",
+          "Enquiry pipeline",
+          "Views, saves and enquiries over time"
+        ],
+        "cta": "List a plot"
+      },
+      "agent": {
+        "name": "Agent",
+        "text": "For agents with several plots.",
+        "features": [
+          "Up to 25 active listings",
+          "Everything in Owner",
+          "The option to keep exact locations private"
+        ],
+        "cta": "List a plot"
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions and answers",
+    "lead": "Short answers about how Parcela works today.",
+    "items": [
+      {
+        "q": "Are the plots real?",
+        "a": "Not yet. Everything on the map today is a fictional demo listing and carries a “Demo listing” label. The marketplace itself works from end to end: you can create an account, list a plot and send enquiries."
+      },
+      {
+        "q": "Where do the area and the price per m² come from?",
+        "a": "From the boundary. The server measures the polygon on the globe and divides the asking price by that area. A seller cannot type in a different area."
+      },
+      {
+        "q": "What does “approximate location” mean?",
+        "a": "The seller has chosen not to publish the exact position. You see a circle around a nearby point instead of the outline. Area and price are still exact. The seller can show you the true boundary once you have enquired."
+      },
+      {
+        "q": "What does “Verified” mean?",
+        "a": "The seller uploaded an ownership document and a reviewer has looked at it. The document stays private. The badge is a sign of care, not a legal guarantee: check the land register and take professional advice before you buy."
+      },
+      {
+        "q": "How do I contact a seller?",
+        "a": "Open the plot and choose “Contact the seller”. You answer four short questions and write a message. The conversation then lives in your account. Email notifications are not sent yet, so look in from time to time."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "Nothing at the moment. Buyers will always use Parcela free. The plans on the pricing page are examples and cannot be bought."
+      },
+      {
+        "q": "Which files can I upload for a boundary?",
+        "a": "GeoJSON and KML files with one closed outline. You can also draw the boundary on the map and adjust its corners."
+      },
+      {
+        "q": "Why do I see a still picture instead of the map?",
+        "a": "The interactive map and the place search come from external providers, who then see your IP address. They load only after you allow “External media”. You can change that at any time under “Cookie settings”."
+      },
+      {
+        "q": "Can I try it without an account?",
+        "a": "Yes. On the sign-in page, enter the demo as a buyer or as a seller. You get a private sandbox with sample data; nobody else sees what you do there, and it is removed after 24 hours."
+      },
+      {
+        "q": "Can I take my data with me or delete it?",
+        "a": "Yes. Under “Account” you can download everything stored about you as a file and delete your account, with your listings, messages and files."
+      }
+    ]
   },
   "legal": {
     "nav": "Legal pages",

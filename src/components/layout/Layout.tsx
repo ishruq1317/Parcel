@@ -21,7 +21,10 @@ export function PageSkeleton() {
   )
 }
 
-/** `/:locale/*`: makes the URL the source of truth for the language. A path without a locale gets one. */
+/**
+ * `/:locale/*`: makes the URL the source of truth for the language. A path without a locale gets one;
+ * a language we do not have (`/nl/pricing`, `/pt-BR/pricing`) is replaced by one we do.
+ */
 export function LocaleGate() {
   const { locale } = useParams()
   const { pathname, search, hash } = useLocation()
@@ -38,7 +41,10 @@ export function LocaleGate() {
   // The cookie banner's own language menu switches the whole site.
   useEffect(() => onConsentLocale(switchLocale))
 
-  if (!valid) return <Navigate to={`/${detectLocale()}${pathname === '/' ? '' : pathname}${search}${hash}`} replace />
+  if (!valid) {
+    const rest = /^\/[a-z]{2}(-[a-z]{2,4})?(\/|$)/i.test(pathname) ? pathname.replace(/^\/[^/]+/, '') : pathname
+    return <Navigate to={`/${detectLocale()}${rest === '/' ? '' : rest}${search}${hash}`} replace />
+  }
   return (
     <Suspense fallback={<PageSkeleton />}>
       <Outlet />

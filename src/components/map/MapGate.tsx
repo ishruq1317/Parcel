@@ -20,32 +20,39 @@ export function useMapAllowed() {
   return Boolean(session) || consent
 }
 
-/** A still picture drawn from our own data: no tiles, no map library, no request to anyone else. */
-function StillMap({ label, bbox, plots, outline, shape, className }: MapViewProps) {
-  const { t } = useTranslation()
+/** Plot outlines drawn from our own data: no tiles, no map library, no request to anyone else. */
+export function PlotsPicture({ label, bbox, plots, outline, shape, fill, className }: Pick<MapViewProps, 'label' | 'bbox' | 'plots' | 'outline' | 'shape' | 'className'> & { /** Fill the frame, cropping the edges, instead of fitting inside it. */ fill?: boolean }) {
   const width = 800
   const { height, path, point } = svgProjection(bbox, width)
   return (
-    <div className={cn('relative isolate overflow-hidden bg-muted', className)} data-testid="still-map">
-      <svg viewBox={`0 0 ${width} ${height.toFixed(0)}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 size-full" role="img" aria-label={`${label}. ${t('map.stillAlt')}`}>
-        <defs>
-          <pattern id="still-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" className="stroke-border" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width={width} height={height} fill="url(#still-grid)" />
-        {plots?.features.map((f) => {
-          const [x, y] = point([f.properties.lng, f.properties.lat])
-          return (
-            <g key={f.properties.id}>
-              <path d={path(f.geometry)} className="fill-moss/30 stroke-primary" strokeWidth="1.5" strokeDasharray={f.properties.approximate ? '4 3' : undefined} />
-              <circle cx={x} cy={y} r="4" className="fill-clay stroke-card" strokeWidth="1.5" />
-            </g>
-          )
-        })}
-        {outline && <path d={path(outline.polygon)} className="fill-moss/30 stroke-primary" strokeWidth="2.5" strokeDasharray={outline.approximate ? '6 4' : undefined} />}
-        {shape && <path d={path(shape)} fill="none" className="stroke-clay" strokeWidth="2" strokeDasharray="6 4" />}
-      </svg>
+    <svg viewBox={`0 0 ${width} ${height.toFixed(0)}`} preserveAspectRatio={fill ? 'xMidYMid slice' : 'xMidYMid meet'} className={className} role="img" aria-label={label}>
+      <defs>
+        <pattern id="still-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" className="stroke-border" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <rect width={width} height={height} fill="url(#still-grid)" />
+      {plots?.features.map((f) => {
+        const [x, y] = point([f.properties.lng, f.properties.lat])
+        return (
+          <g key={f.properties.id}>
+            <path d={path(f.geometry)} className="fill-moss/30 stroke-primary" strokeWidth="1.5" strokeDasharray={f.properties.approximate ? '4 3' : undefined} />
+            <circle cx={x} cy={y} r="4" className="fill-clay stroke-card" strokeWidth="1.5" />
+          </g>
+        )
+      })}
+      {outline && <path d={path(outline.polygon)} className="fill-moss/30 stroke-primary" strokeWidth="2.5" strokeDasharray={outline.approximate ? '6 4' : undefined} />}
+      {shape && <path d={path(shape)} fill="none" className="stroke-clay" strokeWidth="2" strokeDasharray="6 4" />}
+    </svg>
+  )
+}
+
+/** The still picture with the offer to load the real map. */
+function StillMap(props: MapViewProps) {
+  const { t } = useTranslation()
+  return (
+    <div className={cn('relative isolate overflow-hidden bg-muted', props.className)} data-testid="still-map">
+      <PlotsPicture {...props} label={`${props.label}. ${t('map.stillAlt')}`} className="absolute inset-0 size-full" />
       <div className="absolute inset-x-3 bottom-3 mx-auto flex max-w-md flex-col items-start gap-2 rounded-xl border bg-card p-3 shadow-soft sm:flex-row sm:items-center">
         <p className="flex-1 text-sm">
           {t('map.stillNotice')}{' '}

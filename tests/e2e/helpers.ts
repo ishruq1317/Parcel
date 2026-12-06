@@ -9,7 +9,7 @@ export const test = base.extend<{ fresh: boolean }>({
     if (!fresh) {
       // Clicks "Reject all" whenever the banner is in the way of an action.
       await page.addLocatorHandler(page.locator('#cc-main .cm'), async () => {
-        await page.locator('#cc-main .cm').getByRole('button', { name: 'Reject all' }).click()
+        await page.locator('#cc-main .cm [data-role="necessary"]').click() // by role, so it works in every language
       })
     }
     await run(page)

@@ -1,0 +1,1096 @@
+{
+  "common": {
+    "language": "Idioma",
+    "close": "Cerrar",
+    "lightTheme": "Cambiar al tema claro",
+    "darkTheme": "Cambiar al tema oscuro",
+    "skip": "Saltar al contenido",
+    "demo": "Demo",
+    "demoListing": "Anuncio de demostración",
+    "noBackend": "El servidor aún no está conectado, así que el inicio de sesión y los anuncios no están disponibles.",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "yes": "Sí",
+    "no": "No",
+    "saved": "Guardado",
+    "failed": "No ha funcionado. Inténtalo de nuevo.",
+    "clear": "Borrar",
+    "apply": "Aplicar",
+    "reset": "Restablecer",
+    "from": "Desde",
+    "to": "Hasta",
+    "share": "Copiar enlace",
+    "linkCopied": "Enlace copiado"
+  },
+  "nav": {
+    "home": "Inicio de Parcela",
+    "main": "Principal",
+    "search": "Buscar en el mapa",
+    "favourites": "Favoritos",
+    "savedSearches": "Búsquedas guardadas",
+    "enquiries": "Consultas",
+    "listings": "Mis anuncios",
+    "pipeline": "Seguimiento",
+    "review": "Cola de revisión",
+    "how": "Cómo funciona",
+    "pricing": "Precios",
+    "faq": "Preguntas frecuentes",
+    "account": "Cuenta",
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear cuenta",
+    "signOut": "Cerrar sesión",
+    "menu": "Menú"
+  },
+  "role": {
+    "buyer": "Comprador",
+    "seller": "Vendedor",
+    "admin": "Administrador"
+  },
+  "cmd": {
+    "open": "Buscar",
+    "title": "Paleta de comandos",
+    "hint": "Ve a una página o busca terrenos.",
+    "placeholder": "Escribe un lugar, una página o una acción…",
+    "empty": "No hay coincidencias.",
+    "search": "Terrenos",
+    "searchFor": "Buscar terrenos cerca de «{{query}}»",
+    "navigate": "Ir a",
+    "actions": "Acciones",
+    "toggleTheme": "Cambiar de tema",
+    "key": "Ctrl K"
+  },
+  "footer": {
+    "label": "Información legal",
+    "privacy": "Privacidad",
+    "terms": "Condiciones",
+    "imprint": "Aviso legal",
+    "cookieSettings": "Configuración de cookies",
+    "cookiePolicy": "Política de cookies"
+  },
+  "auth": {
+    "promise": "Mira el terreno antes de ver el anuncio.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "capsLock": "Las mayúsculas están activadas.",
+    "loginTitle": "Iniciar sesión",
+    "loginIntro": "Te damos la bienvenida de nuevo. Tus terrenos guardados y tus consultas te esperan.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "newPassword": "Nueva contraseña",
+    "signIn": "Iniciar sesión",
+    "loginFailed": "El correo y la contraseña no coinciden. Revisa ambos e inténtalo de nuevo, o restablece tu contraseña.",
+    "magicLink": "Envíame un enlace de acceso por correo",
+    "magicSent": "Si esa dirección tiene una cuenta, te llegará un enlace de acceso.",
+    "google": "Continuar con Google",
+    "forgot": "¿Has olvidado tu contraseña?",
+    "noAccount": "Crear una cuenta",
+    "haveAccount": "¿Ya tienes una cuenta? Inicia sesión",
+    "demoTitle": "Explora la demo",
+    "demoText": "Un clic, sin registro. Obtienes un espacio de pruebas privado que se borra a las 24 horas.",
+    "demoBuyer": "Entrar como comprador",
+    "demoSeller": "Entrar como vendedor",
+    "demoFailed": "No se ha podido abrir la demo. Inténtalo de nuevo en un momento.",
+    "signupTitle": "Crea tu cuenta",
+    "signupIntro": "Gratis para compradores. Los vendedores pueden publicar su primer terreno en unos minutos.",
+    "roleLabel": "Quiero",
+    "role": {
+      "buyer": "Comprar terrenos",
+      "seller": "Vender terrenos"
+    },
+    "name": "Nombre",
+    "passwordHint": "Al menos 10 caracteres. Una frase larga funciona bien.",
+    "strength": {
+      "0": "",
+      "1": "Muy débil",
+      "2": "Aceptable",
+      "3": "Buena",
+      "4": "Fuerte"
+    },
+    "terms": "Acepto las <terms>Condiciones</terms> y la <privacy>Política de privacidad</privacy>.",
+    "createAccount": "Crear cuenta",
+    "signupFailed": "No hemos podido crear una cuenta con estos datos. Si ya tienes una, inicia sesión o restablece tu contraseña.",
+    "forgotTitle": "Restablece tu contraseña",
+    "forgotIntro": "Escribe tu correo y te enviaremos un enlace para elegir una nueva contraseña.",
+    "forgotSent": "Si esa dirección tiene una cuenta, te llegará un enlace para restablecerla. Puede tardar unos minutos.",
+    "sendReset": "Enviar enlace",
+    "backToLogin": "Volver a iniciar sesión",
+    "resetTitle": "Elige una nueva contraseña",
+    "resetIntro": "Elige una contraseña que no uses en ningún otro sitio.",
+    "resetExpired": "Este enlace ha caducado o ya se ha usado. Solicita uno nuevo.",
+    "savePassword": "Guardar contraseña",
+    "verifyTitle": "Revisa tu bandeja de entrada",
+    "verifyIntro": "Te hemos enviado un enlace de confirmación. Ábrelo para terminar de crear tu cuenta.",
+    "verifyResend": "Enviar el enlace de nuevo",
+    "verifyResent": "Enviado. Revisa tu bandeja de entrada."
+  },
+  "errors": {
+    "required": "Rellena este campo.",
+    "email": "Escribe una dirección de correo completa, como nombre@ejemplo.com.",
+    "passwordRequired": "Escribe tu contraseña.",
+    "passwordShort": "Usa al menos 10 caracteres.",
+    "passwordLong": "Usa 72 caracteres como máximo.",
+    "passwordWeak": "Esa contraseña es demasiado fácil de adivinar. Prueba con una frase más larga.",
+    "name": "Escribe un nombre de entre 2 y 80 caracteres.",
+    "terms": "Marca la casilla para aceptar las Condiciones y la Política de privacidad.",
+    "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+    "number": "Escribe un número, cero o más.",
+    "range": "El primer valor no puede ser mayor que el segundo.",
+    "boundaryMissing": "Dibuja primero los límites: haz clic en cada esquina y luego en la primera esquina para cerrarlos.",
+    "boundaryOpen": "Los límites no están cerrados. Haz clic de nuevo en la primera esquina para cerrarlos.",
+    "boundaryCrossing": "Los límites se cruzan consigo mismos. Mueve una esquina para que no se crucen dos lados.",
+    "boundaryTooSmall": "El terreno mide menos de 100 m². Revisa las esquinas.",
+    "boundaryTooLarge": "El terreno mide más de 10 000 ha. Revisa las esquinas.",
+    "db": {
+      "boundary_invalid": "Los límites deben ser una sola figura cerrada cuyos lados no se crucen.",
+      "boundary_area": "El terreno debe medir entre 100 m² y 10 000 ha.",
+      "area_invalid": "No se puede usar esa zona de búsqueda. Dibújala de nuevo sin que se crucen las líneas.",
+      "not_allowed": "Tu cuenta no tiene permiso para hacer eso.",
+      "not_editable": "Este anuncio no se puede modificar ahora. Retíralo para editarlo.",
+      "incomplete": "Antes añade unos límites, un título de al menos 5 caracteres, el uso del suelo y un precio.",
+      "reason_required": "Indica un motivo al vendedor.",
+      "not_in_review": "Este anuncio ya no está pendiente de revisión.",
+      "not_found": "No se ha encontrado.",
+      "name_required": "Ponle un nombre a la búsqueda.",
+      "too_many": "Has alcanzado el límite por ahora. Elimina uno primero o inténtalo de nuevo mañana.",
+      "message_empty": "Escribe primero un mensaje.",
+      "already_enquired": "Ya has preguntado por este terreno. Abre tu conversación para continuar.",
+      "viewing_times": "Elige de una a tres horas futuras."
+    },
+    "boundaryFile": "Este archivo no contiene ningún contorno utilizable. Necesita una figura simple (un único polígono sin huecos) en GeoJSON o KML.",
+    "boundaryFileSize": "Este archivo supera 1 MB. Exporta solo el contorno del terreno.",
+    "listingTitle": "Ponle al anuncio un título de entre 5 y 120 caracteres.",
+    "listingLandUse": "Elige el uso del suelo.",
+    "listingPrice": "Escribe el precio de venta en euros, un número mayor que cero.",
+    "photoType": "Las fotos deben ser archivos JPEG, PNG o WebP.",
+    "photoSize": "Esta foto es demasiado grande. Usa un archivo de menos de 15 MB.",
+    "photoRead": "No se ha podido leer este archivo como imagen.",
+    "photoCount": "Un anuncio puede tener hasta 10 fotos.",
+    "documentType": "El documento debe ser un archivo PDF, JPEG, PNG o WebP.",
+    "documentSize": "El documento supera 10 MB.",
+    "enquiryMessage": "Escribe un mensaje de al menos 10 caracteres."
+  },
+  "status": {
+    "notFoundTitle": "Esta página se ha salido del mapa",
+    "notFoundText": "Puede que la dirección sea incorrecta o que la página se haya movido.",
+    "home": "Ir a la página de inicio",
+    "errorTitle": "Algo ha salido mal",
+    "errorText": "No se ha podido mostrar la página. Normalmente se arregla recargándola.",
+    "reload": "Recargar la página"
+  },
+  "landing": {
+    "title": "Encuentra, comprueba y compra terrenos en un mapa",
+    "lead": "Cada terreno aparece con sus límites reales, con la superficie y el precio por m² calculados a partir de la geometría.",
+    "cta": "Explorar el mapa",
+    "demo": "Probar la demo",
+    "search": {
+      "label": "Buscar terrenos",
+      "landUse": "Uso del suelo",
+      "anyUse": "Cualquier uso del suelo",
+      "maxPrice": "Precio hasta (€)",
+      "minArea": "Superficie desde (m²)",
+      "submit": "Buscar en el mapa"
+    },
+    "preview": {
+      "alt": "Contornos de los terrenos de demostración en torno a Estremoz y Arraiolos",
+      "note": "Vista previa estática de los terrenos de demostración. Son ficticios.",
+      "empty": "Un mapa estilizado de terrenos. Los terrenos de demostración aparecerán aquí cuando el servidor esté conectado."
+    },
+    "different": {
+      "title": "Lo que ves aquí y no ves en otros sitios",
+      "items": [
+        {
+          "h": "Los límites reales",
+          "p": "Un terreno es la forma que su vendedor trazó o subió, no un marcador junto a una carretera. Ves dónde empieza y dónde acaba antes de preguntar nada."
+        },
+        {
+          "h": "Cifras que coinciden con la forma",
+          "p": "La superficie, el perímetro y el precio por m² se calculan en el servidor a partir de los límites, de modo que los números de la página y el contorno del mapa siempre coinciden."
+        },
+        {
+          "h": "El precio en contexto",
+          "p": "La página de cada terreno compara su precio por m² con el de terrenos similares de la zona e indica en cuántos terrenos se basa la comparación."
+        },
+        {
+          "h": "Con honestidad sobre la ubicación",
+          "p": "Un vendedor puede mantener privada la posición exacta. Entonces ves una zona aproximada claramente señalada hasta que el vendedor comparta contigo los límites."
+        },
+        {
+          "h": "Busca dentro de tu propia forma",
+          "p": "Dibuja la zona que te interesa y busca dentro de ella. Filtra por uso del suelo, precio, tamaño, precio por m², acceso por carretera, agua y electricidad."
+        },
+        {
+          "h": "Revisado antes de publicarse",
+          "p": "Un revisor examina cada anuncio antes de que se publique. «Verificado» significa que un revisor ha visto un documento de propiedad. No es una garantía legal."
+        }
+      ]
+    },
+    "shots": {
+      "title": "El producto, tal como es",
+      "lead": "Capturas de la aplicación en funcionamiento con datos de demostración.",
+      "items": {
+        "search": {
+          "h": "Búsqueda a partir del mapa",
+          "p": "La lista y el mapa muestran los mismos terrenos. Mueve el mapa, dibuja una zona o filtra; la barra de direcciones conserva la vista para que puedas compartirla."
+        },
+        "plot": {
+          "h": "La página del terreno",
+          "p": "Límites, superficie, precio por m², acceso y suministros, fotos y terrenos similares cercanos."
+        },
+        "wizard": {
+          "h": "Publicar en cuatro pasos",
+          "p": "Dibuja los límites o sube un archivo GeoJSON o KML, añade los datos y las fotos y envíalo a revisión."
+        },
+        "thread": {
+          "h": "Una conversación por consulta",
+          "p": "Un primer mensaje estructurado y después una conversación en la que cualquiera de las dos partes puede proponer horas para una visita."
+        },
+        "pipeline": {
+          "h": "Un seguimiento para vendedores",
+          "p": "Las consultas pasan de Nueva a Cerrada, junto con las visualizaciones, los guardados y las consultas de cada anuncio."
+        },
+        "compare": {
+          "h": "Compara hasta tres terrenos",
+          "p": "Lado a lado: precio, superficie, precio por m², uso del suelo, acceso y suministros."
+        }
+      },
+      "alt": "Captura de pantalla: {{name}}"
+    },
+    "final": {
+      "title": "Echa un vistazo",
+      "text": "El mapa está abierto a todo el mundo. La demo te permite probar una cuenta de comprador o de vendedor sin registrarte."
+    }
+  },
+  "app": {
+    "welcome": "Hola, {{name}}",
+    "home": {
+      "buyer": "Retoma lo que dejaste a medias.",
+      "seller": "Tus anuncios y cómo les va.",
+      "admin": "Anuncios y denuncias pendientes de decisión."
+    }
+  },
+  "landUse": {
+    "label": "Uso del suelo",
+    "building": "Terreno edificable",
+    "agricultural": "Agrícola",
+    "forest": "Forestal",
+    "mixed": "Mixto"
+  },
+  "map": {
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "attribution": "Créditos del mapa",
+    "gestureCtrl": "Mantén pulsada la tecla Ctrl y desplázate para hacer zoom en el mapa",
+    "gestureCmd": "Mantén pulsada la tecla ⌘ y desplázate para hacer zoom en el mapa",
+    "gestureTouch": "Usa dos dedos para mover el mapa",
+    "unavailable": "El mapa no se puede mostrar en este navegador. La lista contiene los mismos terrenos.",
+    "drawTools": "Herramientas de dibujo",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "delete": "Eliminar la figura",
+    "stillAlt": "Imagen estática de los contornos de los terrenos",
+    "stillNotice": "El mapa interactivo procede de un proveedor externo, que verá entonces tu dirección IP.",
+    "load": "Cargar mapa interactivo"
+  },
+  "search": {
+    "title": "Terrenos en venta",
+    "mapLabel": "Mapa de terrenos en venta",
+    "count_one": "{{count}} terreno",
+    "count_other": "{{count}} terrenos",
+    "capped": "Se muestran los {{shown}} más recientes de {{total}}. Acerca el mapa o añade filtros para ver el resto.",
+    "inArea": "en la zona que has dibujado",
+    "thisArea": "Buscar en esta zona",
+    "place": "Ir a un lugar",
+    "placeHint": "Ciudad, pueblo o región",
+    "placeNone": "No se ha encontrado ningún lugar con ese nombre.",
+    "placeFailed": "La búsqueda de lugares no responde. Inténtalo de nuevo en un momento.",
+    "filters": "Filtros",
+    "filtersActive_one": "{{count}} filtro activo",
+    "filtersActive_other": "{{count}} filtros activos",
+    "clearFilters": "Quitar filtros",
+    "show": "Mostrar resultados",
+    "price": "Precio (€)",
+    "area": "Superficie (m²)",
+    "areaHint": "10 000 m² son 1 hectárea.",
+    "ppm": "Precio por m² (€)",
+    "road": "Carretera o camino hasta el terreno",
+    "water": "Agua en el terreno",
+    "power": "Electricidad en el terreno",
+    "draw": "Dibujar una zona",
+    "drawHint": "Haz clic en cada esquina de tu zona y luego en la primera esquina para cerrarla.",
+    "drawUse": "Buscar en esta zona",
+    "drawClear": "Quitar la zona dibujada",
+    "list": "Lista",
+    "map": "Mapa",
+    "showOnMap": "Mostrar en el mapa",
+    "emptyTitle": "No hay terrenos aquí",
+    "emptyText": "Mueve el mapa o aléjalo y busca de nuevo, o relaja los filtros.",
+    "emptyReset": "Volver a todos los terrenos",
+    "errorTitle": "No se han podido cargar los terrenos",
+    "closePreview": "Cerrar vista previa"
+  },
+  "plot": {
+    "demo": "Anuncio de demostración",
+    "demoNote": "Este es un anuncio de demostración. El terreno, el precio y el vendedor son inventados y aquí no se puede comprar nada.",
+    "verified": "Verificado",
+    "verifiedNote": "Un revisor ha examinado un documento de propiedad de este terreno. No es una garantía: comprueba los registros oficiales antes de comprar.",
+    "approximate": "Ubicación aproximada",
+    "approximateNote": "El vendedor comparte los límites exactos solo con los compradores cuya consulta ha aceptado. El círculo indica más o menos dónde está el terreno; la superficie y el precio son exactos.",
+    "exactNote": "El contorno son los límites que dibujó el vendedor. No sustituye a un levantamiento topográfico ni al registro de la propiedad.",
+    "sold": "Vendido",
+    "away": "a {{distance}}",
+    "water": "Agua en el terreno",
+    "noWater": "Sin agua en el terreno",
+    "power": "Electricidad en el terreno",
+    "noPower": "Sin electricidad en el terreno",
+    "access": {
+      "label": "Acceso",
+      "paved": "Carretera asfaltada",
+      "track": "Camino sin asfaltar",
+      "none": "Sin carretera ni camino"
+    },
+    "price": "Precio",
+    "area": "Superficie",
+    "ppm": "Precio por m²",
+    "perimeter": "Perímetro",
+    "location": "Ubicación",
+    "locationExact": "Límites exactos",
+    "utilities": "Suministros",
+    "facts": "Cifras clave",
+    "details": "Detalles",
+    "description": "Descripción",
+    "noDescription": "El vendedor no ha añadido una descripción.",
+    "seller": "Ofrecido por {{name}}",
+    "listed": "Publicado el {{date}}",
+    "units": "Unidades de superficie",
+    "hectares": "Hectáreas",
+    "acres": "Acres",
+    "mapLabel": "Mapa de este terreno",
+    "openMaps": "Abrir en mi aplicación de mapas",
+    "measure": "Medir una distancia",
+    "measureHint": "Haz clic a lo largo de la línea que quieres medir. Haz doble clic para terminar.",
+    "measureDone": "Dejar de medir",
+    "measured": "Medido: {{distance}}",
+    "sitePlan": "Contorno del terreno",
+    "noPhotos": "Aún no hay fotos. La imagen muestra el contorno del terreno.",
+    "photoAlt": "Foto {{n}} de {{total}} del terreno",
+    "compareTitle": "Precio por m² en la zona",
+    "compareBelow": "{{percent}} por debajo de la mediana de {{count}} terrenos similares a menos de 10 km",
+    "compareAbove": "{{percent}} por encima de la mediana de {{count}} terrenos similares a menos de 10 km",
+    "compareSame": "En línea con la mediana de {{count}} terrenos similares a menos de 10 km",
+    "compareNone": "Todavía no hay terrenos similares a menos de 10 km con los que comparar.",
+    "compareRange": "Mediana {{median}}, de {{min}} a {{max}}.",
+    "compareNote": "Se basa solo en anuncios de Parcela con el mismo uso del suelo. No es una tasación.",
+    "similar": "Terrenos similares a menos de 10 km",
+    "similarNone": "Todavía no hay otros terrenos a menos de 10 km.",
+    "notFoundTitle": "Este terreno no está disponible",
+    "notFoundText": "Puede que se haya retirado o que el enlace sea incorrecto.",
+    "backToSearch": "Volver al mapa",
+    "yours": "Este es tu anuncio. Estado: {{status}}."
+  },
+  "listings": {
+    "new": "Nuevo anuncio",
+    "untitled": "Borrador sin título",
+    "sandbox": "Espacio de pruebas de la demo",
+    "changed": "Modificado el {{date}}",
+    "edit": "Editar",
+    "view": "Ver",
+    "markSold": "Marcar como vendido",
+    "relist": "Volver a poner a la venta",
+    "withdraw": "Retirar para editar",
+    "resubmit": "Enviar de nuevo a revisión",
+    "demoApprove": "Aprobarlo tú mismo (demo)",
+    "inReview": "Un revisor está comprobando este anuncio. Verás el resultado aquí.",
+    "inReviewDemo": "En la demo no hay revisor: apruébalo tú mismo para ver cómo queda. Solo tú puedes verlo.",
+    "emptyTitle": "Aún no hay anuncios",
+    "emptyText": "Dibuja los límites de tu terreno y Parcela calculará su superficie y su precio por m².",
+    "deleteTitle": "¿Eliminar «{{title}}»?",
+    "deleteText": "El anuncio, sus fotos y sus documentos se eliminan definitivamente. No se puede deshacer.",
+    "status": {
+      "draft": "Borrador",
+      "in_review": "En revisión",
+      "published": "Publicado",
+      "rejected": "Requiere cambios",
+      "sold": "Vendido"
+    },
+    "done": {
+      "published": "El anuncio está publicado.",
+      "sold": "Marcado como vendido.",
+      "withdrawn": "Retirado. Vuelve a ser un borrador.",
+      "deleted": "El anuncio se ha eliminado."
+    }
+  },
+  "wizard": {
+    "heading": "Tu anuncio",
+    "intro": "Cuatro pasos. Cada cambio se guarda como borrador, así que puedes parar y volver más tarde.",
+    "steps": "Pasos",
+    "stepOf": "Paso {{n}} de {{total}}",
+    "step": {
+      "boundary": "Límites",
+      "details": "Datos",
+      "media": "Fotos y prueba de propiedad",
+      "review": "Revisar y enviar"
+    },
+    "saving": "Guardando…",
+    "saved": "Borrador guardado",
+    "saveFailed": "No se ha guardado: {{reason}}",
+    "later": "Terminar más tarde",
+    "submit": "Enviar a revisión",
+    "submitted": "Enviado a revisión.",
+    "rejected": "El revisor ha pedido cambios: {{reason}}",
+    "lockedTitle": "Este anuncio no se puede editar ahora",
+    "lockedText": "Retíralo primero de tus anuncios. Volverá a ser un borrador y pasará de nuevo por revisión.",
+    "mapLabel": "Mapa para dibujar los límites",
+    "upload": "Subir GeoJSON o KML",
+    "drawHint": "Haz clic en cada esquina del terreno en el mapa y luego en la primera esquina para cerrar la figura. Después puedes arrastrar esquinas, añadir una en el centro de un lado o eliminar la figura. Si no puedes usar el mapa, sube el contorno como archivo.",
+    "figures": "Medido a partir de tus límites",
+    "figuresNote": "Estas cifras proceden de la figura que has dibujado. No sustituyen a un levantamiento topográfico ni al registro de la propiedad.",
+    "visibility": "Quién ve la ubicación",
+    "exact": "Límites exactos",
+    "exactHint": "Todo el mundo ve el contorno del terreno en el mapa.",
+    "approximate": "Ubicación aproximada",
+    "approximateHint": "El público ve un círculo de unos 500 m. Tú compartes los límites exactos con los compradores que elijas.",
+    "title": "Título",
+    "titleHint": "Lo primero que debería saber un comprador, por ejemplo «Olivar con pozo cerca de Estremoz».",
+    "price": "Precio de venta (€)",
+    "priceHint": "El precio por m² se calcula a partir de los límites.",
+    "ppm": "Son {{ppm}}.",
+    "place": "Ciudad o pueblo más cercano",
+    "placeHint": "Se muestra en el anuncio, por ejemplo «cerca de Évoramonte».",
+    "descriptionHint": "Suelo, pendiente, árboles, edificaciones, para qué se usaba el terreno. Hasta 5000 caracteres.",
+    "photos": "Fotos",
+    "photosHint": "Hasta {{max}} fotos (JPEG, PNG o WebP). Se reducen en tu navegador y antes de subirlas se eliminan la ubicación, la cámara y la fecha que llevan almacenadas.",
+    "addPhotos": "Añadir fotos",
+    "removePhoto": "Quitar la foto {{n}}",
+    "document": "Prueba de propiedad (opcional)",
+    "documentHint": "Una nota simple del registro de la propiedad o una escritura, en PDF o imagen, de hasta 10 MB. Solo tú y nuestros revisores podéis abrirlo. Cuando un revisor lo haya comprobado, el anuncio mostrará la insignia de Verificado.",
+    "addDocument": "Añadir un documento",
+    "openDocument": "Abrir",
+    "removeDocument": "Quitar {{name}}",
+    "gaps": "Aún falta",
+    "fix": "Corregir",
+    "ready": "Aquí está todo lo que necesita un revisor.",
+    "reviewNote": "Un revisor examina cada anuncio antes de que se haga público. Puedes retirarlo y editarlo en cualquier momento."
+  },
+  "review": {
+    "queue": "Pendientes de revisión",
+    "queueEmpty": "No hay nada pendiente de revisión.",
+    "checks": "Comprobaciones de propiedad",
+    "checksText": "Anuncios publicados que incluyen una prueba de propiedad. Abre el documento, compáralo con el anuncio y después concede o retira la insignia de Verificado.",
+    "checksEmpty": "Ningún anuncio publicado tiene un documento que comprobar.",
+    "reports": "Denuncias",
+    "reportsEmpty": "No hay denuncias abiertas.",
+    "noDocument": "No se ha subido ninguna prueba de propiedad.",
+    "showMap": "Mostrar en el mapa",
+    "hideMap": "Ocultar el mapa",
+    "approve": "Aprobar y publicar",
+    "reject": "Pedir cambios",
+    "rejectTitle": "¿Pedir cambios en «{{title}}»?",
+    "takeDown": "Retirar",
+    "takeDownTitle": "¿Retirar «{{title}}» del sitio?",
+    "reason": "Motivo, tal como lo leerá el vendedor",
+    "reasonText": "El vendedor ve este texto y puede editar el anuncio y enviarlo de nuevo.",
+    "verify": "Marcar como verificado",
+    "unverify": "Retirar la insignia de Verificado",
+    "resolve": "Marcar como atendida",
+    "done": {
+      "approved": "Aprobado. El anuncio es público.",
+      "rejected": "Devuelto al vendedor.",
+      "verified": "El anuncio ya muestra la insignia de Verificado.",
+      "unverified": "Se ha retirado la insignia de Verificado.",
+      "takenDown": "El anuncio se ha retirado.",
+      "resolved": "La denuncia está cerrada."
+    }
+  },
+  "report": {
+    "button": "Denunciar este anuncio",
+    "signIn": "Inicia sesión para denunciar este anuncio",
+    "text": "Cuéntale a un revisor qué no está bien. El vendedor no ve quién ha denunciado.",
+    "reason": "¿Qué no está bien?",
+    "reasons": {
+      "not_owner": "El vendedor no parece ser el propietario de este terreno",
+      "wrong_details": "Los límites, la superficie o los datos son incorrectos",
+      "scam": "Parece una estafa",
+      "duplicate": "El mismo terreno está anunciado dos veces",
+      "other": "Otro motivo"
+    },
+    "details": "Detalles (opcional)",
+    "detailsHint": "Hasta 1000 caracteres. No incluyas datos personales de otras personas.",
+    "send": "Enviar denuncia",
+    "sent": "Gracias. Un revisor la examinará."
+  },
+  "buyer": {
+    "save": "Guardar",
+    "unsave": "Quitar de favoritos",
+    "saveSignIn": "Inicia sesión para guardar",
+    "savedToast": "Guardado en tus favoritos",
+    "unsavedToast": "Quitado de tus favoritos",
+    "compare": "Comparar",
+    "uncompare": "Quitar de la comparación",
+    "compareOpen": "Comparar",
+    "compareFull": "Puedes comparar hasta {{max}} terrenos. Quita uno primero.",
+    "new": "Nuevo",
+    "newCount_one": "{{count}} terreno nuevo",
+    "newCount_other": "{{count}} terrenos nuevos",
+    "unreadCount_one": "{{count}} sin leer",
+    "unreadCount_other": "{{count}} sin leer",
+    "favouritesIntro": "Los terrenos que has guardado. Si un terreno se retira, desaparece de esta lista hasta que vuelva.",
+    "favouritesEmptyTitle": "Aún no hay favoritos",
+    "favouritesEmptyText": "Guarda un terreno desde el mapa o desde su página y te esperará aquí.",
+    "searchesIntro": "Cada búsqueda recuerda su zona del mapa y sus filtros, y cuenta los terrenos publicados desde la última vez que la abriste.",
+    "searchesEmptyTitle": "Aún no hay búsquedas guardadas",
+    "searchesEmptyText": "Prepara una búsqueda en el mapa y elige «Guardar búsqueda».",
+    "searchSaved": "Guardada el {{date}}",
+    "openSearch": "Abrir",
+    "searchDeleted": "Búsqueda eliminada",
+    "saveSearch": "Guardar búsqueda",
+    "saveSearchText": "La zona del mapa, los filtros y la zona dibujada se conservan tal como están ahora.",
+    "searchName": "Nombre",
+    "searchSavedToast": "Búsqueda guardada. La encontrarás en Búsquedas guardadas.",
+    "homeSearches_one": "{{count}} búsqueda guardada",
+    "homeSearches_other": "{{count}} búsquedas guardadas",
+    "homeEnquiries_one": "{{count}} conversación con un vendedor",
+    "homeEnquiries_other": "{{count}} conversaciones con vendedores",
+    "homeFavourites_one": "{{count}} terreno guardado",
+    "homeFavourites_other": "{{count}} terrenos guardados"
+  },
+  "compare": {
+    "title": "Comparar terrenos",
+    "intro": "Hasta {{max}} terrenos lado a lado. La dirección de esta página contiene la comparación, así que puedes compartirla.",
+    "emptyTitle": "Aún no hay nada que comparar",
+    "emptyText": "Elige «Comparar» en hasta tres terrenos y abre la comparación desde la parte superior de la página.",
+    "remove": "Quitar"
+  },
+  "enquiry": {
+    "contact": "Contactar con el vendedor",
+    "contactText": "Cuéntale qué piensas hacer con el terreno. El vendedor responde en una conversación privada.",
+    "contactAgain": "Ya has preguntado por este terreno.",
+    "signIn": "Inicia sesión para contactar con el vendedor",
+    "openMine": "Abrir tu conversación",
+    "formText": "Unos cuantos datos ayudan al vendedor a darte una respuesta útil. Solo los ve el vendedor de este terreno.",
+    "intendedUse": "Uso previsto",
+    "use": {
+      "home": "Construir una vivienda",
+      "farming": "Agricultura",
+      "forestry": "Silvicultura",
+      "leisure": "Ocio",
+      "investment": "Inversión",
+      "other": "Otro uso"
+    },
+    "budget": "Presupuesto",
+    "budgetHint": "En euros. Déjalo vacío si prefieres no indicarlo.",
+    "noBudget": "No indicado",
+    "financing": "Financiación",
+    "finance": {
+      "cash": "Fondos propios",
+      "mortgage": "Préstamo o hipoteca",
+      "undecided": "Sin decidir"
+    },
+    "timing": "Cuándo",
+    "when": {
+      "now": "Lo antes posible",
+      "three_months": "En 3 meses",
+      "this_year": "En un año",
+      "exploring": "Solo estoy mirando"
+    },
+    "message": "Mensaje",
+    "messageHint": "Al menos 10 caracteres.",
+    "messagePlaceholder": "Escribe un mensaje…",
+    "sendEnquiry": "Enviar consulta",
+    "sent": "Consulta enviada",
+    "send": "Enviar",
+    "stageLabel": "Fase",
+    "stage": {
+      "new": "Nueva",
+      "replied": "Respondida",
+      "viewing": "Visita",
+      "offer": "Oferta",
+      "closed": "Cerrada"
+    },
+    "unread": "Sin leer",
+    "buyer": "Comprador",
+    "with": "con {{name}}",
+    "fromBuyer": "de {{name}}",
+    "fromMe": "Tú",
+    "thread": "Conversación",
+    "move": "Mover",
+    "moveTo": "Mover a",
+    "moved": "Movida a {{stage}}",
+    "listIntro": "Tus conversaciones con vendedores, las más recientes primero.",
+    "pipelineIntro": "Todas las consultas sobre tus anuncios, por fase. Abre una para responder o hazla avanzar.",
+    "emptyTitle": "Aún no hay consultas",
+    "emptyBuyer": "Cuando contactes con un vendedor desde la página de un terreno, la conversación aparecerá aquí.",
+    "emptySeller": "Cuando un comprador pregunte por uno de tus anuncios publicados, la consulta aparecerá aquí.",
+    "columnEmpty": "Nada por aquí",
+    "notFoundTitle": "Esta conversación no está disponible",
+    "notFoundText": "Puede que se haya eliminado o que pertenezca a otra cuenta.",
+    "shareBoundary": "Mostrar a este comprador los límites exactos",
+    "shareBoundaryHint": "Todos los demás siguen viendo el círculo aproximado.",
+    "viewingPropose": "Proponer una visita",
+    "viewingTitle": "Proponer una visita",
+    "viewingText": "Ofrece hasta tres horas. La otra persona acepta una o las rechaza.",
+    "viewingTime": "Hora {{n}}",
+    "viewingNote": "Nota (opcional)",
+    "viewingSend": "Enviar propuesta",
+    "viewingProposed": "Visita propuesta",
+    "viewingAgreed": "Visita acordada",
+    "viewingDeclined": "Horas de visita rechazadas",
+    "viewingAccept": "Aceptar",
+    "viewingDecline": "Ninguna me viene bien",
+    "viewingWaiting": "Esperando respuesta.",
+    "viewingAgreedToast": "Visita acordada",
+    "system": {
+      "demo_not_delivered": "Demo: tu consulta se queda en tu espacio de pruebas y no se entrega al vendedor, así que nadie la responderá.",
+      "demo_thread": "Demo: esta conversación es un contenido de ejemplo ficticio en tu propio espacio de pruebas.",
+      "boundary_shared": "El vendedor te muestra ahora los límites exactos de este terreno. Abre el terreno para verlos.",
+      "boundary_hidden": "El vendedor ya no muestra los límites exactos."
+    }
+  },
+  "stats": {
+    "views": "Visualizaciones",
+    "saves": "Guardados",
+    "enquiries": "Consultas",
+    "period_one": "Último día",
+    "period_other": "Últimos {{count}} días",
+    "perDay": "Visualizaciones por día",
+    "peak_one": "Día con más actividad: {{count}} visualización",
+    "peak_other": "Día con más actividad: {{count}} visualizaciones",
+    "chartLabel": "Visualizaciones por día de {{title}}. Usa las flechas izquierda y derecha para leer cada día.",
+    "viewsCount_one": "{{count}} visualización",
+    "viewsCount_other": "{{count}} visualizaciones",
+    "savesCount_one": "{{count}} guardado",
+    "savesCount_other": "{{count}} guardados",
+    "enquiriesCount_one": "{{count}} consulta",
+    "enquiriesCount_other": "{{count}} consultas",
+    "table": "Mostrar los números en una tabla",
+    "day": "Día"
+  },
+  "account": {
+    "profile": "Perfil",
+    "notifications": "Notificaciones",
+    "notificationsText": "Parcela todavía no envía correos de notificación. Tus preferencias se guardan y se aplicarán cuando lo haga; hasta entonces, las consultas y los mensajes nuevos aparecen como no leídos cuando inicias sesión.",
+    "notify_enquiries": "Avisarme por correo de las consultas nuevas",
+    "notify_messages": "Avisarme por correo de los mensajes nuevos",
+    "export": "Tus datos",
+    "exportText": "Un archivo con todo lo que hay almacenado sobre ti: perfil, anuncios, favoritos, búsquedas guardadas, conversaciones y denuncias.",
+    "exportButton": "Descargar mis datos (JSON)",
+    "delete": "Eliminar cuenta",
+    "deleteText": "Elimina tu cuenta junto con tus anuncios, fotos, documentos, favoritos, búsquedas guardadas y conversaciones.",
+    "deleteTitle": "¿Eliminar tu cuenta?",
+    "deleteConfirm": "Todo lo que pertenece a tu cuenta se elimina definitivamente. No se puede deshacer.",
+    "deleted": "Tu cuenta se ha eliminado",
+    "demoNote": "Esta es una cuenta de un espacio de pruebas de la demo. Ella y todo lo que contiene se borran automáticamente en 24 horas."
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "lead": "Los mismos tres pasos, tanto si buscas un terreno como si lo ofreces.",
+    "buyers": {
+      "title": "Para compradores",
+      "steps": [
+        {
+          "h": "Busca en el mapa",
+          "p": "Mueve el mapa o dibuja una zona. Acota por precio, tamaño, uso del suelo y suministros."
+        },
+        {
+          "h": "Comprueba el terreno",
+          "p": "Mira los límites, la superficie y el precio por m², y después el acceso, el agua, la electricidad y los terrenos cercanos. Guarda favoritos, compara hasta tres y guarda una búsqueda."
+        },
+        {
+          "h": "Pregunta y visita",
+          "p": "Envía una consulta con lo que piensas hacer, tu presupuesto y tus plazos. Acuerda una visita en la conversación."
+        }
+      ]
+    },
+    "sellers": {
+      "title": "Para vendedores",
+      "steps": [
+        {
+          "h": "Dibuja o sube los límites",
+          "p": "Traza el terreno en el mapa o sube un archivo GeoJSON o KML. La superficie se calcula por ti."
+        },
+        {
+          "h": "Añade datos y documentos",
+          "p": "Precio, uso del suelo, acceso y suministros, fotos. Un documento de propiedad permanece privado: solo lo ven los revisores."
+        },
+        {
+          "h": "Publica y responde",
+          "p": "Tras una revisión, el anuncio aparece en el mapa. Las consultas llegan a un seguimiento, con las visualizaciones, los guardados y las consultas de cada anuncio."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "title": "Precios",
+    "lead": "Los compradores usan Parcela gratis. Los vendedores y las agencias pagarían por planes de publicación.",
+    "example": "Precios de ejemplo",
+    "note": "Estos planes son ejemplos. No hay nada a la venta y no se cobra nada: hoy todas las cuentas de vendedor pueden usar todas las funciones.",
+    "perMonth": "al mes",
+    "free": "Gratis",
+    "plans": {
+      "buyer": {
+        "name": "Comprador",
+        "text": "Para cualquiera que busque un terreno.",
+        "features": [
+          "Búsqueda en el mapa con todos los filtros",
+          "Favoritos y comparación lado a lado",
+          "Búsquedas guardadas que muestran las novedades",
+          "Consultas y solicitudes de visita"
+        ],
+        "cta": "Explorar el mapa"
+      },
+      "owner": {
+        "name": "Propietario",
+        "text": "Para quien vende un terreno propio.",
+        "features": [
+          "Un anuncio activo",
+          "Límites dibujados o subidos, superficie calculada",
+          "Fotos y un documento de propiedad privado",
+          "Seguimiento de consultas",
+          "Visualizaciones, guardados y consultas a lo largo del tiempo"
+        ],
+        "cta": "Publicar un terreno"
+      },
+      "agent": {
+        "name": "Agencia",
+        "text": "Para agencias con varios terrenos.",
+        "features": [
+          "Hasta 25 anuncios activos",
+          "Todo lo del plan Propietario",
+          "La opción de mantener privadas las ubicaciones exactas"
+        ],
+        "cta": "Publicar un terreno"
+      }
+    }
+  },
+  "faq": {
+    "title": "Preguntas y respuestas",
+    "lead": "Respuestas breves sobre cómo funciona Parcela hoy.",
+    "items": [
+      {
+        "q": "¿Son reales los terrenos?",
+        "a": "Todavía no. Todo lo que hay hoy en el mapa son anuncios de demostración ficticios y llevan la etiqueta «Anuncio de demostración». El mercado en sí funciona de principio a fin: puedes crear una cuenta, publicar un terreno y enviar consultas."
+      },
+      {
+        "q": "¿De dónde salen la superficie y el precio por m²?",
+        "a": "De los límites. El servidor mide el polígono sobre el globo terrestre y divide el precio de venta entre esa superficie. Un vendedor no puede escribir una superficie distinta."
+      },
+      {
+        "q": "¿Qué significa «ubicación aproximada»?",
+        "a": "El vendedor ha decidido no publicar la posición exacta. En lugar del contorno, ves un círculo alrededor de un punto cercano. La superficie y el precio siguen siendo exactos. El vendedor puede mostrarte los límites reales una vez que hayas enviado una consulta."
+      },
+      {
+        "q": "¿Qué significa «Verificado»?",
+        "a": "El vendedor subió un documento de propiedad y un revisor lo ha examinado. El documento permanece privado. La insignia es una muestra de cuidado, no una garantía legal: consulta el registro de la propiedad y busca asesoramiento profesional antes de comprar."
+      },
+      {
+        "q": "¿Cómo contacto con un vendedor?",
+        "a": "Abre el terreno y elige «Contactar con el vendedor». Respondes a cuatro preguntas breves y escribes un mensaje. Después la conversación queda en tu cuenta. Todavía no se envían notificaciones por correo, así que entra de vez en cuando."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "Nada por el momento. Los compradores siempre usarán Parcela gratis. Los planes de la página de precios son ejemplos y no se pueden contratar."
+      },
+      {
+        "q": "¿Qué archivos puedo subir para los límites?",
+        "a": "Archivos GeoJSON y KML con un único contorno cerrado. También puedes dibujar los límites en el mapa y ajustar sus esquinas."
+      },
+      {
+        "q": "¿Por qué veo una imagen estática en lugar del mapa?",
+        "a": "El mapa interactivo y la búsqueda de lugares proceden de proveedores externos, que entonces ven tu dirección IP. Solo se cargan después de que permitas «Medios externos». Puedes cambiarlo en cualquier momento en «Configuración de cookies»."
+      },
+      {
+        "q": "¿Puedo probarlo sin una cuenta?",
+        "a": "Sí. En la página de inicio de sesión, entra en la demo como comprador o como vendedor. Obtienes un espacio de pruebas privado con datos de ejemplo; nadie más ve lo que haces allí y se elimina a las 24 horas."
+      },
+      {
+        "q": "¿Puedo llevarme mis datos o eliminarlos?",
+        "a": "Sí. En «Cuenta» puedes descargar como archivo todo lo que hay almacenado sobre ti y eliminar tu cuenta, con tus anuncios, mensajes y archivos."
+      }
+    ]
+  },
+  "legal": {
+    "nav": "Páginas legales",
+    "templateNote": "Esta página es una plantilla pendiente de revisión jurídica. El texto entre [CORCHETES] debe ser completado todavía por el operador. Nada de lo aquí expuesto constituye asesoramiento jurídico.",
+    "version": "Versión de la política {{version}}",
+    "privacy": {
+      "title": "Política de privacidad",
+      "intro": "Esta política explica qué datos personales trata Parcela, con qué fin y qué puede hacer el usuario al respecto.",
+      "sections": [
+        {
+          "h": "Responsable del tratamiento",
+          "p": [
+            "El responsable del tratamiento es [NOMBRE DE LA EMPRESA], [CALLE Y NÚMERO], [CÓDIGO POSTAL Y LOCALIDAD], [PAÍS]. Correo electrónico: [CORREO ELECTRÓNICO DE CONTACTO PARA PRIVACIDAD].",
+            "Delegado de protección de datos: [NOMBRE Y CONTACTO, O «NO DESIGNADO»]."
+          ]
+        },
+        {
+          "h": "Qué datos tratamos",
+          "p": [
+            "Cuenta: su dirección de correo electrónico, nombre visible, rol (comprador o vendedor), idioma y ajustes de notificación.",
+            "Anuncios: el título, la descripción, el precio, los datos del terreno, los límites que dibuja o sube, las fotos y los documentos. Los datos de ubicación se eliminan de las fotos en su navegador antes de subirlas. Los documentos de propiedad se conservan en un almacenamiento privado y solo pueden verlos el usuario y los revisores.",
+            "Actividad: favoritos, comparaciones, búsquedas guardadas, consultas, mensajes, solicitudes de visita y denuncias que envíe.",
+            "Datos técnicos: sus proveedores de alojamiento tratan su dirección IP y los datos de las solicitudes para prestar el sitio y mantenerlo seguro.",
+            "Su elección sobre las cookies: las categorías elegidas, la versión de la política, la hora y el idioma."
+          ]
+        },
+        {
+          "h": "Finalidad y base jurídica",
+          "p": [
+            "Para prestar el mercado al que se ha registrado: cuenta, anuncios, búsqueda, consultas y mensajes (art. 6.1.b RGPD).",
+            "Con su consentimiento: recordar preferencias en su dispositivo, cargar el mapa y la búsqueda de lugares en las páginas públicas y, si está activada, la analítica (art. 6.1.a RGPD). Puede retirar su consentimiento en cualquier momento en «Configuración de cookies».",
+            "Por nuestros intereses legítimos en un mercado seguro y honesto: revisar anuncios, tramitar denuncias y prevenir abusos (art. 6.1.f RGPD).",
+            "Para cumplir obligaciones legales cuando sean de aplicación (art. 6.1.c RGPD): [ENUMERAR LAS OBLIGACIONES, O ELIMINAR]."
+          ]
+        },
+        {
+          "h": "Privacidad de la ubicación para vendedores",
+          "p": [
+            "Un vendedor puede ocultar los límites exactos de un terreno. El público ve entonces solo un círculo aproximado, la superficie y el precio. Los límites exactos se muestran a un comprador únicamente cuando el vendedor decide compartirlos en una consulta."
+          ]
+        },
+        {
+          "h": "Quién recibe los datos",
+          "p": [
+            "Supabase (base de datos, inicio de sesión y almacenamiento de archivos), región del proyecto: [REGIÓN DE LA UE].",
+            "Vercel (entrega del sitio web). Trata direcciones IP en los registros de sus servidores.",
+            "OpenFreeMap (fondo del mapa). Cuando se carga un mapa, su navegador solicita las teselas del mapa directamente a este proveedor, que ve su dirección IP. En las páginas públicas esto ocurre solo después de que permita «Medios externos». Dentro de la aplicación, con la sesión iniciada, el mapa es el servicio que ha solicitado y se carga directamente.",
+            "Photon de Komoot (búsqueda de lugares). El texto que escribe en el cuadro de búsqueda de lugares se envía a este proveedor.",
+            "Envío de correo electrónico: [PROVEEDOR DE CORREO ELECTRÓNICO, O «NINGUNO»].",
+            "Analítica: [PROVEEDOR DE ANALÍTICA, O «NINGUNO»].",
+            "Otros usuarios: los vendedores ven las consultas y los mensajes que usted les envía; los compradores ven los anuncios que publican los vendedores y el nombre visible del vendedor.",
+            "Transferencias fuera de la UE/EEE: [DESCRIBIR LAS TRANSFERENCIAS Y LAS GARANTÍAS, POR EJEMPLO CLÁUSULAS CONTRACTUALES TIPO]."
+          ]
+        },
+        {
+          "h": "Cuánto tiempo los conservamos",
+          "p": [
+            "Los datos de la cuenta, los anuncios y los mensajes se conservan hasta que usted los elimine o elimine su cuenta. Puede eliminar su cuenta usted mismo en los ajustes de la cuenta.",
+            "Las sesiones de demostración son anónimas. Todo lo creado en una demo se elimina automáticamente a las 24 horas.",
+            "El registro de su elección sobre las cookies se conserva durante 6 meses.",
+            "Registros del servidor: [PERIODO DE CONSERVACIÓN]."
+          ]
+        },
+        {
+          "h": "Sus derechos",
+          "p": [
+            "Usted tiene derecho a acceder a sus datos, rectificarlos, suprimirlos y limitar su tratamiento, a oponerse al tratamiento y a recibir sus datos en un formato portable. Puede descargar una copia de sus datos en los ajustes de la cuenta.",
+            "Puede retirar un consentimiento en cualquier momento; ello no afecta a lo ocurrido antes.",
+            "Puede presentar una reclamación ante una autoridad de control: [NOMBRE Y DIRECCIÓN DE LA AUTORIDAD COMPETENTE]."
+          ]
+        },
+        {
+          "h": "Cambios",
+          "p": [
+            "Última actualización: [FECHA]. Le informaremos de los cambios importantes en esta página."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Condiciones",
+      "intro": "Estas condiciones se aplican cuando usted utiliza Parcela.",
+      "sections": [
+        {
+          "h": "Qué es Parcela",
+          "p": [
+            "Parcela es un mercado en línea gestionado por [NOMBRE DE LA EMPRESA], en el que los vendedores presentan terrenos y los compradores contactan con ellos.",
+            "Parcela no es parte en ninguna venta y no actúa como agente inmobiliario, notario, topógrafo ni asesor. [CONFIRMAR EL ESTATUS REGULATORIO DEL OPERADOR.]"
+          ]
+        },
+        {
+          "h": "Su cuenta",
+          "p": [
+            "Debe tener al menos [EDAD MÍNIMA] años, facilitar datos correctos y mantener su contraseña en secreto.",
+            "Usted elige un rol, comprador o vendedor, al registrarse."
+          ]
+        },
+        {
+          "h": "Anuncios",
+          "p": [
+            "Como vendedor, usted confirma que está legitimado para ofrecer el terreno y que lo que dice sobre él es veraz y está actualizado.",
+            "La superficie, el perímetro y el precio por metro cuadrado se calculan a partir de los límites que el vendedor dibujó o subió. Son orientativos y no sustituyen a un levantamiento topográfico ni al registro de la propiedad.",
+            "Cada anuncio se comprueba antes de aparecer. Podemos rechazar o retirar un anuncio e indicar el motivo."
+          ]
+        },
+        {
+          "h": "La insignia «Verificado»",
+          "p": [
+            "«Verificado» significa que un revisor ha examinado un documento de propiedad subido por el vendedor. No es una garantía de la propiedad, de los límites ni de lo que se puede construir. Compruebe siempre los registros oficiales antes de comprar."
+          ]
+        },
+        {
+          "h": "Consultas y mensajes",
+          "p": [
+            "Utilice las consultas y los mensajes solo por un interés genuino en un terreno. No se permiten la publicidad, el acoso ni los contenidos ilícitos. Puede denunciar un anuncio en cualquier momento."
+          ]
+        },
+        {
+          "h": "Demo",
+          "p": [
+            "Los anuncios de demostración son ficticios y están marcados como «Anuncio de demostración». En la demo no se puede comprar nada y los datos de la demo se eliminan a las 24 horas."
+          ]
+        },
+        {
+          "h": "Tarifas",
+          "p": [
+            "[DESCRIBIR LAS TARIFAS, O INDICAR QUE EL SERVICIO ES GRATUITO. LA PÁGINA DE PRECIOS MUESTRA SOLO EJEMPLOS.]"
+          ]
+        },
+        {
+          "h": "Su contenido",
+          "p": [
+            "Sus textos, fotos y límites siguen siendo suyos. Usted nos autoriza a mostrarlos en Parcela mientras su anuncio esté en línea. [REDACCIÓN DE LA LICENCIA POR CONFIRMAR.]"
+          ]
+        },
+        {
+          "h": "Fin del uso",
+          "p": [
+            "Puede eliminar su cuenta en cualquier momento. Podemos suspender las cuentas que incumplan estas condiciones. [PLAZOS DE PREAVISO POR CONFIRMAR.]"
+          ]
+        },
+        {
+          "h": "Responsabilidad",
+          "p": [
+            "[CLÁUSULA DE RESPONSABILIDAD POR REDACTAR POR ASESORÍA JURÍDICA.]"
+          ]
+        },
+        {
+          "h": "Ley aplicable y controversias",
+          "p": [
+            "Ley aplicable: [LEY APLICABLE]. Fuero competente: [TRIBUNAL]. Información sobre la resolución de litigios de consumo: [INFORMACIÓN SOBRE LA RESOLUCIÓN DE LITIGIOS DE CONSUMO]."
+          ]
+        },
+        {
+          "h": "Cambios",
+          "p": [
+            "Última actualización: [FECHA]."
+          ]
+        }
+      ]
+    },
+    "imprint": {
+      "title": "Aviso legal",
+      "intro": "Información sobre el operador de este sitio web.",
+      "sections": [
+        {
+          "h": "Operador",
+          "p": [
+            "[NOMBRE DE LA EMPRESA Y FORMA JURÍDICA]",
+            "[CALLE Y NÚMERO]",
+            "[CÓDIGO POSTAL Y LOCALIDAD]",
+            "[PAÍS]"
+          ]
+        },
+        {
+          "h": "Representada por",
+          "p": [
+            "[NOMBRES DE LOS REPRESENTANTES AUTORIZADOS]"
+          ]
+        },
+        {
+          "h": "Contacto",
+          "p": [
+            "Correo electrónico: [DIRECCIÓN DE CORREO ELECTRÓNICO]",
+            "Teléfono: [NÚMERO DE TELÉFONO]"
+          ]
+        },
+        {
+          "h": "Registro e impuestos",
+          "p": [
+            "Registro mercantil: [REGISTRO Y NÚMERO]",
+            "Número de identificación a efectos del IVA: [NIF-IVA]"
+          ]
+        },
+        {
+          "h": "Responsable del contenido",
+          "p": [
+            "[NOMBRE Y DIRECCIÓN]"
+          ]
+        },
+        {
+          "h": "Resolución de litigios",
+          "p": [
+            "[DECLARACIÓN SOBRE LA RESOLUCIÓN DE LITIGIOS DE CONSUMO]"
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "intro": "Esta página enumera todo lo que Parcela almacena en su dispositivo y todos los servicios externos con los que su navegador puede contactar. La misma lista alimenta el banner de cookies, de modo que ambos no pueden divergir.",
+      "sections": [
+        {
+          "h": "Su elección",
+          "p": [
+            "No se almacena ni se carga nada opcional antes de que usted acepte. Si lo rechaza todo, el sitio sigue funcionando; en las páginas públicas el mapa interactivo se sustituye por una imagen estática hasta que usted decida cargarlo.",
+            "Su elección se conserva en una cookie con las categorías elegidas, la versión de la política, la hora y el idioma. Transcurridos 6 meses, o cuando cambie la lista siguiente, se lo volveremos a preguntar."
+          ]
+        }
+      ],
+      "change": "Cambiar mis elecciones",
+      "listTitle": "Qué se almacena y qué se carga"
+    }
+  },
+  "consent": {
+    "title": "Tu privacidad, tu decisión",
+    "description": "Solo almacenamos lo que el sitio necesita para funcionar. Con tu permiso, también recordamos tus preferencias y cargamos el mapa interactivo de un proveedor externo. Puedes cambiar de opinión en cualquier momento en «Configuración de cookies».",
+    "acceptAll": "Aceptar todo",
+    "rejectAll": "Rechazar todo",
+    "customise": "Personalizar",
+    "prefsTitle": "Configuración de cookies",
+    "prefsIntro": "Elige qué puede almacenar Parcela en tu dispositivo y con qué servicios externos puede contactar. El sitio funciona elijas lo que elijas.",
+    "save": "Guardar mis elecciones",
+    "cat": {
+      "necessary": {
+        "title": "Necesarias",
+        "text": "Imprescindibles para que el sitio funcione: tu sesión iniciada, la seguridad, el registro de esta elección y el idioma que has elegido. Siempre activas."
+      },
+      "preferences": {
+        "title": "Preferencias",
+        "text": "Recuerda tu tema, tus unidades y el último lugar que miraste en el mapa."
+      },
+      "external_media": {
+        "title": "Medios externos",
+        "text": "Carga el mapa interactivo y la búsqueda de lugares en las páginas públicas. Tu navegador contacta entonces con los proveedores indicados aquí, que ven tu dirección IP."
+      },
+      "analytics": {
+        "title": "Analítica",
+        "text": "Cuenta las visitas sin cookies, con una herramienta respetuosa con la privacidad alojada en la UE, para que podamos ver qué páginas son útiles."
+      }
+    },
+    "col": {
+      "name": "Nombre",
+      "purpose": "Finalidad",
+      "provider": "Proveedor",
+      "lifetime": "Duración",
+      "type": "Tipo",
+      "category": "Categoría"
+    },
+    "type": {
+      "cookie": "Cookie",
+      "localStorage": "Almacenamiento local",
+      "request": "Solicitud externa"
+    },
+    "item": {
+      "consent": "Registra tu elección sobre las cookies, la versión de la política, la hora y el idioma.",
+      "session": "Mantiene tu sesión iniciada.",
+      "language": "Recuerda el idioma que elegiste.",
+      "theme": "Recuerda el tema claro u oscuro.",
+      "units": "Recuerda si usas hectáreas o acres.",
+      "mapPosition": "Recuerda el último lugar que miraste en el mapa.",
+      "tiles": "Entrega el fondo del mapa.",
+      "geocoder": "Encuentra lugares mientras escribes en el cuadro de búsqueda.",
+      "analytics": "Cuenta las visualizaciones de página sin cookies."
+    },
+    "life": {
+      "months6": "6 meses",
+      "untilSignOut": "Hasta que cierres sesión",
+      "persistent": "Hasta que lo borres",
+      "none": "No se almacena nada"
+    }
+  }
+}

@@ -22,6 +22,9 @@ const Enquiries = lazy(() => import('@/pages/app/Enquiries'))
 const Enquiry = lazy(() => import('@/pages/app/Enquiry'))
 const Account = lazy(() => import('@/pages/app/Account'))
 const Compare = lazy(() => import('@/pages/Compare'))
+const HowItWorks = lazy(() => import('@/pages/Public').then((m) => ({ default: m.HowItWorks })))
+const Pricing = lazy(() => import('@/pages/Public').then((m) => ({ default: m.Pricing })))
+const Faq = lazy(() => import('@/pages/Public').then((m) => ({ default: m.Faq })))
 const Legal = lazy(() => import('@/pages/Legal'))
 const Search = lazy(() => import('@/pages/Search'))
 const Plot = lazy(() => import('@/pages/Plot'))
@@ -46,6 +49,9 @@ export const router = createBrowserRouter(
             { path: 'search', element: <Search /> },
             { path: 'plot/:id', element: <Plot /> },
             { path: 'compare', element: <Compare /> },
+            { path: 'how-it-works', element: <HowItWorks page /> },
+            { path: 'pricing', element: <Pricing page /> },
+            { path: 'faq', element: <Faq page /> },
             ...(['privacy', 'cookies', 'terms', 'imprint'] as const).map((doc) => ({ path: doc, element: <Legal doc={doc} /> })),
             {
               path: 'app',

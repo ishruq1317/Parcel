@@ -67,7 +67,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             <Moon /> {t('cmd.toggleTheme')}
           </CommandItem>
           {session && (
-            <CommandItem onSelect={run(() => void Promise.resolve(navigate(lp('/'))).then(signOut))}>
+            <CommandItem onSelect={run(() => void Promise.resolve(navigate(lp('/'), { flushSync: true })).then(signOut))}>
               <LogOut /> {t('nav.signOut')}
             </CommandItem>
           )}

@@ -1,0 +1,1096 @@
+{
+  "common": {
+    "language": "Sprache",
+    "close": "Schließen",
+    "lightTheme": "Zum hellen Design wechseln",
+    "darkTheme": "Zum dunklen Design wechseln",
+    "skip": "Zum Inhalt springen",
+    "demo": "Demo",
+    "demoListing": "Demo-Inserat",
+    "noBackend": "Das Backend ist noch nicht verbunden, daher sind Anmeldung und Inserate nicht verfügbar.",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "loading": "Wird geladen…",
+    "retry": "Erneut versuchen",
+    "yes": "Ja",
+    "no": "Nein",
+    "saved": "Gespeichert",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+    "clear": "Leeren",
+    "apply": "Anwenden",
+    "reset": "Zurücksetzen",
+    "from": "Von",
+    "to": "Bis",
+    "share": "Link kopieren",
+    "linkCopied": "Link kopiert"
+  },
+  "nav": {
+    "home": "Parcela Startseite",
+    "main": "Hauptnavigation",
+    "search": "Karte durchsuchen",
+    "favourites": "Favoriten",
+    "savedSearches": "Gespeicherte Suchen",
+    "enquiries": "Anfragen",
+    "listings": "Meine Inserate",
+    "pipeline": "Pipeline",
+    "review": "Prüfliste",
+    "how": "So funktioniert’s",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "account": "Konto",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "signOut": "Abmelden",
+    "menu": "Menü"
+  },
+  "role": {
+    "buyer": "Käufer",
+    "seller": "Verkäufer",
+    "admin": "Admin"
+  },
+  "cmd": {
+    "open": "Suchen",
+    "title": "Befehlspalette",
+    "hint": "Zu einer Seite springen oder nach Grundstücken suchen.",
+    "placeholder": "Ort, Seite oder Aktion eingeben…",
+    "empty": "Keine Treffer.",
+    "search": "Grundstücke",
+    "searchFor": "Grundstücke in der Nähe von „{{query}}“ suchen",
+    "navigate": "Gehe zu",
+    "actions": "Aktionen",
+    "toggleTheme": "Design wechseln",
+    "key": "Strg K"
+  },
+  "footer": {
+    "label": "Rechtliches",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "imprint": "Impressum",
+    "cookieSettings": "Cookie-Einstellungen",
+    "cookiePolicy": "Cookie-Richtlinie"
+  },
+  "auth": {
+    "promise": "Sehen Sie das Land, bevor Sie das Inserat sehen.",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "capsLock": "Die Feststelltaste ist aktiviert.",
+    "loginTitle": "Anmelden",
+    "loginIntro": "Willkommen zurück. Ihre gespeicherten Grundstücke und Anfragen warten auf Sie.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "newPassword": "Neues Passwort",
+    "signIn": "Anmelden",
+    "loginFailed": "E-Mail-Adresse und Passwort passen nicht zusammen. Prüfen Sie beides und versuchen Sie es erneut oder setzen Sie Ihr Passwort zurück.",
+    "magicLink": "Anmelde-Link per E-Mail senden",
+    "magicSent": "Falls zu dieser Adresse ein Konto besteht, ist ein Anmelde-Link unterwegs.",
+    "google": "Weiter mit Google",
+    "forgot": "Passwort vergessen?",
+    "noAccount": "Konto erstellen",
+    "haveAccount": "Sie haben bereits ein Konto? Anmelden",
+    "demoTitle": "Demo ausprobieren",
+    "demoText": "Ein Klick, keine Registrierung. Sie erhalten eine private Testumgebung, die nach 24 Stunden gelöscht wird.",
+    "demoBuyer": "Als Käufer eintreten",
+    "demoSeller": "Als Verkäufer eintreten",
+    "demoFailed": "Die Demo konnte nicht geöffnet werden. Bitte versuchen Sie es gleich noch einmal.",
+    "signupTitle": "Konto erstellen",
+    "signupIntro": "Für Käufer kostenlos. Verkäufer können ihr erstes Grundstück in wenigen Minuten inserieren.",
+    "roleLabel": "Ich möchte",
+    "role": {
+      "buyer": "Land kaufen",
+      "seller": "Land verkaufen"
+    },
+    "name": "Name",
+    "passwordHint": "Mindestens 10 Zeichen. Ein langer Satz eignet sich gut.",
+    "strength": {
+      "0": "",
+      "1": "Zu schwach",
+      "2": "Mittel",
+      "3": "Gut",
+      "4": "Stark"
+    },
+    "terms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <privacy>Datenschutzerklärung</privacy>.",
+    "createAccount": "Konto erstellen",
+    "signupFailed": "Mit diesen Angaben konnten wir kein Konto erstellen. Falls Sie bereits eines haben, melden Sie sich an oder setzen Sie Ihr Passwort zurück.",
+    "forgotTitle": "Passwort zurücksetzen",
+    "forgotIntro": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, über den Sie ein neues Passwort wählen können.",
+    "forgotSent": "Falls zu dieser Adresse ein Konto besteht, ist ein Link zum Zurücksetzen unterwegs. Das kann einige Minuten dauern.",
+    "sendReset": "Link zum Zurücksetzen senden",
+    "backToLogin": "Zurück zur Anmeldung",
+    "resetTitle": "Neues Passwort wählen",
+    "resetIntro": "Wählen Sie ein Passwort, das Sie sonst nirgends verwenden.",
+    "resetExpired": "Dieser Link zum Zurücksetzen ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
+    "savePassword": "Passwort speichern",
+    "verifyTitle": "Prüfen Sie Ihr Postfach",
+    "verifyIntro": "Wir haben Ihnen einen Bestätigungslink geschickt. Öffnen Sie ihn, um die Erstellung Ihres Kontos abzuschließen.",
+    "verifyResend": "Link erneut senden",
+    "verifyResent": "Gesendet. Prüfen Sie Ihr Postfach."
+  },
+  "errors": {
+    "required": "Füllen Sie dieses Feld aus.",
+    "email": "Geben Sie eine vollständige E-Mail-Adresse ein, etwa name@example.com.",
+    "passwordRequired": "Geben Sie Ihr Passwort ein.",
+    "passwordShort": "Verwenden Sie mindestens 10 Zeichen.",
+    "passwordLong": "Verwenden Sie höchstens 72 Zeichen.",
+    "passwordWeak": "Dieses Passwort ist zu leicht zu erraten. Versuchen Sie einen längeren Satz.",
+    "name": "Geben Sie einen Namen mit 2 bis 80 Zeichen ein.",
+    "terms": "Setzen Sie das Häkchen, um die Nutzungsbedingungen und die Datenschutzerklärung zu akzeptieren.",
+    "generic": "Etwas ist schiefgegangen. Bitte versuchen Sie es erneut.",
+    "number": "Geben Sie eine Zahl ein, null oder größer.",
+    "range": "Der erste Wert darf nicht größer sein als der zweite.",
+    "boundaryMissing": "Zeichnen Sie zuerst die Grenze: Klicken Sie auf jede Ecke und dann erneut auf die erste Ecke, um die Form zu schließen.",
+    "boundaryOpen": "Die Grenze ist nicht geschlossen. Klicken Sie erneut auf die erste Ecke, um sie zu schließen.",
+    "boundaryCrossing": "Die Grenze überschneidet sich selbst. Verschieben Sie eine Ecke, sodass sich keine zwei Seiten kreuzen.",
+    "boundaryTooSmall": "Das Grundstück ist kleiner als 100 m². Prüfen Sie die Ecken.",
+    "boundaryTooLarge": "Das Grundstück ist größer als 10.000 ha. Prüfen Sie die Ecken.",
+    "db": {
+      "boundary_invalid": "Die Grenze muss eine einzige geschlossene Form sein, deren Seiten sich nicht kreuzen.",
+      "boundary_area": "Das Grundstück muss zwischen 100 m² und 10.000 ha groß sein.",
+      "area_invalid": "Dieser Suchbereich kann nicht verwendet werden. Zeichnen Sie ihn erneut, ohne dass sich Linien kreuzen.",
+      "not_allowed": "Ihr Konto darf das nicht tun.",
+      "not_editable": "Dieses Inserat kann derzeit nicht geändert werden. Ziehen Sie es zurück, um es zu bearbeiten.",
+      "incomplete": "Fügen Sie zuerst eine Grenze, einen Titel mit mindestens 5 Zeichen, die Nutzungsart und einen Preis hinzu.",
+      "reason_required": "Geben Sie dem Verkäufer eine Begründung.",
+      "not_in_review": "Dieses Inserat wartet nicht mehr auf eine Prüfung.",
+      "not_found": "Das wurde nicht gefunden.",
+      "name_required": "Geben Sie der Suche einen Namen.",
+      "too_many": "Sie haben das Limit vorerst erreicht. Entfernen Sie zuerst einen Eintrag oder versuchen Sie es morgen erneut.",
+      "message_empty": "Schreiben Sie zuerst eine Nachricht.",
+      "already_enquired": "Sie haben zu diesem Grundstück bereits angefragt. Öffnen Sie Ihre Unterhaltung, um fortzufahren.",
+      "viewing_times": "Wählen Sie ein bis drei Zeitpunkte in der Zukunft."
+    },
+    "boundaryFile": "In dieser Datei wurde keine verwendbare Umrisslinie gefunden. Sie muss eine einfache Form enthalten (ein einzelnes Polygon ohne Löcher), als GeoJSON oder KML.",
+    "boundaryFileSize": "Diese Datei ist größer als 1 MB. Exportieren Sie nur die Umrisslinie des Grundstücks.",
+    "listingTitle": "Geben Sie dem Inserat einen Titel mit 5 bis 120 Zeichen.",
+    "listingLandUse": "Wählen Sie die Nutzungsart.",
+    "listingPrice": "Geben Sie den Angebotspreis in Euro ein, eine Zahl über null.",
+    "photoType": "Fotos müssen JPEG-, PNG- oder WebP-Dateien sein.",
+    "photoSize": "Dieses Foto ist zu groß. Verwenden Sie eine Datei unter 15 MB.",
+    "photoRead": "Diese Datei konnte nicht als Bild gelesen werden.",
+    "photoCount": "Ein Inserat kann bis zu 10 Fotos enthalten.",
+    "documentType": "Das Dokument muss eine PDF-, JPEG-, PNG- oder WebP-Datei sein.",
+    "documentSize": "Das Dokument ist größer als 10 MB.",
+    "enquiryMessage": "Schreiben Sie eine Nachricht mit mindestens 10 Zeichen."
+  },
+  "status": {
+    "notFoundTitle": "Diese Seite liegt außerhalb der Karte",
+    "notFoundText": "Möglicherweise stimmt die Adresse nicht, oder die Seite wurde verschoben.",
+    "home": "Zur Startseite",
+    "errorTitle": "Etwas ist schiefgegangen",
+    "errorText": "Die Seite konnte nicht angezeigt werden. Meist hilft ein erneutes Laden.",
+    "reload": "Seite neu laden"
+  },
+  "landing": {
+    "title": "Land auf der Karte finden, prüfen und kaufen",
+    "lead": "Jedes Grundstück erscheint mit seiner tatsächlichen Grenze, Fläche und Preis pro m² werden aus der Geometrie berechnet.",
+    "cta": "Karte erkunden",
+    "demo": "Demo ausprobieren",
+    "search": {
+      "label": "Land suchen",
+      "landUse": "Nutzungsart",
+      "anyUse": "Jede Nutzungsart",
+      "maxPrice": "Preis bis (€)",
+      "minArea": "Fläche ab (m²)",
+      "submit": "Karte durchsuchen"
+    },
+    "preview": {
+      "alt": "Umrisse der Demo-Grundstücke rund um Estremoz und Arraiolos",
+      "note": "Eine Standbild-Vorschau der Demo-Grundstücke. Sie sind frei erfunden.",
+      "empty": "Eine stilisierte Grundstückskarte. Die Demo-Grundstücke erscheinen hier, sobald das Backend verbunden ist."
+    },
+    "different": {
+      "title": "Was Sie hier sehen und anderswo nicht",
+      "items": [
+        {
+          "h": "Die tatsächliche Grenze",
+          "p": "Ein Grundstück ist die Form, die der Verkäufer gezeichnet oder hochgeladen hat, nicht eine Stecknadel neben einer Straße. Sie sehen, wo es beginnt und endet, bevor Sie etwas anfragen."
+        },
+        {
+          "h": "Zahlen, die zur Form passen",
+          "p": "Fläche, Umfang und Preis pro m² werden auf dem Server aus der Grenze berechnet, sodass die Zahlen auf der Seite und der Umriss auf der Karte immer übereinstimmen."
+        },
+        {
+          "h": "Der Preis im Vergleich",
+          "p": "Jede Grundstücksseite vergleicht ihren Preis pro m² mit ähnlichem Land in der Nähe und nennt Ihnen, auf wie vielen Grundstücken der Vergleich beruht."
+        },
+        {
+          "h": "Ehrlich bei der Lage",
+          "p": "Ein Verkäufer kann die genaue Lage privat halten. Sie sehen dann einen deutlich gekennzeichneten ungefähren Bereich, bis der Verkäufer die Grenze mit Ihnen teilt."
+        },
+        {
+          "h": "Suche in Ihrer eigenen Form",
+          "p": "Zeichnen Sie den Bereich, der Sie interessiert, und suchen Sie darin. Filtern Sie nach Nutzungsart, Preis, Größe, Preis pro m², Straßenzugang, Wasser und Strom."
+        },
+        {
+          "h": "Geprüft, bevor es online geht",
+          "p": "Ein Prüfer sieht sich jedes Inserat an, bevor es veröffentlicht wird. „Verifiziert“ bedeutet, dass ein Prüfer ein Eigentumsdokument gesehen hat. Es ist keine rechtliche Garantie."
+        }
+      ]
+    },
+    "shots": {
+      "title": "Das Produkt, wie es ist",
+      "lead": "Bildschirmfotos der laufenden App mit Demo-Daten.",
+      "items": {
+        "search": {
+          "h": "Kartenbasierte Suche",
+          "p": "Liste und Karte zeigen dieselben Grundstücke. Verschieben Sie die Karte, zeichnen Sie einen Bereich oder filtern Sie; die Adressleiste behält die Ansicht, sodass Sie sie teilen können."
+        },
+        "plot": {
+          "h": "Die Grundstücksseite",
+          "p": "Grenze, Fläche, Preis pro m², Zugang und Versorgung, Fotos und ähnliche Grundstücke in der Nähe."
+        },
+        "wizard": {
+          "h": "Inserieren in vier Schritten",
+          "p": "Zeichnen Sie die Grenze oder laden Sie eine GeoJSON- oder KML-Datei hoch, ergänzen Sie Angaben und Fotos und senden Sie alles zur Prüfung."
+        },
+        "thread": {
+          "h": "Eine Unterhaltung pro Anfrage",
+          "p": "Eine strukturierte erste Nachricht, dann ein Verlauf, in dem beide Seiten Termine für eine Besichtigung vorschlagen können."
+        },
+        "pipeline": {
+          "h": "Eine Pipeline für Verkäufer",
+          "p": "Anfragen wandern von Neu bis Abgeschlossen, neben Aufrufen, Speicherungen und Anfragen für jedes Inserat."
+        },
+        "compare": {
+          "h": "Bis zu drei Grundstücke vergleichen",
+          "p": "Nebeneinander: Preis, Fläche, Preis pro m², Nutzungsart, Zugang und Versorgung."
+        }
+      },
+      "alt": "Bildschirmfoto: {{name}}"
+    },
+    "final": {
+      "title": "Schauen Sie sich um",
+      "text": "Die Karte steht allen offen. Mit der Demo können Sie ein Käufer- oder Verkäuferkonto ausprobieren, ohne sich zu registrieren."
+    }
+  },
+  "app": {
+    "welcome": "Hallo, {{name}}",
+    "home": {
+      "buyer": "Machen Sie dort weiter, wo Sie aufgehört haben.",
+      "seller": "Ihre Inserate und wie sie laufen.",
+      "admin": "Inserate und Meldungen, die auf eine Entscheidung warten."
+    }
+  },
+  "landUse": {
+    "label": "Nutzungsart",
+    "building": "Bauland",
+    "agricultural": "Landwirtschaftlich",
+    "forest": "Wald",
+    "mixed": "Gemischt"
+  },
+  "map": {
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "attribution": "Kartennachweis",
+    "gestureCtrl": "Strg gedrückt halten und scrollen, um die Karte zu zoomen",
+    "gestureCmd": "⌘ gedrückt halten und scrollen, um die Karte zu zoomen",
+    "gestureTouch": "Verwenden Sie zwei Finger, um die Karte zu verschieben",
+    "unavailable": "Die Karte kann in diesem Browser nicht angezeigt werden. Die Liste enthält dieselben Grundstücke.",
+    "drawTools": "Zeichenwerkzeuge",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "delete": "Form löschen",
+    "stillAlt": "Standbild der Grundstücksumrisse",
+    "stillNotice": "Die interaktive Karte stammt von einem externen Anbieter, der dann Ihre IP-Adresse sieht.",
+    "load": "Interaktive Karte laden"
+  },
+  "search": {
+    "title": "Grundstücke zum Verkauf",
+    "mapLabel": "Karte der Grundstücke zum Verkauf",
+    "count_one": "{{count}} Grundstück",
+    "count_other": "{{count}} Grundstücke",
+    "capped": "Angezeigt werden die neuesten {{shown}} von {{total}}. Zoomen Sie hinein oder setzen Sie Filter, um den Rest zu sehen.",
+    "inArea": "im gezeichneten Bereich",
+    "thisArea": "In diesem Bereich suchen",
+    "place": "Zu einem Ort gehen",
+    "placeHint": "Stadt, Dorf oder Region",
+    "placeNone": "Unter diesem Namen wurde kein Ort gefunden.",
+    "placeFailed": "Die Ortssuche antwortet nicht. Versuchen Sie es gleich noch einmal.",
+    "filters": "Filter",
+    "filtersActive_one": "{{count}} Filter aktiv",
+    "filtersActive_other": "{{count}} Filter aktiv",
+    "clearFilters": "Filter zurücksetzen",
+    "show": "Ergebnisse anzeigen",
+    "price": "Preis (€)",
+    "area": "Fläche (m²)",
+    "areaHint": "10.000 m² entsprechen 1 Hektar.",
+    "ppm": "Preis pro m² (€)",
+    "road": "Straße oder Weg zum Grundstück",
+    "water": "Wasser vor Ort",
+    "power": "Strom vor Ort",
+    "draw": "Bereich zeichnen",
+    "drawHint": "Klicken Sie auf jede Ecke Ihres Bereichs und dann erneut auf die erste Ecke, um ihn zu schließen.",
+    "drawUse": "In diesem Bereich suchen",
+    "drawClear": "Gezeichneten Bereich entfernen",
+    "list": "Liste",
+    "map": "Karte",
+    "showOnMap": "Auf der Karte zeigen",
+    "emptyTitle": "Hier gibt es keine Grundstücke",
+    "emptyText": "Verschieben Sie die Karte oder zoomen Sie heraus und suchen Sie erneut, oder lockern Sie die Filter.",
+    "emptyReset": "Zurück zu allen Grundstücken",
+    "errorTitle": "Die Grundstücke konnten nicht geladen werden",
+    "closePreview": "Vorschau schließen"
+  },
+  "plot": {
+    "demo": "Demo-Inserat",
+    "demoNote": "Dies ist ein Demo-Inserat. Grundstück, Preis und Verkäufer sind erfunden, und hier kann nichts gekauft werden.",
+    "verified": "Verifiziert",
+    "verifiedNote": "Ein Prüfer hat ein Eigentumsdokument für dieses Grundstück gesehen. Das ist keine Garantie: Prüfen Sie vor dem Kauf die amtlichen Register.",
+    "approximate": "Ungefähre Lage",
+    "approximateNote": "Der Verkäufer teilt die genaue Grenze nur mit Käufern, deren Anfrage er angenommen hat. Der Kreis zeigt grob, wo das Grundstück liegt; Fläche und Preis sind exakt.",
+    "exactNote": "Der Umriss ist die Grenze, die der Verkäufer gezeichnet hat. Er ersetzt weder eine Vermessung noch das Grundbuch.",
+    "sold": "Verkauft",
+    "away": "{{distance}} entfernt",
+    "water": "Wasser vor Ort",
+    "noWater": "Kein Wasser vor Ort",
+    "power": "Strom vor Ort",
+    "noPower": "Kein Strom vor Ort",
+    "access": {
+      "label": "Zugang",
+      "paved": "Asphaltierte Straße",
+      "track": "Unbefestigter Weg",
+      "none": "Keine Straße oder kein Weg"
+    },
+    "price": "Preis",
+    "area": "Fläche",
+    "ppm": "Preis pro m²",
+    "perimeter": "Umfang",
+    "location": "Lage",
+    "locationExact": "Genaue Grenze",
+    "utilities": "Versorgung",
+    "facts": "Kennzahlen",
+    "details": "Angaben",
+    "description": "Beschreibung",
+    "noDescription": "Der Verkäufer hat keine Beschreibung hinzugefügt.",
+    "seller": "Angeboten von {{name}}",
+    "listed": "Inseriert am {{date}}",
+    "units": "Flächeneinheiten",
+    "hectares": "Hektar",
+    "acres": "Acres",
+    "mapLabel": "Karte dieses Grundstücks",
+    "openMaps": "In meiner Karten-App öffnen",
+    "measure": "Entfernung messen",
+    "measureHint": "Klicken Sie entlang der Linie, die Sie messen möchten. Doppelklicken Sie zum Beenden.",
+    "measureDone": "Messen beenden",
+    "measured": "Gemessen: {{distance}}",
+    "sitePlan": "Umriss des Grundstücks",
+    "noPhotos": "Noch keine Fotos. Das Bild zeigt den Umriss des Grundstücks.",
+    "photoAlt": "Foto {{n}} von {{total}} des Grundstücks",
+    "compareTitle": "Preis pro m² in der Umgebung",
+    "compareBelow": "{{percent}} unter dem Median von {{count}} ähnlichen Grundstücken im Umkreis von 10 km",
+    "compareAbove": "{{percent}} über dem Median von {{count}} ähnlichen Grundstücken im Umkreis von 10 km",
+    "compareSame": "Entspricht dem Median von {{count}} ähnlichen Grundstücken im Umkreis von 10 km",
+    "compareNone": "Im Umkreis von 10 km gibt es noch keine ähnlichen Grundstücke zum Vergleich.",
+    "compareRange": "Median {{median}}, von {{min}} bis {{max}}.",
+    "compareNote": "Basiert nur auf Parcela-Inseraten mit derselben Nutzungsart. Das ist keine Wertermittlung.",
+    "similar": "Ähnliche Grundstücke im Umkreis von 10 km",
+    "similarNone": "Im Umkreis von 10 km gibt es noch keine anderen Grundstücke.",
+    "notFoundTitle": "Dieses Grundstück ist nicht verfügbar",
+    "notFoundText": "Es wurde möglicherweise zurückgezogen, oder der Link stimmt nicht.",
+    "backToSearch": "Zurück zur Karte",
+    "yours": "Dies ist Ihr Inserat. Status: {{status}}."
+  },
+  "listings": {
+    "new": "Neues Inserat",
+    "untitled": "Entwurf ohne Titel",
+    "sandbox": "Demo-Testumgebung",
+    "changed": "Geändert am {{date}}",
+    "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "markSold": "Als verkauft markieren",
+    "relist": "Wieder zum Verkauf anbieten",
+    "withdraw": "Zurückziehen und bearbeiten",
+    "resubmit": "Erneut zur Prüfung senden",
+    "demoApprove": "Selbst freigeben (Demo)",
+    "inReview": "Ein Prüfer sieht sich dieses Inserat an. Das Ergebnis sehen Sie hier.",
+    "inReviewDemo": "In der Demo gibt es keinen Prüfer: Geben Sie das Inserat selbst frei, um zu sehen, wie es aussieht. Nur Sie können es sehen.",
+    "emptyTitle": "Noch keine Inserate",
+    "emptyText": "Zeichnen Sie die Grenze Ihres Grundstücks, und Parcela berechnet Fläche und Preis pro m².",
+    "deleteTitle": "„{{title}}“ löschen?",
+    "deleteText": "Das Inserat, seine Fotos und seine Dokumente werden endgültig entfernt. Das lässt sich nicht rückgängig machen.",
+    "status": {
+      "draft": "Entwurf",
+      "in_review": "In Prüfung",
+      "published": "Veröffentlicht",
+      "rejected": "Änderungen nötig",
+      "sold": "Verkauft"
+    },
+    "done": {
+      "published": "Das Inserat ist veröffentlicht.",
+      "sold": "Als verkauft markiert.",
+      "withdrawn": "Zurückgezogen. Es ist wieder ein Entwurf.",
+      "deleted": "Das Inserat wurde gelöscht."
+    }
+  },
+  "wizard": {
+    "heading": "Ihr Inserat",
+    "intro": "Vier Schritte. Jede Änderung wird als Entwurf gespeichert, sodass Sie jederzeit unterbrechen und später weitermachen können.",
+    "steps": "Schritte",
+    "stepOf": "Schritt {{n}} von {{total}}",
+    "step": {
+      "boundary": "Grenze",
+      "details": "Angaben",
+      "media": "Fotos und Eigentumsnachweis",
+      "review": "Prüfen und senden"
+    },
+    "saving": "Wird gespeichert…",
+    "saved": "Entwurf gespeichert",
+    "saveFailed": "Nicht gespeichert: {{reason}}",
+    "later": "Später fertigstellen",
+    "submit": "Zur Prüfung senden",
+    "submitted": "Zur Prüfung gesendet.",
+    "rejected": "Der Prüfer hat um Änderungen gebeten: {{reason}}",
+    "lockedTitle": "Dieses Inserat kann derzeit nicht bearbeitet werden",
+    "lockedText": "Ziehen Sie es zuerst in Ihren Inseraten zurück. Es wird dann wieder ein Entwurf und durchläuft die Prüfung erneut.",
+    "mapLabel": "Karte zum Zeichnen der Grenze",
+    "upload": "GeoJSON oder KML hochladen",
+    "drawHint": "Klicken Sie auf der Karte auf jede Ecke des Grundstücks und dann erneut auf die erste Ecke, um die Form zu schließen. Danach können Sie Ecken ziehen, in der Mitte einer Seite eine Ecke hinzufügen oder die Form löschen. Wenn Sie die Karte nicht nutzen können, laden Sie die Umrisslinie stattdessen als Datei hoch.",
+    "figures": "Aus Ihrer Grenze berechnet",
+    "figuresNote": "Diese Zahlen stammen aus der von Ihnen gezeichneten Form. Sie ersetzen weder eine Vermessung noch das Grundbuch.",
+    "visibility": "Wer die Lage sieht",
+    "exact": "Genaue Grenze",
+    "exactHint": "Alle sehen den Umriss des Grundstücks auf der Karte.",
+    "approximate": "Ungefähre Lage",
+    "approximateHint": "Die Öffentlichkeit sieht einen Kreis von etwa 500 m. Die genaue Grenze teilen Sie mit Käufern Ihrer Wahl.",
+    "title": "Titel",
+    "titleHint": "Was ein Käufer zuerst wissen sollte, zum Beispiel „Olivenhain mit Brunnen bei Estremoz“.",
+    "price": "Angebotspreis (€)",
+    "priceHint": "Der Preis pro m² wird aus der Grenze berechnet.",
+    "ppm": "Das sind {{ppm}}.",
+    "place": "Nächste Stadt oder nächstes Dorf",
+    "placeHint": "Wird im Inserat angezeigt, zum Beispiel „bei Évoramonte“.",
+    "descriptionHint": "Boden, Gefälle, Bäume, Gebäude, wofür das Land genutzt wurde. Bis zu 5.000 Zeichen.",
+    "photos": "Fotos",
+    "photosHint": "Bis zu {{max}} Fotos (JPEG, PNG oder WebP). Sie werden in Ihrem Browser verkleinert, und Standort, Kamera und Datum, die darin gespeichert sind, werden vor dem Hochladen entfernt.",
+    "addPhotos": "Fotos hinzufügen",
+    "removePhoto": "Foto {{n}} entfernen",
+    "document": "Eigentumsnachweis (optional)",
+    "documentHint": "Ein Grundbuchauszug oder eine Urkunde, als PDF oder Bild, bis zu 10 MB. Nur Sie und unsere Prüfer können ihn öffnen. Nachdem ein Prüfer ihn kontrolliert hat, trägt das Inserat das Verifiziert-Zeichen.",
+    "addDocument": "Dokument hinzufügen",
+    "openDocument": "Öffnen",
+    "removeDocument": "{{name}} entfernen",
+    "gaps": "Noch offen",
+    "fix": "Beheben",
+    "ready": "Alles, was ein Prüfer braucht, ist vorhanden.",
+    "reviewNote": "Ein Prüfer sieht sich jedes Inserat an, bevor es öffentlich wird. Sie können es jederzeit zurückziehen und bearbeiten."
+  },
+  "review": {
+    "queue": "Wartet auf Prüfung",
+    "queueEmpty": "Nichts wartet auf Prüfung.",
+    "checks": "Eigentumsprüfungen",
+    "checksText": "Veröffentlichte Inserate, die einen Eigentumsnachweis enthalten. Öffnen Sie das Dokument, vergleichen Sie es mit dem Inserat und vergeben oder entfernen Sie dann das Verifiziert-Zeichen.",
+    "checksEmpty": "Kein veröffentlichtes Inserat hat ein Dokument zu prüfen.",
+    "reports": "Meldungen",
+    "reportsEmpty": "Keine offenen Meldungen.",
+    "noDocument": "Kein Eigentumsnachweis hochgeladen.",
+    "showMap": "Auf der Karte zeigen",
+    "hideMap": "Karte ausblenden",
+    "approve": "Freigeben und veröffentlichen",
+    "reject": "Um Änderungen bitten",
+    "rejectTitle": "Um Änderungen an „{{title}}“ bitten?",
+    "takeDown": "Offline nehmen",
+    "takeDownTitle": "„{{title}}“ von der Website nehmen?",
+    "reason": "Begründung, so wie der Verkäufer sie liest",
+    "reasonText": "Der Verkäufer sieht diesen Text und kann das Inserat bearbeiten und erneut senden.",
+    "verify": "Als verifiziert markieren",
+    "unverify": "Verifiziert-Zeichen entfernen",
+    "resolve": "Als erledigt markieren",
+    "done": {
+      "approved": "Freigegeben. Das Inserat ist öffentlich.",
+      "rejected": "An den Verkäufer zurückgeschickt.",
+      "verified": "Das Inserat trägt jetzt das Verifiziert-Zeichen.",
+      "unverified": "Das Verifiziert-Zeichen wurde entfernt.",
+      "takenDown": "Das Inserat wurde offline genommen.",
+      "resolved": "Die Meldung ist geschlossen."
+    }
+  },
+  "report": {
+    "button": "Dieses Inserat melden",
+    "signIn": "Melden Sie sich an, um dieses Inserat zu melden",
+    "text": "Teilen Sie einem Prüfer mit, was nicht stimmt. Der Verkäufer sieht nicht, wer gemeldet hat.",
+    "reason": "Was stimmt nicht?",
+    "reasons": {
+      "not_owner": "Der Verkäufer scheint nicht Eigentümer dieses Landes zu sein",
+      "wrong_details": "Grenze, Fläche oder Angaben sind falsch",
+      "scam": "Es sieht nach Betrug aus",
+      "duplicate": "Dasselbe Grundstück ist doppelt inseriert",
+      "other": "Etwas anderes"
+    },
+    "details": "Einzelheiten (optional)",
+    "detailsHint": "Bis zu 1.000 Zeichen. Geben Sie keine personenbezogenen Daten anderer Personen an.",
+    "send": "Meldung senden",
+    "sent": "Vielen Dank. Ein Prüfer wird sich das ansehen."
+  },
+  "buyer": {
+    "save": "Speichern",
+    "unsave": "Aus Favoriten entfernen",
+    "saveSignIn": "Zum Speichern anmelden",
+    "savedToast": "In Ihren Favoriten gespeichert",
+    "unsavedToast": "Aus Ihren Favoriten entfernt",
+    "compare": "Vergleichen",
+    "uncompare": "Aus dem Vergleich entfernen",
+    "compareOpen": "Vergleichen",
+    "compareFull": "Sie können bis zu {{max}} Grundstücke vergleichen. Entfernen Sie zuerst eines.",
+    "new": "Neu",
+    "newCount_one": "{{count}} neues Grundstück",
+    "newCount_other": "{{count}} neue Grundstücke",
+    "unreadCount_one": "{{count}} ungelesen",
+    "unreadCount_other": "{{count}} ungelesen",
+    "favouritesIntro": "Grundstücke, die Sie gespeichert haben. Ein zurückgezogenes Grundstück verschwindet aus dieser Liste, bis es wieder angeboten wird.",
+    "favouritesEmptyTitle": "Noch keine Favoriten",
+    "favouritesEmptyText": "Speichern Sie ein Grundstück auf der Karte oder auf seiner Seite, und es wartet hier auf Sie.",
+    "searchesIntro": "Jede Suche merkt sich ihren Kartenausschnitt und ihre Filter und zählt die Grundstücke, die seit Ihrem letzten Öffnen veröffentlicht wurden.",
+    "searchesEmptyTitle": "Noch keine gespeicherten Suchen",
+    "searchesEmptyText": "Richten Sie auf der Karte eine Suche ein und wählen Sie dann „Suche speichern“.",
+    "searchSaved": "Gespeichert am {{date}}",
+    "openSearch": "Öffnen",
+    "searchDeleted": "Suche gelöscht",
+    "saveSearch": "Suche speichern",
+    "saveSearchText": "Kartenausschnitt, Filter und ein gezeichneter Bereich werden so gespeichert, wie sie jetzt sind.",
+    "searchName": "Name",
+    "searchSavedToast": "Suche gespeichert. Sie finden sie unter „Gespeicherte Suchen“.",
+    "homeSearches_one": "{{count}} gespeicherte Suche",
+    "homeSearches_other": "{{count}} gespeicherte Suchen",
+    "homeEnquiries_one": "{{count}} Unterhaltung mit einem Verkäufer",
+    "homeEnquiries_other": "{{count}} Unterhaltungen mit Verkäufern",
+    "homeFavourites_one": "{{count}} gespeichertes Grundstück",
+    "homeFavourites_other": "{{count}} gespeicherte Grundstücke"
+  },
+  "compare": {
+    "title": "Grundstücke vergleichen",
+    "intro": "Bis zu {{max}} Grundstücke nebeneinander. Die Adresse dieser Seite enthält den Vergleich, sodass Sie ihn teilen können.",
+    "emptyTitle": "Noch nichts zu vergleichen",
+    "emptyText": "Wählen Sie bei bis zu drei Grundstücken „Vergleichen“ und öffnen Sie dann den Vergleich oben auf der Seite.",
+    "remove": "Entfernen"
+  },
+  "enquiry": {
+    "contact": "Verkäufer kontaktieren",
+    "contactText": "Schreiben Sie, was Sie mit dem Land vorhaben. Der Verkäufer antwortet in einer privaten Unterhaltung.",
+    "contactAgain": "Sie haben zu diesem Grundstück bereits angefragt.",
+    "signIn": "Melden Sie sich an, um den Verkäufer zu kontaktieren",
+    "openMine": "Ihre Unterhaltung öffnen",
+    "formText": "Ein paar Angaben helfen dem Verkäufer, Ihnen eine nützliche Antwort zu geben. Nur der Verkäufer dieses Grundstücks sieht sie.",
+    "intendedUse": "Geplante Nutzung",
+    "use": {
+      "home": "Ein Haus bauen",
+      "farming": "Landwirtschaft",
+      "forestry": "Forstwirtschaft",
+      "leisure": "Freizeit",
+      "investment": "Kapitalanlage",
+      "other": "Etwas anderes"
+    },
+    "budget": "Budget",
+    "budgetHint": "In Euro. Lassen Sie das Feld leer, wenn Sie es nicht angeben möchten.",
+    "noBudget": "Nicht angegeben",
+    "financing": "Finanzierung",
+    "finance": {
+      "cash": "Eigenmittel",
+      "mortgage": "Kredit oder Hypothek",
+      "undecided": "Noch nicht entschieden"
+    },
+    "timing": "Wann",
+    "when": {
+      "now": "So bald wie möglich",
+      "three_months": "Innerhalb von 3 Monaten",
+      "this_year": "Innerhalb eines Jahres",
+      "exploring": "Ich schaue mich nur um"
+    },
+    "message": "Nachricht",
+    "messageHint": "Mindestens 10 Zeichen.",
+    "messagePlaceholder": "Nachricht schreiben…",
+    "sendEnquiry": "Anfrage senden",
+    "sent": "Anfrage gesendet",
+    "send": "Senden",
+    "stageLabel": "Phase",
+    "stage": {
+      "new": "Neu",
+      "replied": "Beantwortet",
+      "viewing": "Besichtigung",
+      "offer": "Angebot",
+      "closed": "Abgeschlossen"
+    },
+    "unread": "Ungelesen",
+    "buyer": "Käufer",
+    "with": "mit {{name}}",
+    "fromBuyer": "von {{name}}",
+    "fromMe": "Sie",
+    "thread": "Unterhaltung",
+    "move": "Verschieben",
+    "moveTo": "Verschieben nach",
+    "moved": "Verschoben nach {{stage}}",
+    "listIntro": "Ihre Unterhaltungen mit Verkäufern, die neuesten zuerst.",
+    "pipelineIntro": "Alle Anfragen zu Ihren Inseraten, nach Phase geordnet. Öffnen Sie eine, um zu antworten, oder verschieben Sie sie weiter.",
+    "emptyTitle": "Noch keine Anfragen",
+    "emptyBuyer": "Wenn Sie über eine Grundstücksseite einen Verkäufer kontaktieren, erscheint die Unterhaltung hier.",
+    "emptySeller": "Wenn ein Käufer zu einem Ihrer veröffentlichten Inserate anfragt, erscheint die Anfrage hier.",
+    "columnEmpty": "Nichts hier",
+    "notFoundTitle": "Diese Unterhaltung ist nicht verfügbar",
+    "notFoundText": "Sie wurde möglicherweise entfernt, oder sie gehört zu einem anderen Konto.",
+    "shareBoundary": "Diesem Käufer die genaue Grenze zeigen",
+    "shareBoundaryHint": "Alle anderen sehen weiterhin den ungefähren Kreis.",
+    "viewingPropose": "Besichtigung vorschlagen",
+    "viewingTitle": "Besichtigung vorschlagen",
+    "viewingText": "Bieten Sie bis zu drei Termine an. Die andere Person nimmt einen an oder lehnt ab.",
+    "viewingTime": "Termin {{n}}",
+    "viewingNote": "Hinweis (optional)",
+    "viewingSend": "Vorschlag senden",
+    "viewingProposed": "Besichtigung vorgeschlagen",
+    "viewingAgreed": "Besichtigung vereinbart",
+    "viewingDeclined": "Besichtigungstermine abgelehnt",
+    "viewingAccept": "Annehmen",
+    "viewingDecline": "Keiner passt",
+    "viewingWaiting": "Warten auf eine Antwort.",
+    "viewingAgreedToast": "Besichtigung vereinbart",
+    "system": {
+      "demo_not_delivered": "Demo: Ihre Anfrage bleibt in Ihrer Testumgebung und wird nicht an den Verkäufer zugestellt, daher wird sie niemand beantworten.",
+      "demo_thread": "Demo: Diese Unterhaltung ist frei erfundener Beispielinhalt in Ihrer eigenen Testumgebung.",
+      "boundary_shared": "Der Verkäufer zeigt Ihnen jetzt die genaue Grenze dieses Grundstücks. Öffnen Sie das Grundstück, um sie zu sehen.",
+      "boundary_hidden": "Der Verkäufer zeigt die genaue Grenze nicht mehr."
+    }
+  },
+  "stats": {
+    "views": "Aufrufe",
+    "saves": "Speicherungen",
+    "enquiries": "Anfragen",
+    "period_one": "Letzter Tag",
+    "period_other": "Letzte {{count}} Tage",
+    "perDay": "Aufrufe pro Tag",
+    "peak_one": "Stärkster Tag: {{count}} Aufruf",
+    "peak_other": "Stärkster Tag: {{count}} Aufrufe",
+    "chartLabel": "Aufrufe pro Tag für {{title}}. Mit den Pfeiltasten links und rechts lesen Sie jeden Tag einzeln.",
+    "viewsCount_one": "{{count}} Aufruf",
+    "viewsCount_other": "{{count}} Aufrufe",
+    "savesCount_one": "{{count}} Speicherung",
+    "savesCount_other": "{{count}} Speicherungen",
+    "enquiriesCount_one": "{{count}} Anfrage",
+    "enquiriesCount_other": "{{count}} Anfragen",
+    "table": "Zahlen als Tabelle anzeigen",
+    "day": "Tag"
+  },
+  "account": {
+    "profile": "Profil",
+    "notifications": "Benachrichtigungen",
+    "notificationsText": "Parcela versendet noch keine Benachrichtigungs-E-Mails. Ihre Auswahl wird gespeichert und gilt, sobald es so weit ist; bis dahin werden neue Anfragen und Nachrichten bei Ihrer Anmeldung als ungelesen markiert.",
+    "notify_enquiries": "Per E-Mail über neue Anfragen informieren",
+    "notify_messages": "Per E-Mail über neue Nachrichten informieren",
+    "export": "Ihre Daten",
+    "exportText": "Eine Datei mit allem, was über Sie gespeichert ist: Profil, Inserate, Favoriten, gespeicherte Suchen, Unterhaltungen und Meldungen.",
+    "exportButton": "Meine Daten herunterladen (JSON)",
+    "delete": "Konto löschen",
+    "deleteText": "Entfernt Ihr Konto samt Ihren Inseraten, Fotos, Dokumenten, Favoriten, gespeicherten Suchen und Unterhaltungen.",
+    "deleteTitle": "Ihr Konto löschen?",
+    "deleteConfirm": "Alles, was zu Ihrem Konto gehört, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.",
+    "deleted": "Ihr Konto wurde gelöscht",
+    "demoNote": "Dies ist ein Konto in der Demo-Testumgebung. Es und alles darin wird innerhalb von 24 Stunden automatisch gelöscht."
+  },
+  "how": {
+    "title": "So funktioniert’s",
+    "lead": "Dieselben drei Schritte, ob Sie Land suchen oder anbieten.",
+    "buyers": {
+      "title": "Für Käufer",
+      "steps": [
+        {
+          "h": "Karte durchsuchen",
+          "p": "Verschieben Sie die Karte oder zeichnen Sie einen Bereich. Grenzen Sie die Auswahl nach Preis, Größe, Nutzungsart und Versorgung ein."
+        },
+        {
+          "h": "Grundstück prüfen",
+          "p": "Sehen Sie sich Grenze, Fläche und Preis pro m² an, dann Zugang, Wasser, Strom und die Grundstücke in der Nähe. Speichern Sie Favoriten, vergleichen Sie bis zu drei und speichern Sie eine Suche."
+        },
+        {
+          "h": "Anfragen und besichtigen",
+          "p": "Senden Sie eine Anfrage mit Ihrem Vorhaben, Ihrem Budget und Ihrem Zeitplan. Vereinbaren Sie in der Unterhaltung eine Besichtigung."
+        }
+      ]
+    },
+    "sellers": {
+      "title": "Für Verkäufer",
+      "steps": [
+        {
+          "h": "Grenze zeichnen oder hochladen",
+          "p": "Zeichnen Sie das Grundstück auf der Karte nach oder laden Sie eine GeoJSON- oder KML-Datei hoch. Die Fläche wird für Sie berechnet."
+        },
+        {
+          "h": "Angaben und Dokumente ergänzen",
+          "p": "Preis, Nutzungsart, Zugang und Versorgung, Fotos. Ein Eigentumsdokument bleibt privat: Nur Prüfer sehen es."
+        },
+        {
+          "h": "Veröffentlichen und antworten",
+          "p": "Nach einer Prüfung ist das Inserat auf der Karte. Anfragen kommen in einer Pipeline an, dazu Aufrufe, Speicherungen und Anfragen für jedes Inserat."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "title": "Preise",
+    "lead": "Käufer nutzen Parcela kostenlos. Verkäufer und Makler würden für Inseratspakete zahlen.",
+    "example": "Beispielpreise",
+    "note": "Diese Pakete sind Beispiele. Nichts steht zum Verkauf, und es wird nichts berechnet: Jedes Verkäuferkonto kann heute alle Funktionen nutzen.",
+    "perMonth": "pro Monat",
+    "free": "Kostenlos",
+    "plans": {
+      "buyer": {
+        "name": "Käufer",
+        "text": "Für alle, die Land suchen.",
+        "features": [
+          "Kartensuche mit allen Filtern",
+          "Favoriten und Vergleich nebeneinander",
+          "Gespeicherte Suchen, die zeigen, was neu ist",
+          "Anfragen und Besichtigungswünsche"
+        ],
+        "cta": "Karte erkunden"
+      },
+      "owner": {
+        "name": "Eigentümer",
+        "text": "Für alle, die ein eigenes Grundstück verkaufen.",
+        "features": [
+          "Ein aktives Inserat",
+          "Grenze gezeichnet oder hochgeladen, Fläche berechnet",
+          "Fotos und ein privates Eigentumsdokument",
+          "Anfragen-Pipeline",
+          "Aufrufe, Speicherungen und Anfragen im Zeitverlauf"
+        ],
+        "cta": "Grundstück inserieren"
+      },
+      "agent": {
+        "name": "Makler",
+        "text": "Für Makler mit mehreren Grundstücken.",
+        "features": [
+          "Bis zu 25 aktive Inserate",
+          "Alles aus dem Paket Eigentümer",
+          "Die Möglichkeit, genaue Standorte privat zu halten"
+        ],
+        "cta": "Grundstück inserieren"
+      }
+    }
+  },
+  "faq": {
+    "title": "Fragen und Antworten",
+    "lead": "Kurze Antworten dazu, wie Parcela heute funktioniert.",
+    "items": [
+      {
+        "q": "Sind die Grundstücke echt?",
+        "a": "Noch nicht. Alles, was heute auf der Karte zu sehen ist, ist ein erfundenes Demo-Inserat und trägt die Kennzeichnung „Demo-Inserat“. Der Marktplatz selbst funktioniert durchgängig: Sie können ein Konto erstellen, ein Grundstück inserieren und Anfragen senden."
+      },
+      {
+        "q": "Woher stammen Fläche und Preis pro m²?",
+        "a": "Aus der Grenze. Der Server vermisst das Polygon auf dem Globus und teilt den Angebotspreis durch diese Fläche. Ein Verkäufer kann keine abweichende Fläche eintragen."
+      },
+      {
+        "q": "Was bedeutet „ungefähre Lage“?",
+        "a": "Der Verkäufer hat sich entschieden, die genaue Position nicht zu veröffentlichen. Statt des Umrisses sehen Sie einen Kreis um einen nahe gelegenen Punkt. Fläche und Preis sind weiterhin exakt. Der Verkäufer kann Ihnen die tatsächliche Grenze zeigen, sobald Sie angefragt haben."
+      },
+      {
+        "q": "Was bedeutet „Verifiziert“?",
+        "a": "Der Verkäufer hat ein Eigentumsdokument hochgeladen, und ein Prüfer hat es sich angesehen. Das Dokument bleibt privat. Das Zeichen ist ein Hinweis auf sorgfältige Prüfung, keine rechtliche Garantie: Prüfen Sie das Grundbuch und holen Sie fachlichen Rat ein, bevor Sie kaufen."
+      },
+      {
+        "q": "Wie kontaktiere ich einen Verkäufer?",
+        "a": "Öffnen Sie das Grundstück und wählen Sie „Verkäufer kontaktieren“. Sie beantworten vier kurze Fragen und schreiben eine Nachricht. Die Unterhaltung finden Sie danach in Ihrem Konto. E-Mail-Benachrichtigungen werden noch nicht versendet, schauen Sie also ab und zu vorbei."
+      },
+      {
+        "q": "Was kostet es?",
+        "a": "Im Moment nichts. Käufer nutzen Parcela immer kostenlos. Die Pakete auf der Preisseite sind Beispiele und können nicht gekauft werden."
+      },
+      {
+        "q": "Welche Dateien kann ich für eine Grenze hochladen?",
+        "a": "GeoJSON- und KML-Dateien mit einer geschlossenen Umrisslinie. Sie können die Grenze auch auf der Karte zeichnen und ihre Ecken anpassen."
+      },
+      {
+        "q": "Warum sehe ich ein Standbild statt der Karte?",
+        "a": "Die interaktive Karte und die Ortssuche stammen von externen Anbietern, die dann Ihre IP-Adresse sehen. Sie werden erst geladen, nachdem Sie „Externe Medien“ erlaubt haben. Das können Sie jederzeit unter „Cookie-Einstellungen“ ändern."
+      },
+      {
+        "q": "Kann ich es ohne Konto ausprobieren?",
+        "a": "Ja. Rufen Sie auf der Anmeldeseite die Demo als Käufer oder als Verkäufer auf. Sie erhalten eine private Testumgebung mit Beispieldaten; niemand sonst sieht, was Sie dort tun, und sie wird nach 24 Stunden entfernt."
+      },
+      {
+        "q": "Kann ich meine Daten mitnehmen oder löschen?",
+        "a": "Ja. Unter „Konto“ können Sie alles, was über Sie gespeichert ist, als Datei herunterladen und Ihr Konto samt Ihren Inseraten, Nachrichten und Dateien löschen."
+      }
+    ]
+  },
+  "legal": {
+    "nav": "Rechtliche Seiten",
+    "templateNote": "Diese Seite ist eine Vorlage, die noch rechtlich geprüft werden muss. Text in [ECKIGEN KLAMMERN] muss vom Betreiber noch ergänzt werden. Nichts hier stellt eine Rechtsberatung dar.",
+    "version": "Richtlinienversion {{version}}",
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "intro": "Diese Erklärung beschreibt, welche personenbezogenen Daten Parcela verarbeitet, warum, und was Sie dazu tun können.",
+      "sections": [
+        {
+          "h": "Wer verantwortlich ist",
+          "p": [
+            "Verantwortlich ist [FIRMENNAME], [STRASSE UND HAUSNUMMER], [POSTLEITZAHL UND ORT], [LAND]. E-Mail: [E-MAIL-ADRESSE FÜR DATENSCHUTZ].",
+            "Datenschutzbeauftragter: [NAME UND KONTAKT ODER „NICHT BENANNT“]."
+          ]
+        },
+        {
+          "h": "Was wir verarbeiten",
+          "p": [
+            "Konto: Ihre E-Mail-Adresse, Ihr Anzeigename, Ihre Rolle (Käufer oder Verkäufer), Ihre Sprache und Ihre Benachrichtigungseinstellungen.",
+            "Inserate: der Titel, die Beschreibung, der Preis, die Angaben zum Land, die Grenze, die Sie zeichnen oder hochladen, Fotos und Dokumente. Standortdaten werden in Ihrem Browser aus den Fotos entfernt, bevor diese hochgeladen werden. Eigentumsdokumente werden in einem privaten Speicher aufbewahrt und sind nur für Sie und die Prüfer sichtbar.",
+            "Aktivität: Favoriten, Vergleiche, gespeicherte Suchen, Anfragen, Nachrichten, Besichtigungswünsche und Meldungen, die Sie senden.",
+            "Technische Daten: Ihre IP-Adresse und Anfragedetails werden von unseren Hosting-Anbietern verarbeitet, um die Website auszuliefern und sicher zu halten.",
+            "Ihre Cookie-Auswahl: die von Ihnen gewählten Kategorien, die Richtlinienversion, der Zeitpunkt und die Sprache."
+          ]
+        },
+        {
+          "h": "Warum und auf welcher Rechtsgrundlage",
+          "p": [
+            "Um den Marktplatz bereitzustellen, für den Sie sich angemeldet haben: Konto, Inserate, Suche, Anfragen und Nachrichten (Art. 6 Abs. 1 lit. b DSGVO).",
+            "Mit Ihrer Einwilligung: Einstellungen auf Ihrem Gerät merken, die Karte und die Ortssuche auf öffentlichen Seiten laden sowie Analysen, falls sie eingeschaltet sind (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit unter „Cookie-Einstellungen“ widerrufen.",
+            "Aufgrund unserer berechtigten Interessen an einem sicheren und ehrlichen Marktplatz: Inserate prüfen, Meldungen bearbeiten und Missbrauch verhindern (Art. 6 Abs. 1 lit. f DSGVO).",
+            "Um gesetzliche Pflichten zu erfüllen, soweit sie gelten (Art. 6 Abs. 1 lit. c DSGVO): [PFLICHTEN AUFLISTEN ODER STREICHEN]."
+          ]
+        },
+        {
+          "h": "Schutz der Lage für Verkäufer",
+          "p": [
+            "Ein Verkäufer kann die genaue Grenze eines Grundstücks verbergen. Die Öffentlichkeit sieht dann nur einen ungefähren Kreis sowie Fläche und Preis. Die genaue Grenze wird einem Käufer nur gezeigt, wenn der Verkäufer sie in einer Anfrage mit ihm teilt."
+          ]
+        },
+        {
+          "h": "Wer Daten erhält",
+          "p": [
+            "Supabase (Datenbank, Anmeldung und Dateispeicher), Projektregion: [EU-REGION].",
+            "Vercel (Auslieferung der Website). Das Unternehmen verarbeitet IP-Adressen in seinen Server-Protokollen.",
+            "OpenFreeMap (Kartenhintergrund). Wenn eine Karte lädt, fordert Ihr Browser Kartenkacheln direkt bei diesem Anbieter an, der Ihre IP-Adresse sieht. Auf öffentlichen Seiten geschieht das erst, nachdem Sie „Externe Medien“ erlaubt haben. In der angemeldeten App ist die Karte der von Ihnen gewünschte Dienst und wird direkt geladen.",
+            "Photon von Komoot (Ortssuche). Der Text, den Sie in das Suchfeld für Orte eingeben, wird an diesen Anbieter gesendet.",
+            "E-Mail-Versand: [E-MAIL-ANBIETER ODER „KEINER“].",
+            "Analysen: [ANALYSE-ANBIETER ODER „KEINER“].",
+            "Andere Nutzer: Verkäufer sehen die Anfragen und Nachrichten, die Sie ihnen senden; Käufer sehen die Inserate, die Verkäufer veröffentlichen, und den Anzeigenamen des Verkäufers.",
+            "Übermittlungen außerhalb der EU/des EWR: [ÜBERMITTLUNGEN UND GARANTIEN BESCHREIBEN, ZUM BEISPIEL STANDARDVERTRAGSKLAUSELN]."
+          ]
+        },
+        {
+          "h": "Wie lange wir Daten speichern",
+          "p": [
+            "Kontodaten, Inserate und Nachrichten werden aufbewahrt, bis Sie sie oder Ihr Konto löschen. Sie können Ihr Konto selbst in den Kontoeinstellungen löschen.",
+            "Demo-Sitzungen sind anonym. Alles, was in einer Demo erstellt wird, wird nach 24 Stunden automatisch gelöscht.",
+            "Der Nachweis Ihrer Cookie-Auswahl wird 6 Monate lang aufbewahrt.",
+            "Server-Protokolle: [AUFBEWAHRUNGSDAUER]."
+          ]
+        },
+        {
+          "h": "Ihre Rechte",
+          "p": [
+            "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, das Recht, der Verarbeitung zu widersprechen, und das Recht, Ihre Daten in einem übertragbaren Format zu erhalten. Eine Kopie Ihrer Daten können Sie in den Kontoeinstellungen herunterladen.",
+            "Sie können eine Einwilligung jederzeit widerrufen; das berührt nicht, was zuvor geschehen ist.",
+            "Sie können sich bei einer Aufsichtsbehörde beschweren: [NAME UND ANSCHRIFT DER ZUSTÄNDIGEN BEHÖRDE]."
+          ]
+        },
+        {
+          "h": "Änderungen",
+          "p": [
+            "Zuletzt aktualisiert: [DATUM]. Über wichtige Änderungen informieren wir Sie auf dieser Seite."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "intro": "Diese Bedingungen gelten, wenn Sie Parcela nutzen.",
+      "sections": [
+        {
+          "h": "Was Parcela ist",
+          "p": [
+            "Parcela ist ein Online-Marktplatz, betrieben von [FIRMENNAME], auf dem Verkäufer Grundstücke präsentieren und Käufer sie kontaktieren.",
+            "Parcela ist an keinem Verkauf beteiligt und handelt nicht als Immobilienmakler, Notar, Vermesser oder Berater. [REGULATORISCHEN STATUS DES BETREIBERS BESTÄTIGEN.]"
+          ]
+        },
+        {
+          "h": "Ihr Konto",
+          "p": [
+            "Sie müssen mindestens [MINDESTALTER] Jahre alt sein, korrekte Angaben machen und Ihr Passwort für sich behalten.",
+            "Bei der Registrierung wählen Sie eine Rolle, Käufer oder Verkäufer."
+          ]
+        },
+        {
+          "h": "Inserate",
+          "p": [
+            "Als Verkäufer bestätigen Sie, dass Sie berechtigt sind, das Grundstück anzubieten, und dass Ihre Angaben dazu wahr und aktuell sind.",
+            "Fläche, Umfang und Preis pro Quadratmeter werden aus der Grenze berechnet, die der Verkäufer gezeichnet oder hochgeladen hat. Sie sind unverbindliche Richtwerte und ersetzen weder eine Vermessung noch das Grundbuch.",
+            "Jedes Inserat wird geprüft, bevor es erscheint. Wir können ein Inserat ablehnen oder entfernen und nennen den Grund."
+          ]
+        },
+        {
+          "h": "Das Zeichen „Verifiziert“",
+          "p": [
+            "„Verifiziert“ bedeutet, dass ein Prüfer ein vom Verkäufer hochgeladenes Eigentumsdokument gesehen hat. Es ist keine Garantie für das Eigentum, für die Grenze oder dafür, was gebaut werden darf. Prüfen Sie vor dem Kauf immer die amtlichen Register."
+          ]
+        },
+        {
+          "h": "Anfragen und Nachrichten",
+          "p": [
+            "Nutzen Sie Anfragen und Nachrichten nur bei ernsthaftem Interesse an einem Grundstück. Werbung, Belästigung und rechtswidrige Inhalte sind nicht erlaubt. Sie können ein Inserat jederzeit melden."
+          ]
+        },
+        {
+          "h": "Demo",
+          "p": [
+            "Demo-Inserate sind erfunden und mit „Demo-Inserat“ gekennzeichnet. In der Demo kann nichts gekauft werden, und Demo-Daten werden nach 24 Stunden gelöscht."
+          ]
+        },
+        {
+          "h": "Entgelte",
+          "p": [
+            "[ENTGELTE BESCHREIBEN ODER ANGEBEN, DASS DER DIENST KOSTENLOS IST. DIE PREISSEITE ZEIGT NUR BEISPIELE.]"
+          ]
+        },
+        {
+          "h": "Ihre Inhalte",
+          "p": [
+            "Ihre Texte, Fotos und Grenzen bleiben Ihre. Sie erlauben uns, sie auf Parcela anzuzeigen, solange Ihr Inserat online ist. [LIZENZFORMULIERUNG NOCH ZU BESTÄTIGEN.]"
+          ]
+        },
+        {
+          "h": "Beendigung der Nutzung",
+          "p": [
+            "Sie können Ihr Konto jederzeit löschen. Wir können Konten sperren, die gegen diese Bedingungen verstoßen. [KÜNDIGUNGSFRISTEN NOCH ZU BESTÄTIGEN.]"
+          ]
+        },
+        {
+          "h": "Haftung",
+          "p": [
+            "[HAFTUNGSKLAUSEL VON RECHTSBERATUNG ZU ERSTELLEN.]"
+          ]
+        },
+        {
+          "h": "Recht und Streitigkeiten",
+          "p": [
+            "Anwendbares Recht: [ANWENDBARES RECHT]. Gerichtsstand: [GERICHT]. Informationen zur Streitbeilegung bei Verbraucherstreitigkeiten: [INFORMATIONEN ZUR VERBRAUCHERSTREITBEILEGUNG]."
+          ]
+        },
+        {
+          "h": "Änderungen",
+          "p": [
+            "Zuletzt aktualisiert: [DATUM]."
+          ]
+        }
+      ]
+    },
+    "imprint": {
+      "title": "Impressum",
+      "intro": "Angaben zum Betreiber dieser Website.",
+      "sections": [
+        {
+          "h": "Betreiber",
+          "p": [
+            "[FIRMENNAME UND RECHTSFORM]",
+            "[STRASSE UND HAUSNUMMER]",
+            "[POSTLEITZAHL UND ORT]",
+            "[LAND]"
+          ]
+        },
+        {
+          "h": "Vertreten durch",
+          "p": [
+            "[NAMEN DER VERTRETUNGSBERECHTIGTEN]"
+          ]
+        },
+        {
+          "h": "Kontakt",
+          "p": [
+            "E-Mail: [E-MAIL-ADRESSE]",
+            "Telefon: [TELEFONNUMMER]"
+          ]
+        },
+        {
+          "h": "Register und Steuern",
+          "p": [
+            "Handelsregister: [REGISTERGERICHT UND NUMMER]",
+            "Umsatzsteuer-Identifikationsnummer: [USt-IdNr.]"
+          ]
+        },
+        {
+          "h": "Verantwortlich für den Inhalt",
+          "p": [
+            "[NAME UND ANSCHRIFT]"
+          ]
+        },
+        {
+          "h": "Streitbeilegung",
+          "p": [
+            "[ANGABE ZUR VERBRAUCHERSTREITBEILEGUNG]"
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie-Richtlinie",
+      "intro": "Diese Seite listet alles auf, was Parcela auf Ihrem Gerät speichert, und jeden externen Dienst, den Ihr Browser möglicherweise kontaktiert. Dieselbe Liste speist das Cookie-Banner, sodass beide nicht auseinanderlaufen können.",
+      "sections": [
+        {
+          "h": "Ihre Auswahl",
+          "p": [
+            "Nichts Optionales wird gespeichert oder geladen, bevor Sie zustimmen. Wenn Sie alles ablehnen, funktioniert die Website trotzdem; auf öffentlichen Seiten wird die interaktive Karte durch ein Standbild ersetzt, bis Sie sich entscheiden, sie zu laden.",
+            "Ihre Auswahl wird in einem Cookie gespeichert, mit den von Ihnen gewählten Kategorien, der Richtlinienversion, dem Zeitpunkt und der Sprache. Nach 6 Monaten oder sobald sich die folgende Liste ändert, fragen wir erneut."
+          ]
+        }
+      ],
+      "change": "Meine Auswahl ändern",
+      "listTitle": "Was gespeichert und geladen wird"
+    }
+  },
+  "consent": {
+    "title": "Ihre Privatsphäre, Ihre Entscheidung",
+    "description": "Wir speichern nur, was die Website zum Funktionieren braucht. Mit Ihrer Erlaubnis merken wir uns außerdem Ihre Einstellungen und laden die interaktive Karte von einem externen Anbieter. Sie können Ihre Meinung jederzeit unter „Cookie-Einstellungen“ ändern.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "customise": "Anpassen",
+    "prefsTitle": "Cookie-Einstellungen",
+    "prefsIntro": "Wählen Sie, was Parcela auf Ihrem Gerät speichern und welche externen Dienste es kontaktieren darf. Die Website funktioniert unabhängig von Ihrer Auswahl.",
+    "save": "Meine Auswahl speichern",
+    "cat": {
+      "necessary": {
+        "title": "Notwendig",
+        "text": "Erforderlich, damit die Website funktioniert: Ihre Anmeldesitzung, die Sicherheit, der Nachweis dieser Auswahl und die von Ihnen gewählte Sprache. Immer aktiv."
+      },
+      "preferences": {
+        "title": "Einstellungen",
+        "text": "Merkt sich Ihr Design, Ihre Einheiten und die Stelle, die Sie zuletzt auf der Karte angesehen haben."
+      },
+      "external_media": {
+        "title": "Externe Medien",
+        "text": "Lädt auf öffentlichen Seiten die interaktive Karte und die Ortssuche. Ihr Browser kontaktiert dann die hier aufgeführten Anbieter, die Ihre IP-Adresse sehen."
+      },
+      "analytics": {
+        "title": "Analyse",
+        "text": "Zählt Besuche ohne Cookies, mit einem datenschutzfreundlichen, in der EU gehosteten Werkzeug, damit wir sehen, welche Seiten nützlich sind."
+      }
+    },
+    "col": {
+      "name": "Name",
+      "purpose": "Zweck",
+      "provider": "Anbieter",
+      "lifetime": "Speicherdauer",
+      "type": "Art",
+      "category": "Kategorie"
+    },
+    "type": {
+      "cookie": "Cookie",
+      "localStorage": "Lokaler Speicher",
+      "request": "Externe Anfrage"
+    },
+    "item": {
+      "consent": "Speichert Ihre Cookie-Auswahl, die Richtlinienversion, den Zeitpunkt und die Sprache.",
+      "session": "Hält Sie angemeldet.",
+      "language": "Merkt sich die von Ihnen gewählte Sprache.",
+      "theme": "Merkt sich das helle oder dunkle Design.",
+      "units": "Merkt sich Hektar oder Acres.",
+      "mapPosition": "Merkt sich, wo Sie zuletzt auf der Karte waren.",
+      "tiles": "Liefert den Kartenhintergrund.",
+      "geocoder": "Findet Orte, während Sie im Suchfeld tippen.",
+      "analytics": "Zählt Seitenaufrufe ohne Cookies."
+    },
+    "life": {
+      "months6": "6 Monate",
+      "untilSignOut": "Bis zur Abmeldung",
+      "persistent": "Bis Sie es löschen",
+      "none": "Es wird nichts gespeichert"
+    }
+  }
+}

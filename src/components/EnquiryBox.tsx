@@ -116,7 +116,7 @@ export function EnquiryBox({ listingId, price }: { listingId: string; price: num
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t(existing ? 'enquiry.contactAgain' : 'enquiry.contactText')}</p>
       {!session ? (
-        <Button asChild variant="cta" className="mt-3 w-full">
+        <Button asChild variant="cta" className="mt-3 h-auto min-h-11 w-full py-2 whitespace-normal">
           <L to={`/login?next=${encodeURIComponent(pathname)}`} data-testid="enquire-sign-in">
             <MessageSquare /> {t('enquiry.signIn')}
           </L>
