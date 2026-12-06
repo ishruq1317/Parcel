@@ -74,13 +74,13 @@ Licences of everything shipped to the browser are in [THIRD-PARTY-NOTICES.md](TH
 flowchart LR
   visitor([Browser])
   subgraph host [Vercel]
-    app[Static site<br/>React single-page app]
+    app["Static site<br/>React single-page app"]
   end
-  subgraph supabase [Supabase, EU region]
+  subgraph supabase ["Supabase, EU region"]
     auth[Auth]
-    api[PostgREST<br/>SQL functions]
-    db[(Postgres + PostGIS<br/>Row Level Security)]
-    files[Storage<br/>photos, private documents]
+    api["PostgREST<br/>SQL functions"]
+    db[("Postgres + PostGIS<br/>Row Level Security")]
+    files["Storage<br/>photos, private documents"]
     live[Realtime]
   end
   subgraph optional ["Only after External media is accepted"]
@@ -205,6 +205,16 @@ LIVE_URL=https://parcela-five.vercel.app npm run test:smoke   # a few checks aga
 CI runs all of them on every push, with a real Postgres, and deploys `main` only when they pass.
 
 `npm run screenshots` retakes the pictures in `docs/screenshots` (and the GIF) from the running app.
+
+### Measured
+
+Lighthouse, mobile, against the live site on 6 December 2026, one run per page (performance moves by a few
+points from run to run):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Landing (`/en`) | 93 | 100 | 100 | 100 |
+| Sign in (`/en/login`) | 95 | 100 | 100 | 100 |
 
 ## Roadmap
 
